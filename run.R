@@ -190,24 +190,32 @@ ETAPES <- list(
 )
 names(ETAPES) <- map_chr(ETAPES, "id")
 
-#  VERSION COMPACTE — "R compact/" regroupe les mêmes analyses en 4 fichiers
-#  (A modèles fécondité, B descriptif fécondité, C conditions de logement,
-#  D politique familiale). Sorties identiques, ~40 % plus rapide grâce au cache
-#  mémoïsé du socle. Les étapes ci-dessous restent la référence unitaire.
+#  VERSION COMPACTE — "R compact/" : un fichier par étude, à lancer dans
+#  l'ordre (le troisième rassemble des parts calculées dans les deux autres).
+#  Engendrés par R compact/assembler_compacts.py à partir des scripts de R/,
+#  qui restent la référence unitaire. Les quatre fichiers compacts d'août et
+#  d'octobre (scripts 02 à 22) sont rangés dans R compact/ancien/.
 COMPACT <- c(
-  "R compact/A_fecondite_modeles.R"    = "02a, 02b, 06, 07, 15, 16",
-  "R compact/B_fecondite_descriptif.R" = "10, 17, 18, 20, 21, 22",
-  "R compact/C_conditions_logement.R"  = "09, 11, 12, 13, 14, 19",
-  "R compact/D_politique_familiale.R"  = "03, 04, 05, 08")
+  "R compact/1_logement.R"            = "06, 23-24, 26-33, 35-37, 43-49, 51-55",
+  "R compact/2_politique_familiale.R" = "25, 38, 40, 50, 56-65",
+  "R compact/3_couple_age.R"          = "34, 39, 41-42, 66-72")
+COMPACT_ANCIEN <- c(
+  "R compact/ancien/A_fecondite_modeles.R"    = "02a, 02b, 06, 07, 15, 16",
+  "R compact/ancien/B_fecondite_descriptif.R" = "10, 17, 18, 20, 21, 22",
+  "R compact/ancien/C_conditions_logement.R"  = "09, 11, 12, 13, 14, 19",
+  "R compact/ancien/D_politique_familiale.R"  = "03, 04, 05, 08")
 
-# Lance la version compacte : tout le projet en 4 fichiers.
-lancer_compact <- function() {
-  for (f in names(COMPACT)) {
-    message("
->>> ", f, "  (regroupe R/", COMPACT[[f]], ")")
-    t0 <- Sys.time(); source(f, local = new.env(), echo = FALSE)
-    message("<<< terminé en ",
-            round(as.numeric(difftime(Sys.time(), t0, units = "secs"))), " s")
+# Lance la version compacte : chaque fichier dans une session R neuve (Rscript),
+# comme les scripts d'origine. fichiers = sous-ensemble de names(COMPACT).
+lancer_compact <- function(fichiers = names(COMPACT)) {
+  rscript <- file.path(R.home("bin"), "Rscript")
+  for (f in fichiers) {
+    message("\n>>> ", f, "  (regroupe R/", COMPACT[[f]], ")")
+    t0 <- Sys.time()
+    code <- system2(rscript, shQuote(f))
+    message("<<< ", if (code == 0) "terminé" else paste("ÉCHEC, code", code), " en ",
+            round(as.numeric(difftime(Sys.time(), t0, units = "mins")), 1), " min")
+    if (code != 0) break
   }
   invisible(NULL)
 }

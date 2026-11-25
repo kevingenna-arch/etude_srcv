@@ -231,6 +231,7 @@ mo_brut <- moran.test(dlt$delta, lw)
 ols <- lm(delta ~ t + factor(dep), data = dlt)
 mo_res <- lm.morantest(ols, lw)
 sdm <- lagsarlm(delta ~ t + factor(dep), data = dlt, listw = lw, Durbin = ~ t, method = "eigen", quiet = TRUE)
+set.seed(2026)   # impacts() simule ses écarts-types : graine fixée pour des résultats reproductibles
 imp <- summary(impacts(sdm, listw = lw, R = 500), zstats = TRUE, short = TRUE)
 inter <- bind_rows(
   tibble(mesure = c("I de Moran, evolution brute", "I de Moran, residus (tension + departement)"),
