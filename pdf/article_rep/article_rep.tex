@@ -1,0 +1,170 @@
+% =====================================================================
+%  ARTICLE REP — second PDF : texte seul, ANONYME (ni nom ni affiliation).
+%  « La surface fait-elle les naissances ? Logement et fécondité en France »
+%  Cible : Revue d'économie politique, 60 000 signes au plus, espaces,
+%  tableaux et graphiques compris (≈ 20 pages). Compter avec
+%  compter_signes.py après compilation (xelatex ×2).
+%
+%  Socle : recensements 2014, 2019, 2023 (scripts 48, 53, 55, 68) ;
+%  SRCV 2014-2025 pour le revenu, le coût du logement et le panel
+%  (sorties *_2014 des scripts 27-29, 43-47, 74).
+%  Tableaux du recensement et de la décomposition : engendrés par
+%  construire_tableaux.py ; tableaux SRCV repris d'octobre (tableaux/srcv_*).
+%  Version longue (document de travail, annexes) : pdf/article/.
+% =====================================================================
+\input{preambule}
+
+\title{La surface fait-elle les naissances ?\\[0.3em]
+\large Logement et fécondité en France, 2014-2025}
+\author{}
+\date{Décembre 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+
+L'indicateur conjoncturel de fécondité de la France est tombé de 2,00 enfants par femme en 2014 à 1,56 en 2025 (Insee, 2026). Parmi les explications avancées, le logement occupe une place de choix : le rapport parlementaire consacré à la baisse de la natalité y voit l'un des leviers de l'action publique (Assemblée nationale, 2026), et le raisonnement a l'évidence pour lui, puisque pour accueillir un enfant il faut une chambre de plus. Aux États-Unis, la hausse des loyers expliquerait la moitié du recul de la fécondité entre les années 2000 et 2010 (Couillard, 2025).
+
+Ce raisonnement mêle deux mécanismes. Selon le premier, le logement est une \emph{contrainte} : un couple logé trop petit renonce à l'enfant ou le reporte. Selon le second, le logement est un \emph{choix} : un couple qui projette un enfant cherche un logement plus grand, et la surface suit le projet plutôt qu'elle ne le conditionne. Les deux produisent la même corrélation entre surface et naissances ; seul l'ordre des décisions les sépare. La littérature empirique ne les distingue guère. Les travaux fondés sur les prix immobiliers identifient l'effet des prix, qui mêle richesse des propriétaires et coût pour les locataires (Lovenheim et Mumford, 2013 ; Dettling et Kearney, 2014 ; Clark et Ferrer, 2019 ; Atalay \emph{et al.}, 2021), sans dire si c'est l'espace qui agit. La démographie, attentive à la relation à double sens entre logement et famille (Mulder, 2006), montre que l'écart de fécondité entre types de logement tient pour une large part aux déménagements des couples qui projettent un enfant (Kulu et Vikat, 2007 ; Kulu et Steele, 2013).
+
+Nous formalisons le mécanisme de contrainte dans un modèle à générations imbriquées (Diamond, 1965), dans la tradition des modèles de fécondité endogène (Becker et Barro, 1988 ; Barro et Becker, 1989 ; de la Croix et Doepke, 2003 ; voir Doepke \emph{et al.}, 2023) et de ceux où un actif en offre fixe est vendu par les anciens aux jeunes (Galor et Weil, 2000). Sa seule hypothèse non standard est qu'un enfant consomme de l'espace. Le jeune adulte achète un logement illiquide, puis décide de sa fécondité dans ce logement. Le modèle en tire des prédictions réfutables : la surface compte, son prix et le revenu non à surface donnée, la surface acquise prédit les naissances à venir, et la ville ne réduit la fécondité qu'à travers des logements plus petits.
+
+Nous testons ces prédictions sur les recensements de la population de 2014, 2019 et 2023, qui comptent chacun près de deux millions de couples en âge d'avoir des enfants et 140\,000 à 200\,000 naissances, et sur l'enquête Statistiques sur les ressources et conditions de vie (SRCV) de 2014 à 2025, qui mesure le revenu et le coût du logement et suit une partie des ménages. Quatre résultats se dégagent. Premièrement, la contrainte existe, mais elle porte d'abord sur une pièce : la natalité marque une marche vers 60 m², qui sépare le deux-pièces du trois-pièces, et les couples sans enfant qui n'ont pas la place d'un enfant de plus au sens de la norme de peuplement de l'Insee ont une probabilité de premier enfant inférieure de deux tiers à quatre cinquièmes ; à surface donnée, ni le coût au mètre carré ni le revenu n'ont d'effet significatif. Deuxièmement, une partie de l'association tient à l'anticipation : elle est la plus forte chez les couples qui viennent d'emménager, et la surface ne prédit pas les naissances suivantes ; mais le manque de place les prédit, et il garde l'essentiel de son effet chez des couples installés depuis longtemps. Troisièmement, cet effet s'atténue avec l'âge et disparaît après quarante ans : le manque de place retarde le premier enfant plus qu'il ne le supprime. Quatrièmement, les conditions de logement des couples ne se sont pas dégradées depuis 2014 : au recensement, elles n'expliquent aucune part du recul de la natalité. La dégradation que montre l'enquête SRCV n'apparaît qu'avec les poids de ses vagues récentes, ce dont ses utilisateurs doivent tenir compte.
+
+La section~\ref{sec:modele} présente le modèle et ses prédictions, la section~\ref{sec:donnees} les données. Les sections~\ref{sec:piece} et~\ref{sec:timing} confrontent les prédictions aux données, la section~\ref{sec:decompo} évalue la part de la baisse que le logement peut porter.
+
+% =====================================================================
+\section{Un modèle de fécondité sous contrainte d'espace}\label{sec:modele}
+
+Le temps est discret. Chaque individu passe une période d'enfance chez ses parents, puis vit trois périodes : jeune adulte en $t$, adulte en $t+1$, retraité en $t+2$. La cohorte $t$, de taille $N_t$, devient jeune adulte en $t$.
+
+\begin{hypothese}[Logement]\label{hyp:logement}
+Le parc est un stock fixe $H$ de mètres carrés. Un logement acheté par un jeune adulte est conservé jusqu'à la retraite, où il est revendu.
+\end{hypothese}
+
+\begin{hypothese}[Contrainte]\label{hyp:myopie}
+Le jeune adulte achète son logement pour son usage du moment, sans valoriser les enfants qu'il n'a pas encore décidé d'avoir.
+\end{hypothese}
+
+\begin{hypothese}[Enfants]\label{hyp:enfants}
+Chaque enfant coûte à l'adulte une fraction $\phi \in (0,1)$ de son temps et $\sigma > 0$ mètres carrés, prélevés sur le logement acquis. Les enfants de la cohorte $t$ naissent en $t+1$ et deviennent jeunes adultes en $t+2$, quand leurs parents revendent.
+\end{hypothese}
+
+L'hypothèse~\ref{hyp:myopie} exprime la lecture « contrainte » ; si le jeune adulte anticipait sa fécondité, il choisirait sa surface en conséquence, et l'on retrouverait la lecture « choix ». En $t$, le jeune adulte perçoit $w_1$ et résout
+\begin{equation}\label{eq:P1}
+\max_{c_1,\,x}\ \ln c_1 + \gamma \ln x \quad \text{s.c.} \quad c_1 + p_t x = w_1,
+\qquad\text{d'où}\qquad x_t = \frac{\gamma\, w_1}{(1+\gamma)\, p_t}.
+\end{equation}
+En $t+1$, l'adulte perçoit $w_2$ et choisit sa consommation et sa fécondité à surface $x_t$ donnée :
+\begin{equation}\label{eq:P2}
+\max_{c_2,\,n}\ \ln c_2 + \gamma \ln(x_t - \sigma n) + \eta \ln n \quad \text{s.c.} \quad c_2 = w_2(1-\phi n).
+\end{equation}
+La condition du premier ordre
+\begin{equation}\label{eq:foc}
+\frac{\eta}{n} = \frac{\phi}{1-\phi n} + \frac{\gamma\sigma}{x_t - \sigma n}
+\end{equation}
+égalise l'utilité marginale d'un enfant à son coût marginal, en temps et en espace, et définit une fonction de politique $n_t = \nu(x_t)$. Le retraité revend son logement au prix courant ; à chaque date, les jeunes achètent ce que les retraités revendent, $H = N_\tau x_\tau + N_{\tau-1} x_{\tau-1}$, et $N_{t+2} = n_t N_t$.
+
+\begin{lemme}\label{lem:nu}
+$\nu$ est strictement croissante, et son élasticité $\eps(x) \equiv x\nu'(x)/\nu(x)$ est comprise strictement entre 0 et 1.
+\end{lemme}
+
+\begin{proposition}[Contrainte d'espace]\label{prop:coeur}
+La fécondité de la cohorte $t$ décroît avec le prix qu'elle a payé à l'achat et ne dépend pas du prix courant :
+$dn_t/dp_t = \nu'(x_t)\,dx_t/dp_t < 0$ et $\partial n_t/\partial p_{t+1} = 0$.
+À surface donnée, le salaire $w_2$ n'a pas d'effet sur la fécondité, puisqu'il n'apparaît pas dans~\eqref{eq:foc}.
+\end{proposition}
+
+L'élasticité $\eps$ décroît avec la surface sur l'ensemble des paramètres que nous avons explorés : un mètre carré compte davantage dans un petit logement. Si la fécondité désirée sans contrainte d'espace dépasse le remplacement, il existe un unique état stationnaire, vers lequel la dynamique converge de façon monotone ; un choc sur le parc est capté tout entier par la cohorte qui achète à cette date et laisse un écho dans la taille des cohortes, une génération sur deux. Les preuves figurent dans une annexe disponible sur demande.
+
+Supposons enfin deux régions, une ville et une campagne, de parcs fixes et de salaires $w_1^u > w_1^r$, entre lesquelles le jeune adulte choisit en même temps que son logement.
+
+\begin{proposition}[Équilibre spatial]\label{prop:regions}
+L'égalisation des utilités entre régions donne $p_u/p_r = (w_1^u/w_1^r)^{(1+\gamma)/\gamma}$ et $x_u/x_r = (w_1^u/w_1^r)^{-1/\gamma}$ : les logements urbains sont plus petits et plus chers, la fécondité urbaine est plus faible, et, à surface donnée, la région n'a pas d'effet.
+\end{proposition}
+
+Le modèle n'est pas calibré pour reproduire les données, mais l'ordre de grandeur de $\eps$ aidera à lire les estimations. Avec une part du logement de 30\,\% dans la dépense du jeune adulte ($\gamma = 0{,}43$), un coût en temps $\phi$ de 0,10 à 0,15, une fécondité désirée de 2,3 enfants par femme (Bouchet-Valat et Toulemon, 2025) et une surface stationnaire de 100 m², proche de celle des couples de nos données, on obtient $\sigma \approx 3{,}4$ à 5,7 m² par unité de fécondité et $\eps \approx 0{,}11$ : une surface plus grande de 10\,\% élève la fécondité de 1,1\,\% environ. Le canal d'espace pur est donc modeste.
+
+Le modèle livre six prédictions. Les trois premières portent sur la coupe : la surface élève la probabilité de naissance (P1) ; à surface donnée, ni le prix au mètre carré (P2) ni le revenu (P3) n'ont d'effet. La quatrième départage contrainte et choix : la surface acquise prédit les naissances \emph{à venir} (P4). Les deux dernières portent sur la forme de la relation, concave, plus forte dans les petits logements (P5), et sur la géographie : logements urbains plus petits, fécondité urbaine plus faible, aucun effet de la ville à surface donnée (P6).
+
+% =====================================================================
+\section{Données}\label{sec:donnees}
+
+\paragraph{Les recensements.} Les fichiers détail « Individus localisés au canton-ou-ville » des recensements de 2014, 2019 et 2023 rassemblent chacun cinq années d'enquêtes annuelles, centrées sur le millésime. Le champ est celui des couples formant la famille principale de leur ménage, dont la femme a de 15 à 49 ans, en France métropolitaine : 2,31 millions de couples en 2014, 2,15 en 2019 et 1,84 en 2023. Une naissance est la présence d'un enfant de moins d'un an dans la famille ; il y en a 202\,000, 183\,000 et 143\,000. Le rang de la naissance est défini par le nombre d'enfants du couple avant elle. Le recensement donne la surface en sept tranches, le nombre de pièces, le statut d'occupation et l'ancienneté d'emménagement, mais ni le revenu ni le coût du logement.
+
+La place disponible pour un enfant de plus se mesure avec la norme de peuplement de l'Insee. Celle-ci attribue à chaque ménage une pièce de séjour, une pièce par couple, une pièce par autre adulte et, pour les enfants, une pièce pour deux s'ils ont moins de sept ans ou sont de même sexe, une pièce chacun sinon. Pour chaque couple, nous appliquons la norme au ménage tel qu'il était avant la naissance éventuelle, et vérifions qu'un enfant de plus, quel que soit son sexe, pourrait être logé dans une pièce libre ou avec un frère ou une sœur. Trois situations en résultent : la place pour un enfant de plus, pas de place, et une pièce qui manque déjà. Pour un couple sans enfant vivant seul, un deux-pièces ne laisse pas de place pour un enfant ; il en faut trois. En 2014, 73\,\% des couples sans enfant avaient la place d'un enfant, 22\,\% ne l'avaient pas et 4\,\% manquaient déjà d'une pièce.
+
+Nous estimons par les moindres carrés pondérés un modèle de probabilité linéaire de la naissance, séparément par millésime et par rang. Il comprend des effets fixes d'âge détaillé de la femme et de département, le diplôme, l'activité de la femme et de son conjoint, la catégorie socioprofessionnelle, le statut d'occupation, un changement de logement depuis un an et la taille de la commune. Les erreurs-types sont regroupées par canton-ou-ville.
+
+\paragraph{L'enquête SRCV.} SRCV est le volet français du dispositif européen EU-SILC. Nous en utilisons les vagues 2014, 2018 et 2022 à 2025 : 19\,645 observations de couples du même champ, France entière, dont 1\,519 naissances. Le niveau de vie est mesuré avant la naissance : revenu disponible hors prestations familiales, minima sociaux et aides au logement, rapporté aux unités de consommation du ménage sans le nouveau-né. La mesure usuelle compterait le nouveau-né au dénominateur et les transferts qu'il déclenche au numérateur, ce qui fabriquerait un effet négatif du revenu sur la natalité. Le coût au mètre carré rapporte à la surface la dépense mensuelle de logement (loyer ou charges, plus la mensualité d'emprunt pour les accédants), en euros de 2025. Nous estimons un probit pondéré et rapportons des effets marginaux moyens, avec des effets fixes d'année et des erreurs-types regroupées par ménage.
+
+La naissance est lue dans le module « événements » de l'enquête jusqu'en 2018 et reconstruite ensuite à partir des enfants nés l'année d'enquête ou la précédente ; les poids des vagues 2022 et 2023 sous-représentent les ménages avec nouveau-né. Les résultats tiennent sous cinq définitions de la naissance et avec des poids 2022-2023 recalés sur l'état civil. La pondération des vagues récentes affecte aussi la mesure de l'évolution des surfaces ; nous y revenons à la section~\ref{sec:decompo}. Une partie des ménages étant réinterrogée, nous suivons enfin 5\,849 couples de leur première à leur dernière observation, de 2014 à 2018 ou de 2022 à 2025, pour compter les naissances survenues entre les deux.
+
+% =====================================================================
+\section{Une pièce, ni des mètres carrés ni leur prix}\label{sec:piece}
+
+\input{tableaux/fig_rp_surface}
+
+\paragraph{Une marche à soixante mètres carrés.} Le graphique~\ref{fig:rp_surface} donne le taux de naissance des couples selon la surface de leur logement. Pour le premier enfant, il dessine une marche. Le taux est de 5 à 7\,\% sous 40 m², de 7,6 à 9,6\,\% entre 40 et 59 m², puis saute à 12,3 à 15,4\,\% entre 60 et 79 m² et ne varie plus guère au-delà. La marche est la même aux trois millésimes. Aux rangs suivants, la pente est inverse : les familles nombreuses vivent déjà grand, et le taux de naissance décroît avec la surface.
+
+\input{tableaux/tab_rp_coupe}
+
+Le tableau~\ref{tab:rp_coupe} confirme la marche à caractéristiques données. Par rapport aux couples logés dans 80 à 99 m², ceux qui vivent dans 40 à 59 m² ont une probabilité de premier enfant inférieure de 7 à 9 points, ceux qui vivent dans 60 à 79 m² de 2 points seulement (panneau B). Le seuil correspond à une pièce. Ne pas avoir la place d'un enfant de plus abaisse la probabilité de premier enfant de 10,1 points en 2014, 9,3 en 2019 et 7,3 en 2023, soit 79, 76 et 65\,\% du taux de naissance ; l'écart est du même ordre quand il manque déjà une pièce (panneau A). Lorsque la place et la surface entrent ensemble dans le modèle, chacune garde un effet propre (panneau C) : la marche du premier enfant est d'abord celle du trois-pièces, que la surface prolonge. Aux rangs suivants, le manque de place compte aussi, mais moins : $-1{,}7$ à $-1{,}8$ point, un peu plus du quart du taux. Les locataires du parc social ont une probabilité de premier enfant supérieure de 5 points environ à celle des locataires du parc privé, les propriétaires de 4 points.
+
+\paragraph{Le prix et le revenu.} Les prédictions P2 et P3 demandent le coût du logement et le revenu, que seule l'enquête SRCV mesure. Dix mètres carrés supplémentaires y sont associés à une probabilité de naissance supérieure de 0,34 point, sur un taux de 8,2\,\% ; l'effet relatif est le même pour le premier enfant (0,59 point sur 13,8\,\%) et pour les suivants (tableau~\ref{tab:surface}). Le coût au mètre carré n'a d'effet dans aucun échantillon : à surface donnée, payer son mètre carré plus cher ne change pas la probabilité d'une naissance. Le niveau de vie mesuré avant la naissance n'a pas d'effet significatif, ni avec la surface ($-0{,}28$ point pour 10\,000 €), ni sans elle ($-0{,}09$ point, $p = 0{,}59$). Mesuré de façon usuelle, il paraît au contraire peser fortement sur la natalité ($-2{,}24$ points, $p < 0{,}001$), et l'effet de la surface s'en trouve surestimé de moitié : la naissance fabrique elle-même cette corrélation. P2 et P3 se vérifient pour l'essentiel.
+
+\input{tableaux/srcv_surface}
+
+Le coût au mètre carré du logement occupé dépend des choix du ménage. Un indice de prix de marché tiré des transactions immobilières (DVF+, par zone, année et type de logement) ne l'est pas. Sur l'échantillon apparié à cet indice, le contrôler réduit l'effet de dix mètres carrés de 0,25 à 0,22 point sur l'ensemble des naissances ($p = 0{,}005$), et de 0,31 à 0,21 point pour le premier enfant, effet déjà imprécis sur ce sous-échantillon. Une partie de l'effet de la surface sur le premier enfant reflète donc des différences de marché local. Nous n'interprétons pas le coefficient propre de l'indice, qui ne varie qu'entre zones, années et types de logement, des dimensions largement absorbées par les effets fixes.
+
+\paragraph{La forme de la relation.} La concavité prédite par le modèle se vérifie sous une forme plus abrupte que la fonction lisse $\nu$ ne le permet : une marche plutôt qu'une courbe. La seconde moitié de P5 échoue en revanche : dans SRCV, l'effet de la surface ne décroît pas avec le niveau de vie, il croît plutôt, de 0,21 point dans le tercile le plus modeste à 0,40 dans le plus aisé, sans que l'égalité des trois puisse être rejetée ($p = 0{,}31$).
+
+\paragraph{La ville.} Les logements urbains sont plus petits, comme le prédit P6. Le taux de naissance des couples n'est pourtant pas plus faible dans les grandes villes : en 2019, il est de 7,0\,\% dans les communes non découpées en quartiers, de 9,0\,\% dans celles de 20\,000 à 100\,000 habitants et de 8,2\,\% à Paris. Mais le premier enfant y est plus rare. À caractéristiques données, la probabilité de première naissance est inférieure de 5,7, 5,1 et 5,1 points à Paris en 2014, 2019 et 2023, et de 3,4 à 4,2 points dans les autres communes de 100\,000 habitants ou plus. Or 65 à 70\,\% des couples sans enfant parisiens n'ont pas la place d'un enfant, contre moins d'un sur dix dans les communes non découpées en quartiers. Une fois la place contrôlée, l'écart parisien tombe à $-0{,}3$, $-0{,}2$ et $-1{,}6$ point, celui des grandes villes à $-1{,}5$ à $-2{,}9$ points. Aux rangs suivants, la natalité des grandes communes est plus élevée. La ville ne réduit donc le premier enfant qu'à travers la place disponible, comme le veut le modèle ; l'absence d'écart sur l'ensemble des naissances tient aux rangs suivants.
+
+% =====================================================================
+\section{Contrainte ou anticipation ?}\label{sec:timing}
+
+P4 est la seule prédiction qui départage les deux lectures. Si le logement contraint la fécondité, la place acquise doit compter pour des couples dont le logement précède le projet d'enfant, et prédire les naissances à venir. S'il est choisi en vue d'un enfant, l'association doit se concentrer chez les couples qui viennent d'emménager, et ne rien prédire au-delà.
+
+\paragraph{L'ancienneté dans le logement.} Le recensement ne suit pas les ménages, mais il date leur emménagement. Une naissance de l'année chez un couple installé depuis deux ans ou plus a été conçue dans le logement actuel ; chez un couple arrivé depuis moins de deux ans, le logement a pu être choisi pour l'enfant. L'association est la plus forte chez les arrivés récents : l'absence de place y abaisse la probabilité de premier enfant de 8 à 12 points, soit 77 à 89\,\% du taux (tableau~\ref{tab:rp_anciennete}). Elle s'atténue avec l'ancienneté sans disparaître : $-6{,}6$ à $-8{,}8$ points chez les couples installés depuis deux ans ou plus, $-4{,}8$ à $-5{,}4$ points chez ceux installés depuis cinq ans ou plus, encore 57 à 66\,\% de leur taux. Le logement de 40 à 59 m² suit le même profil, avec une atténuation plus forte : chez les couples installés depuis cinq ans ou plus, il ne réduit plus la probabilité de premier enfant que de 45\,\% environ. C'est la pièce manquante, plus que la surface, qui résiste à l'ancienneté. Aux rangs suivants, l'écart relatif passe de 36 à 41\,\% du taux chez les arrivés récents à 25\,\% chez les installés depuis cinq ans. Une part de l'association tient donc aux déménagements en vue de l'enfant, mais l'essentiel de l'écart relatif subsiste chez des couples installés de longue date.
+
+\input{tableaux/tab_rp_anciennete}
+
+\paragraph{Les naissances à venir.} Le panel de SRCV permet de mettre en regard le logement d'une vague et les naissances des vagues suivantes. D'une vague à la suivante, de 2022 à 2025, la surface n'est pas associée à la naissance de l'année d'après chez les couples installés depuis trois ans ou plus (0,09 point, $p = 0{,}44$), alors qu'elle l'est à la naissance de l'année sur les mêmes couples (0,26 point). En suivant chaque couple sur un à quatre ans, le résultat se confirme (tableau~\ref{tab:horizon}, panneau A). Chez les couples sans enfant, un logement de moins de 60 m² est associé à une probabilité de première naissance contemporaine inférieure de 71\,\%, mais ne réduit les naissances des années suivantes que de 13\,\%, écart non significatif dont l'intervalle de confiance exclut l'effet contemporain. Mesurée en pièces, la contrainte prédit en revanche les naissances à venir (panneau B). Les couples sans enfant qui n'ont pas la place d'un enfant ont des naissances futures inférieures de 35\,\% ($p = 0{,}01$) ; les parents à qui il manque déjà une pièce, de 39\,\% ($p = 0{,}01$). L'effet est réduit de moitié environ par rapport à la coupe pour le premier enfant, d'un quart pour les suivants.
+
+\input{tableaux/srcv_horizon}
+
+L'ordre des événements va dans le même sens. Sur trois vagues successives du panel, les couples sans enfant qui viennent de s'agrandir ont une probabilité de première naissance l'année suivante de 18,6\,\%, contre 9,8\,\% pour les autres ($p = 0{,}05$) ; parmi ceux qui vivaient sous 60 m², de 24,1 contre 5,8\,\% ($p = 0{,}008$). Une naissance, à l'inverse, n'augmente pas significativement la probabilité de s'agrandir ensuite. Les couples s'agrandissent avant l'enfant, ce que prédisent la contrainte comme l'anticipation, et non après lui. P4 n'est donc que partiellement vérifiée. Mesurée en mètres carrés, la contrainte ne se retrouve pas dans les naissances à venir ; mesurée en pièces, elle s'y retrouve, avec une ampleur réduite. Une part de l'association tient à l'anticipation, une autre à une indivisibilité, celle d'une pièce, que le modèle avec son $\sigma$ continu ignore.
+
+\paragraph{Un ordre de grandeur.} Le modèle fournit un dernier repère. L'effet estimé dans SRCV, 0,34 point pour dix mètres carrés sur un taux de 8,2\,\% autour d'une surface moyenne de 100 m², correspond à une élasticité de la probabilité de naissance à la surface d'environ 0,4. Le calibrage de la section~\ref{sec:modele} donne 0,11 pour le canal de contrainte pur. Même en tenant compte de ce que l'élasticité d'une probabilité annuelle de naissance n'est pas celle d'une descendance finale, l'association observée est environ quatre fois plus forte que ce qu'une contrainte d'espace continue, calibrée sur des préférences plausibles, peut produire. Le surplus relève de l'anticipation, et de l'indivisibilité d'une pièce que le modèle ignore.
+
+\paragraph{Report ou renoncement.} Un manque de place peut repousser le premier enfant ou le supprimer. Dans le premier cas, l'écart doit être fort aux âges où les premières naissances sont fréquentes, puis se réduire, voire s'inverser, quand les couples finissent par trouver un logement ; dans le second, il doit persister. Le tableau~\ref{tab:rp_age} donne l'effet de l'absence de place par âge, sur les trois recensements réunis. Il culmine à 25-34 ans ($-11{,}6$ et $-13{,}0$ points), se réduit de près de moitié à 35-39 ans ($-7{,}6$ points) et disparaît après 40 ans chez les couples installés. Le profil est celui d'un report.
+
+\input{tableaux/tab_rp_age}
+
+Une comparaison entre départements le confirme. Mesurons la tension par la part des couples sans enfant de 25 à 34 ans qui n'avaient pas la place d'un enfant en 2014 (14\,\% en médiane, 72\,\% à Paris). Là où elle était plus forte de dix points, les mères de 2023 avaient leur premier enfant 0,4 an plus tard, les premières naissances à 35-44 ans étaient plus fréquentes, et le nombre d'enfants au foyer des femmes de 40 à 44 ans n'était pas plus faible. La part de ces femmes sans enfant au foyer était plus élevée de 0,5 point, sur une moyenne de 9,4\,\%, écart qui disparaît quand on contrôle la taille de la commune, mais subsiste quand on écarte l'Île-de-France. Les familles quittant les zones tendues, ces comparaisons restent indicatives ; seul un panel de femmes, comme l'Échantillon démographique permanent, permettrait de trancher entre report et renoncement.
+
+% =====================================================================
+\section{Quelle part de la baisse de la fécondité ?}\label{sec:decompo}
+
+\input{tableaux/tab_decompo}
+
+Si l'on prend l'association pour causale, quelle part du recul de la natalité l'évolution du logement peut-elle porter ? Au recensement, la somme des taux de naissance par âge passe de 1,77 enfant par femme en 2014 à 1,50 en 2023, soit $-15\,\%$, un recul proche de celui de l'indicateur conjoncturel de l'Insee ($-16\,\%$). Nous appliquons aux couples de 2023 les taux de naissance observés par situation de logement, à âge et nombre d'enfants donnés, et ramenons la répartition de ces situations à celle de 2014. Le résultat est sans ambiguïté : la natalité contrefactuelle n'est pas plus élevée, elle est un peu plus basse (tableau~\ref{tab:decompo}, panneau A). La part du recul attribuable au logement est de $-4{,}7\,\%$, de $-6{,}2\,\%$ pour la surface seule et de $-5{,}0\,\%$ pour la place disponible. À âge et nombre d'enfants donnés, les couples de 2023 sont plutôt mieux logés que ceux de 2014 : la part des couples sans enfant qui n'ont pas la place d'un enfant a reculé de 26,7 à 24,5\,\%, et la part des couples logés dans moins de 60 m² est restée stable (panneau C).
+
+L'enquête SRCV raconte une autre histoire. Attribuons à chaque couple de 2025 la surface et le coût au mètre carré de même rang dans la distribution de 2014, et recalculons sa probabilité de naissance avec le modèle estimé sur les couples installés : la dégradation des surfaces expliquerait 3,8\,\% du recul de l'indicateur conjoncturel entre 2014 et 2025 avec un effet linéaire, et 11,6 à 19,0\,\% avec un seuil (panneau B). L'écart avec le recensement ne tient pas à l'effet estimé, qui est du même ordre dans les deux sources, mais à l'évolution mesurée des surfaces. La part des couples logés dans moins de 60 m² y passe de 9,2\,\% en 2014 à 11,6\,\% en 2025, mais cette hausse n'apparaît qu'à partir de la vague 2023 et seulement avec les poids : sans pondération, la part reste comprise entre 7,6 et 8,1\,\% sur toute la période (panneau C). Les ménages enquêtés ne sont pas logés plus petit ; ils pèsent différemment. Le niveau de 2025 est d'ailleurs plus proche de celui du recensement que celui de 2014, ce qui suggère que les nouveaux poids corrigent une sous-représentation des petits logements loués plutôt qu'ils n'en créent une. Dans un cas comme dans l'autre, une comparaison des vagues SRCV d'avant et d'après 2023 mesure en partie un changement de pondération. Pris dans son ensemble, surface, prix et statut d'occupation, le logement n'explique d'ailleurs dans SRCV que 0,6\,\% du recul, dans un intervalle de $-9$ à $+14\,\%$.
+
+Reste le choc de 2022-2023. Le taux moyen des crédits à l'habitat est passé de 1,1\,\% en 2021 à 3,4\,\% en 2024, et les ventes de logements ont reculé de près de 30\,\% entre 2022 et 2024. À caractéristiques données, la mobilité résidentielle des couples a baissé de 9\,\% entre les recensements de 2014 et de 2023, surtout dans le parc locatif. Ce recul peut avoir bloqué des couples sans place dans leur logement. Son ordre de grandeur reste faible. Multiplions la part des couples sans enfant sans place (24,5\,\%) par le recul de leur mobilité (4,3 points) et par le surcroît de premières naissances qui suit un déménagement vers un logement avec place (9,7 points). Le produit, 0,1 point, représente environ 6\,\% du recul du taux de première naissance entre 2014 et 2023 (1,6 point). Le recul de la natalité tient d'abord à celui de la vie en couple, qui en explique environ 40\,\% au recensement, et à une baisse de la natalité des couples que leurs conditions de logement n'expliquent pas.
+
+% =====================================================================
+\section{Conclusion}\label{sec:conclusion}
+
+Le logement est souvent invoqué pour expliquer la baisse de la fécondité. Nous avons formalisé l'hypothèse d'une contrainte d'espace dans un modèle à générations imbriquées dont les prédictions sont réfutables, et nous les avons confrontées aux recensements de 2014, 2019 et 2023 et à l'enquête SRCV. Les prédictions en coupe se vérifient : la surface, et non son prix, est associée aux naissances, et le revenu n'agit qu'à travers elle. Mais la relation prend la forme d'une marche, celle de la pièce qui permet d'accueillir un enfant. La prédiction centrale ne se vérifie qu'en partie : une large part de l'association tient à des logements choisis en vue de l'enfant, et la contrainte qui résiste aux tests d'ordre temporel est celle d'une pièce manquante, qui retarde le premier enfant plus qu'elle ne le supprime.
+
+Deux conséquences en découlent. D'abord, le logement n'explique pas la baisse récente de la fécondité française : les conditions de logement des couples ne se sont pas dégradées entre 2014 et 2023, et la dégradation que montre l'enquête SRCV tient à l'évolution de sa pondération. Les ordres de grandeur obtenus aux États-Unis ne se retrouvent pas en France sur cette période. Ensuite, si le logement joue un rôle, c'est à une marge précise : celle des jeunes couples sans enfant logés dans un deux-pièces, nombreux dans les grandes villes, où sept sur dix à Paris n'ont pas la place d'un enfant. Une politique du logement qui viserait la natalité porterait sur le parcours résidentiel de ces couples et sur l'offre de logements familiaux en nombre de pièces, plutôt que sur le coût du logement en général. Trancher entre contrainte et choix demanderait une variation exogène de l'offre, un programme de construction ou une réforme locale du zonage, et des données qui suivent les femmes sur toute leur vie féconde. Notre champ, enfin, est celui des couples constitués : si le logement freine la décohabitation des jeunes adultes ou la mise en couple, cette marge, qui porte une large part du recul récent de la natalité (section~\ref{sec:decompo}), échappe à nos estimations.
+
+\input{references}
+
+\end{document}

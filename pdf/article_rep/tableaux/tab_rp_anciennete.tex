@@ -1,0 +1,41 @@
+% Engendré par construire_tableaux.py (script 53, bloc A2-A3) : ne pas modifier à la main.
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\caption{Manque de place, logement de 40 à 59 m² et naissance selon l'ancienneté d'emménagement (points)}\label{tab:rp_anciennete}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{3}{c}{Pas de place\tnote{a}} & \multicolumn{3}{c}{40 à 59 m²\tnote{b}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+& 2014 & 2019 & 2023 & 2014 & 2019 & 2023 \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{A. Premier enfant}} \\
+Arrivés depuis moins de 2 ans & $-$12{,}1\sym{***} & $-$10{,}9\sym{***} & $-$8{,}3\sym{***} & $-$10{,}8\sym{***} & $-$10{,}3\sym{***} & $-$8{,}1\sym{***} \\
+  & [$-$89\,\%] & [$-$86\,\%] & [$-$77\,\%] & [$-$79\,\%] & [$-$82\,\%] & [$-$75\,\%] \\
+Installés depuis 2 ans ou plus & $-$8{,}8\sym{***} & $-$8{,}2\sym{***} & $-$6{,}6\sym{***} & $-$7{,}4\sym{***} & $-$7{,}4\sym{***} & $-$6{,}7\sym{***} \\
+  & [$-$71\,\%] & [$-$68\,\%] & [$-$58\,\%] & [$-$60\,\%] & [$-$61\,\%] & [$-$59\,\%] \\
+Installés depuis 5 ans ou plus & $-$5{,}4\sym{***} & $-$5{,}2\sym{***} & $-$4{,}8\sym{***} & $-$3{,}7\sym{***} & $-$3{,}7\sym{***} & $-$3{,}9\sym{***} \\
+  & [$-$66\,\%] & [$-$62\,\%] & [$-$57\,\%] & [$-$45\,\%] & [$-$44\,\%] & [$-$47\,\%] \\
+Ensemble & $-$10{,}1\sym{***} & $-$9{,}3\sym{***} & $-$7{,}3\sym{***} & $-$8{,}6\sym{***} & $-$8{,}4\sym{***} & $-$7{,}2\sym{***} \\
+  & [$-$79\,\%] & [$-$76\,\%] & [$-$65\,\%] & [$-$67\,\%] & [$-$68\,\%] & [$-$65\,\%] \\
+\addlinespace
+\multicolumn{7}{@{}l}{\textit{B. Rang 2 et plus}} \\
+Arrivés depuis moins de 2 ans & $-$4{,}2\sym{***} & $-$4{,}7\sym{***} & $-$3{,}9\sym{***} & $-$7{,}4\sym{***} & $-$7{,}1\sym{***} & $-$6{,}3\sym{***} \\
+  & [$-$36\,\%] & [$-$41\,\%] & [$-$36\,\%] & [$-$62\,\%] & [$-$62\,\%] & [$-$59\,\%] \\
+Installés depuis 2 ans ou plus & $-$1{,}4\sym{***} & $-$1{,}4\sym{***} & $-$1{,}4\sym{***} & $-$2{,}0\sym{***} & $-$1{,}7\sym{***} & $-$1{,}7\sym{***} \\
+  & [$-$24\,\%] & [$-$25\,\%] & [$-$26\,\%] & [$-$34\,\%] & [$-$29\,\%] & [$-$31\,\%] \\
+Installés depuis 5 ans ou plus & $-$1{,}0\sym{***} & $-$0{,}9\sym{***} & $-$1{,}0\sym{***} & $-$0{,}7\sym{***} & $-$0{,}4\sym{*} & $-$0{,}6\sym{***} \\
+  & [$-$25\,\%] & [$-$24\,\%] & [$-$25\,\%] & [$-$18\,\%] & [$-$10\,\%] & [$-$14\,\%] \\
+Ensemble & $-$1{,}8\sym{***} & $-$1{,}8\sym{***} & $-$1{,}7\sym{***} & $-$2{,}8\sym{***} & $-$2{,}5\sym{***} & $-$2{,}3\sym{***} \\
+  & [$-$27\,\%] & [$-$29\,\%] & [$-$29\,\%] & [$-$42\,\%] & [$-$38\,\%] & [$-$38\,\%] \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \sym{***} $p<0{,}001$ ; \sym{**} $p<0{,}01$ ; \sym{*} $p<0{,}05$ (erreurs-types regroupées par canton-ou-ville). Entre crochets : écart rapporté au taux de naissance du sous-champ.
+\item[a] Modèle « place seule » du tableau~\ref{tab:rp_coupe}, estimé séparément sur chaque sous-champ (référence : place pour un enfant de plus).
+\item[b] Modèle « surface seule » (référence : 80 à 99 m²).
+\item \textit{Lecture} : une naissance dans l'année chez un couple installé depuis deux ans ou plus a été conçue dans le logement actuel ; chez un couple arrivé depuis moins de deux ans, le logement a pu être choisi en vue de l'enfant.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

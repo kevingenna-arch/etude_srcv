@@ -17,10 +17,15 @@
 #  conformes à l'historique connu du marché parisien (pic 2020 à ~10 900 €/m²).
 #
 #  MÉTHODE :
-#   1. Champ : mutations d'UN SEUL bien (nblot=1, nbcomm=1), codtypbien 111
-#      (UNE MAISON) ou 121 (UN APPARTEMENT) -- exclut les ventes multi-lots,
-#      terrains, locaux d'activité, où le prix ne s'attribue pas proprement
-#      à une surface/un nombre de pièces.
+#   1. Champ : mutations d'UN SEUL logement, codtypbien 111 (UNE MAISON) ou
+#      121 (UN APPARTEMENT), sur une seule commune (nbcomm=1) -- exclut les
+#      ventes de plusieurs logements, terrains, locaux d'activité, où le prix
+#      ne s'attribue pas proprement à une surface/un nombre de pièces.
+#      ⚠️ Corrigé le 10/12/2026 : le filtre nblot == 1 retiré. Une maison
+#      seule n'a en général aucun lot (nblot = 0) et un appartement vendu
+#      avec sa cave ou son parking en a deux ou plus : le filtre écartait
+#      4,9 M ventes de maisons sur 5,1 et 2,9 M d'appartements sur 3,8. Le
+#      type 111/121 suffit à garantir un seul logement (comme R/71).
 #   2. Pièces et surface lues dans nbapt1pp..5pp/sapt1pp..5pp (appartements)
 #      ou nbmai1pp..5pp/smai1pp..5pp (maisons) -- la catégorie à 1 dans
 #      nbXXXpp donne le nombre de pièces, sXXXpp la surface correspondante.
@@ -99,7 +104,7 @@ traiter_dept <- function(fichier) {
   d <- read_delim(fichier, delim = "|", col_types = COLS_DVF,
                   locale = locale(decimal_mark = "."), progress = FALSE)
 
-  appart <- d %>% filter(codtypbien == "121", nblot == 1, nbcomm == 1) %>%
+  appart <- d %>% filter(codtypbien == "121", nbcomm == 1) %>%
     mutate(
       pieces = case_when(nbapt1pp == 1 ~ 1L, nbapt2pp == 1 ~ 2L,
                          nbapt3pp == 1 ~ 3L, nbapt4pp == 1 ~ 4L,
@@ -109,7 +114,7 @@ traiter_dept <- function(fichier) {
                           pieces == 5 ~ sapt5pp, TRUE ~ NA_real_),
       type_bien = "Appartement")
 
-  maison <- d %>% filter(codtypbien == "111", nblot == 1, nbcomm == 1) %>%
+  maison <- d %>% filter(codtypbien == "111", nbcomm == 1) %>%
     mutate(
       pieces = case_when(nbmai1pp == 1 ~ 1L, nbmai2pp == 1 ~ 2L,
                          nbmai3pp == 1 ~ 3L, nbmai4pp == 1 ~ 4L,

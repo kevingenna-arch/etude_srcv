@@ -1,0 +1,34 @@
+% Engendré par construire_tableaux.py (scripts 68, 45 et 74) : ne pas modifier à la main.
+\begin{table}[htbp]
+\centering\footnotesize
+\begin{threeparttable}
+\caption{Part du recul de la fécondité que reproduirait un retour aux conditions de logement du début de période (\%)}\label{tab:decompo}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+& Part (\%) & Intervalle à 95\,\% \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{A. Recensements, 2014-2023 (naissances par femme : 1{,}77 → 1{,}50)}} \\
+Surface (7 tranches) & $-$6{,}2 & \\
+Place pour un enfant de plus & $-$5{,}0 & \\
+Statut d'occupation & $-$1{,}1 & \\
+Statut × surface × place & $-$4{,}7 & \\
+\addlinespace
+\multicolumn{3}{@{}l}{\textit{B. SRCV, 2014-2025 (indicateur conjoncturel : 2,00 → 1,56)}} \\
+Surface (linéaire) & 3{,}8 & [0{,}1 ; 9{,}8] \\
+Surface (tranches, seuil à 50 m²) & 19{,}0 & [6{,}9 ; 33{,}1] \\
+Surface (tranches, seuil à 60 m²) & 11{,}6 & [1{,}7 ; 24{,}7] \\
+Prix au mètre carré & 0{,}3 & [$-$1{,}6 ; 2{,}9] \\
+Logement complet (surface, prix, statut ; seuil à 60 m²) & 0{,}6 & [$-$9{,}2 ; 14{,}0] \\
+\addlinespace
+\multicolumn{3}{@{}l}{\textit{C. Part des couples logés dans moins de 60 m² (\%)}} \\
+SRCV, pondéré & \multicolumn{2}{l}{2014 : 9{,}2 ; 2018 : 9{,}8 ; 2022 : 9{,}2 ; 2023 : 11{,}2 ; 2024 : 11{,}7 ; 2025 : 11{,}6} \\
+SRCV, non pondéré & \multicolumn{2}{l}{2014 : 7{,}6 ; 2018 : 7{,}6 ; 2022 : 8{,}0 ; 2023 : 8{,}1 ; 2024 : 8{,}0 ; 2025 : 7{,}8} \\
+Recensement, pondéré & \multicolumn{2}{l}{2014 : 13{,}8 ; 2019 : 14{,}0 ; 2023 : 13{,}7} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Lecture} : les conditions de logement de 2014, appliquées aux couples de 2023 à âge et nombre d'enfants donnés, ne relèveraient pas leur natalité : elles la réduiraient légèrement (part négative). Dans SRCV, la surface explique entre 4 et 19\,\% du recul selon la forme retenue, mais la dégradation des surfaces qui la porte n'apparaît qu'avec la pondération de 2023 (panneau C).
+\item \textit{Méthode} : A, taux de naissance des couples par âge et nombre d'enfants appliqués à la répartition des situations de logement de 2014 (script 68) ; B, simulation à partir du modèle de référence de SRCV, intervalles par 500 tirages de bootstrap regroupés par vague (script 45).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

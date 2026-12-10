@@ -1,0 +1,51 @@
+% Préambule commun à la page de garde et au texte (article REP).
+% Compilation : xelatex (deux passes). Polyglossia plante avec le noyau MiKTeX installé : babel.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\setmainfont{EB Garamond}
+\usepackage[english,french]{babel}
+% Espaces insécables seulement là où une espace est tapée ; guillemets actifs.
+\frenchsetup{AutoSpacePunctuation=false, og=«, fg=»}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,top=2.6cm,bottom=2.6cm,left=2.7cm,right=2.7cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[flushleft]{threeparttable}
+\usepackage{caption}
+\captionsetup{font=small,labelsep=period}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.75}
+
+% babel redéfinit ces noms au \begin{document} : on les fixe dans \captionsfrench
+\addto\captionsfrench{\renewcommand{\tablename}{Tableau}\renewcommand{\figurename}{Graphique}%
+  \renewcommand{\refname}{Références}\renewcommand{\abstractname}{Résumé}}
+
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemme}{Lemme}
+\theoremstyle{definition}
+\newtheorem{hypothese}{Hypothèse}
+\theoremstyle{remark}
+\newtheorem{remarque}{Remarque}
+\renewcommand{\proofname}{Preuve}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sym}[1]{\textsuperscript{#1}}
+
+% Consignes de rédaction, visibles dans le brouillon ; \afairefalse les masque.
+\newif\ifafaire \afairetrue
+% xelatex "\def\sansconsignes{}\input{article_rep}" compile sans les consignes (comptage des signes).
+\ifdefined\sansconsignes \afairefalse \fi
+\newcommand{\afaire}[1]{\ifafaire\par\noindent\fcolorbox{orange!70!black}{orange!8}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\sffamily #1}}\par\medskip\fi}

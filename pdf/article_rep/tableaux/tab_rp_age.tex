@@ -1,0 +1,27 @@
+% Engendré par construire_tableaux.py (script 55) : ne pas modifier à la main.
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{threeparttable}
+\caption{Premier enfant : effet de l'absence de place selon l'âge de la femme, recensements de 2014 à 2023 réunis}\label{tab:rp_age}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{3}{c}{Tous les couples sans enfant} & \multicolumn{3}{c}{Installés depuis 2 ans ou plus} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Âge de la femme & Taux\tnote{a} & Écart\tnote{b} & En \% & Taux\tnote{a} & Écart\tnote{b} & En \% \\
+\midrule
+15-24 ans & 12{,}7 & $-$7{,}0\sym{***} & $-$55 & 13{,}2 & $-$5{,}9\sym{***} & $-$44 \\
+25-29 ans & 18{,}4 & $-$11{,}6\sym{***} & $-$63 & 19{,}7 & $-$11{,}3\sym{***} & $-$57 \\
+30-34 ans & 23{,}2 & $-$13{,}0\sym{***} & $-$56 & 23{,}2 & $-$11{,}4\sym{***} & $-$49 \\
+35-39 ans & 16{,}6 & $-$7{,}6\sym{***} & $-$46 & 15{,}6 & $-$5{,}2\sym{***} & $-$33 \\
+40-49 ans & 1{,}7 & $-$1{,}2\sym{***} & $-$72 & 1{,}5 & 0{,}2 & 12 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \sym{***} $p<0{,}001$ ; \sym{**} $p<0{,}01$ ; \sym{*} $p<0{,}05$ (erreurs-types regroupées par canton-ou-ville).
+\item[a] Taux de première naissance des couples qui ont la place d'un enfant (\%).
+\item[b] Écart de probabilité de première naissance des couples sans place (pas de place ou pièce manquante), à caractéristiques données (points) ; contrôles du tableau~\ref{tab:rp_coupe}, interaction entre l'âge et l'absence de place.
+\item \textit{Lecture} : à 30-34 ans, les couples sans enfant qui n'ont pas la place d'un enfant ont une probabilité de premier enfant inférieure de 13{,}0 points ; à 40-49 ans, chez les couples installés, l'écart est de 0{,}2 point et n'est pas significatif.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
