@@ -1,0 +1,38 @@
+% Engendré par pdf/working_paper/construire_tableaux_wp.py (script 68) : ne pas modifier à la main.
+\begin{table}[htbp]
+\centering\footnotesize
+\begin{threeparttable}
+\caption{Décomposition du recul des naissances par femme entre les recensements de 2014 et de 2023}\label{tab:decompo_rp}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& \shortstack{Enfants\\par femme} & \shortstack{Part du\\recul (\%)} & \shortstack{Fourchette\\ou IC à 95\,\%} \\
+\midrule
+Naissances par femme, 2014 & 1{,}770 & & \\
+Naissances par femme, 2023 & 1{,}503 & & \\
+Variation & $-$0{,}267 & 100 & \\
+\addlinespace
+(1) Recul de la vie en couple, à âge donné & $-$0{,}110 & 41{,}2 & \\
+(2) Natalité des couples, à âge donné & $-$0{,}142 & 53{,}1 & \\
+(3) Natalité hors couple & $-$0{,}015 & 5{,}7 & \\
+\quad dont tension du logement & $-$0{,}010 & 3{,}9 & [3{,}3 ; 4{,}5] \\
+\addlinespace
+\multicolumn{4}{@{}l}{\textit{Terme (2), natalité des couples :}} \\
+\quad logement : surface seule & +0{,}017 & $-$6{,}2 & \\
+\quad logement : place pour un enfant seule & +0{,}013 & $-$5{,}0 & \\
+\quad logement : statut d'occupation seul & +0{,}003 & $-$1{,}1 & \\
+\quad \textbf{logement : statut × surface × place} & +0{,}013 & $-$4{,}7 & \\
+\quad barème de la politique familiale\tnote{a} & $-$0{,}027 & 10{,}0 & [$-$20{,}1 ; 40{,}1] \\
+\quad offre d'accueil du jeune enfant\tnote{b} & +0{,}001 & $-$0{,}2 & [$-$5{,}4 ; 5{,}0] \\
+\quad âge des couples & 0 & 0{,}0 &  \\
+\quad non expliqué & $-$0{,}128 & 48{,}0 &  \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item[a] Effet du barème des prestations familiales et du quotient familial sur la natalité, estimé sur l'enquête Revenus fiscaux et sociaux (ERFS) dans un travail compagnon ; part de la baisse 2014-2023, intervalle de confiance à 95\,\%. Avec l'effet estimé sur 2005-2023 : 19,8\,\% [$-$4,9 ; 44,4].
+\item[b] Places d'accueil pour 100 femmes de 20 à 39 ans par département, recul 2019-2023, rapporté au terme (2).
+\item \textit{Méthode} : naissances par femme = somme des taux de naissance par âge des femmes de 15 à 49 ans au recensement. Termes (1) à (3) : équation~\eqref{eq:shift_share}. Logement : équation~\eqref{eq:repond_rp}, répartition des situations de logement de 2014 appliquée aux couples de 2023 à âge et nombre d'enfants donnés, taux de naissance de 2023 par situation ; une part négative signifie que le logement des couples a évolué dans le sens de plus de naissances. Fourchette du logement : chaque variable seule ou les trois croisées. Tension du logement : effet de la tension départementale sur la vie en couple des femmes de 25 à 29 ans (deux mesures de la tension). Non expliqué : terme (2) moins les facteurs identifiés.
+\item \textit{Lecture} : le recul de la vie en couple à âge donné représente 41,2\,\% de la baisse des naissances par femme entre 2014 et 2023 ; les conditions de logement de 2014, appliquées aux couples de 2023, réduiraient leur natalité, d'où une part de $-$4,7\,\%.
+\item \textit{Source} : Insee, recensements de la population 2014 et 2023 ; calculs de l'auteur.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

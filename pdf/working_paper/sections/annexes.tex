@@ -1,0 +1,90 @@
+% =====================================================================
+\clearpage
+\appendix
+\section{Variables du recensement}\label{app:variables}
+
+Le tableau~\ref{tab:variables_rp} indique comment les variables utilisées sont construites à partir des fichiers détail du recensement. Les extraits sont produits par le programme \texttt{48\_recensement\_extraction.R}, qui applique la norme de peuplement de \texttt{00\_norme\_peuplement.R} (section~\ref{sec:norme}).
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{threeparttable}
+\caption{Construction des variables à partir des fichiers détail du recensement}\label{tab:variables_rp}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.46\linewidth}@{}}
+\toprule
+Variable & Code(s) & Construction \\
+\midrule
+Ménage ordinaire & CATL & CATL = 1 \\
+Couple de la famille principale & NUMF, LPRF, TYPFC & NUMF = 1, LPRF $\in$ \{1, 2\}, TYPFC = 2 ; une femme et un homme \\
+Âge & AGEREV & âge en années révolues ; femme de 15 à 49 ans \\
+Poids & IPONDI & poids de l'individu (femme du couple) \\
+Naissance & LPRF, AGEREV & au moins un enfant de la famille (LPRF = 3) d'âge 0 \\
+Rang & LPRF & enfants de la famille présents, moins la naissance \\
+Composition hors couple & AGEREV, SEXE & enfants de moins de 7 ans et de 7 à 18 ans par sexe, adultes de 19 ans ou plus, un nouveau-né retiré \\
+Pièces & NBPI & nombre de pièces d'habitation \\
+Surface & SURF & sept tranches \\
+Statut d'occupation & STOCD & 10 propriétaire ; 21, 23 locataire du parc privé ; 22 locataire HLM ; autres logé gratuitement \\
+Ancienneté d'emménagement & ANEMR & 00 moins de 2 ans ; 01 de 2 à 4 ans ; au-delà, 5 ans ou plus \\
+Mobilité sur un an & IRAN & mobile si IRAN $\neq$ 1 (autre logement un an avant) \\
+Activité & TACT & femme et conjoint \\
+Catégorie socioprofessionnelle & CS1 (2014, 2019), GS (2023) & six groupes ; « sans » sinon \\
+Diplôme & DIPL\_15 (2014), DIPL (2019, 2023) & quatre postes communs aux trois millésimes \\
+Commune & IRIS & cinq premiers caractères de l'IRIS ; Paris, Lyon, Marseille entiers \\
+Taille de la commune & IPONDI, IRIS & somme des poids des habitants de la commune \\
+Canton-ou-ville & CANTVILLE & grappe des erreurs-types \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize\raggedright
+\item \textit{Source} : Insee, recensements de la population 2014, 2019 et 2023, fichiers détail « Individus localisés au canton-ou-ville » ; programmes \texttt{48\_recensement\_extraction.R} et \texttt{00\_norme\_peuplement.R}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+% =====================================================================
+\clearpage
+\section{Correspondance entre résultats et programmes}\label{app:programmes}
+
+Tous les résultats sont produits par des programmes R (et Python pour la construction des tableaux) à partir des fichiers de l'Insee, du Cerema, de la Banque de France et du ministère chargé du logement. Les micro-données ne sont pas diffusées avec le document ; les programmes le sont. Le tableau~\ref{tab:programmes} indique, pour chaque résultat, le programme qui le produit et le fichier de sortie qui l'alimente.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{threeparttable}
+\caption{Programmes et sorties à l'origine des résultats}\label{tab:programmes}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.43\linewidth}@{}}
+\toprule
+Résultat & Programme(s) & Sortie \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Recensement}} \\
+Extraction des couples, place pour un enfant (norme de peuplement) & 48, 00 & extraits \texttt{couples\_RP*.rds} \\
+Tableaux~\ref{tab:rp_place}, \ref{tab:rp_surface}, \ref{tab:rp_coupe}, \ref{tab:rp_anciennete}, \ref{tab:rp_geo}, graphique~\ref{fig:rp_surface} & 53, 75 & \texttt{recensement\_trois\_vagues.csv}, \texttt{rp\_taux\_reference.csv} \\
+Tableau~\ref{tab:mobilite}, canal de la mobilité & 53, 55 & \texttt{recensement\_trois\_vagues.csv}, \texttt{report\_naissances\_age.csv} \\
+Tableaux~\ref{tab:rp_age}, \ref{tab:tension_dept} & 55 & \texttt{report\_naissances\_age.csv} \\
+Tableaux~\ref{tab:decompo_rp}, \ref{tab:decompo_groupes} & 66, 67, 68 (et 57, 65) & \texttt{decomposition\_recensement.csv} \\
+Tableau~\ref{tab:couple_zone} & 66, 67 & \texttt{vie\_en\_couple\_recensement.csv}, \texttt{vie\_en\_couple\_canton.csv} \\
+Tableau~\ref{tab:spatial}, interdépendance & 70, 71, 72 & \texttt{tension\_voisinage.csv}, \texttt{prix\_voisinage.csv} \\
+\addlinespace
+\multicolumn{3}{@{}l}{\textit{SRCV}} \\
+Tableau~\ref{tab:surface}, recherche du seuil & 23, 28, 30 & \texttt{robustesse\_naissance\_fpr\_2014.csv} \\
+Tableau~\ref{tab:seuil} & 30 & \texttt{seuil\_surface\_sensibilite\_2014.csv} \\
+Tableau~\ref{tab:pieces} & 44 & \texttt{norme\_peuplement\_2014.csv} \\
+Tableau~\ref{tab:revenu} & 23 & \texttt{natalite\_par\_rang\_2014.csv} \\
+Tableau~\ref{tab:panel} & 29 & \texttt{coupe\_vs\_panel\_2014.csv} \\
+Tableau~\ref{tab:horizon} & 43, 44 & \texttt{panel\_horizon\_long\_2014.csv} \\
+Ordre des événements & 46 & \texttt{ordre\_evenements\_2014.csv} \\
+Tableau~\ref{tab:geo} & 32 & \texttt{tests\_modele\_olg\_2014.csv} \\
+Prix de marché (DVF+), type de logement & 26, 27 & \texttt{dvf\_zeat\_annee.csv}, \texttt{robustesse\_typlog\_2014.csv} \\
+Tableau~\ref{tab:fpr}, poids recalés & 28, 47 & \texttt{robustesse\_naissance\_fpr\_2014.csv}, \texttt{reponderation\_2022\_2023.csv} \\
+Géographie (ZEAT) & 52 & \texttt{robustesse\_zeat\_2014.csv} \\
+Décomposition SRCV, bootstrap & 23, 30, 45 & \texttt{decomposition\_natalite\_2014.csv}, \texttt{decomposition\_bootstrap\_2014.csv} \\
+Pondération et surfaces & 74 & \texttt{ponderation\_srcv\_surfaces.csv} \\
+Graphiques~\ref{fig:age} et~\ref{fig:age_densite} & 31 & graphiques PNG \\
+\addlinespace
+\multicolumn{3}{@{}l}{\textit{Autres sources}} \\
+Tableau~\ref{tab:credit} & 51, 54 & \texttt{credit\_marche\_fluidite.csv} \\
+Tableau~\ref{tab:calibrage} & calcul direct (section~\ref{sec:calibrage}) & --- \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize\raggedright
+\item Les numéros renvoient aux programmes du dossier \texttt{R/} (par exemple 53 : \texttt{53\_recensement\_trois\_vagues.R} ; 00 : \texttt{00\_norme\_peuplement.R}), à lancer depuis la racine du projet ; les sorties sont écrites dans \texttt{Output/}. Les tableaux du recensement, des décompositions et des modèles spatiaux sont écrits en \LaTeX{} par \texttt{construire\_tableaux\_wp.py} et \texttt{pdf/article\_rep/construire\_tableaux.py} à partir de ces sorties, sans recopie manuelle. Les sorties suffixées \texttt{\_2014} correspondent à la période 2014-2025 de SRCV.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

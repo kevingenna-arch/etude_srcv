@@ -1,0 +1,45 @@
+% Engendré par pdf/working_paper/construire_tableaux_wp.py (scripts 66 et 67) : ne pas modifier à la main.
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\caption{Mode de cohabitation des 25-29 ans selon la zone de tension du logement, 2014 et 2023, et effet de la tension sur la vie en couple par canton-ou-ville}\label{tab:couple_zone}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{2}{c}{En couple} & \multicolumn{2}{c}{Chez ses parents} & \multicolumn{2}{c}{Seul} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+& 2014 & 2023 & 2014 & 2023 & 2014 & 2023 \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{A. Femmes de 25 à 29 ans (\%)}} \\
+Ensemble & 60{,}1 & 53{,}3 & 10{,}9 & 14{,}1 & 15{,}9 & 20{,}9 \\
+\quad Zone C (détendue) & 71{,}9 & 66{,}7 & 9{,}2 & 12{,}5 & 8{,}9 & 12{,}1 \\
+\quad Zone B2 & 61{,}1 & 55{,}8 & 10{,}6 & 13{,}3 & 14{,}9 & 19{,}1 \\
+\quad Zone B1 & 56{,}1 & 49{,}9 & 9{,}0 & 11{,}2 & 20{,}3 & 26{,}0 \\
+\quad Zones A et A bis & 51{,}5 & 43{,}5 & 14{,}2 & 18{,}2 & 19{,}7 & 25{,}2 \\
+\addlinespace
+\multicolumn{7}{@{}l}{\textit{B. Hommes de 25 à 29 ans (\%)}} \\
+Ensemble & 46{,}9 & 40{,}9 & 21{,}3 & 24{,}0 & 20{,}4 & 25{,}1 \\
+\quad Zone C (détendue) & 55{,}3 & 50{,}3 & 22{,}0 & 25{,}0 & 15{,}2 & 18{,}3 \\
+\quad Zone B2 & 48{,}3 & 42{,}4 & 21{,}8 & 24{,}6 & 19{,}9 & 24{,}3 \\
+\quad Zone B1 & 45{,}1 & 39{,}0 & 16{,}9 & 18{,}4 & 25{,}0 & 30{,}7 \\
+\quad Zones A et A bis & 39{,}2 & 33{,}1 & 24{,}1 & 27{,}6 & 21{,}9 & 27{,}0 \\
+\addlinespace
+\multicolumn{7}{@{}l}{\textit{C. Vie en couple à 25-29 ans, 2023 par rapport à 2014 : effet de dix points de tension (points)}} \\
+& \multicolumn{3}{c}{Femmes} & \multicolumn{3}{c}{Hommes} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+& \shortstack{Âge ×\\millésime} & \shortstack{+ départ.\\× millésime} & \shortstack{+ activité,\\diplôme} & \shortstack{Âge ×\\millésime} & \shortstack{+ départ.\\× millésime} & \shortstack{+ activité,\\diplôme} \\
+Tension interne (sans place, 2014) & $-$0{,}49\sym{**} & $-$0{,}27\sym{*} & $-$0{,}38\sym{**} & $-$0{,}10 & $-$0{,}41\sym{**} & $-$0{,}73\sym{***} \\
+ & (0{,}19) & (0{,}13) & (0{,}13) & (0{,}27) & (0{,}13) & (0{,}12) \\
+Zonage (part en A bis, A, B1) & $-$0{,}20\sym{***} & $-$0{,}10\sym{*} & $-$0{,}12\sym{**} & $-$0{,}09\sym{\dag} & $-$0{,}10\sym{*} & $-$0{,}17\sym{***} \\
+ & (0{,}03) & (0{,}04) & (0{,}04) & (0{,}05) & (0{,}04) & (0{,}03) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \sym{***} $p<0{,}001$ ; \sym{**} $p<0{,}01$ ; \sym{*} $p<0{,}05$ ; \sym{\dag} $p<0{,}10$. Erreurs-types entre parenthèses, regroupées par canton-ou-ville.
+\item \textit{Champ} : personnes de 25 à 29 ans des ménages ordinaires ou hors ménage, France métropolitaine. Mode de cohabitation (MOCO) : en couple cohabitant, chez ses parents (enfant d'une famille), seul ; les autres modes (parent seul, colocation, hors ménage) ne sont pas reportés. Zone : zonage A/B/C du logement de 2022, au niveau de la commune de résidence.
+\item \textit{Modèle (panneau C)} : équation~\eqref{eq:tension_canton} ; probabilité linéaire sur les individus des trois recensements, tension du canton-ou-ville croisée avec le millésime ; effets fixes de canton et d'âge × millésime, puis de département × millésime, puis activité et diplôme. Tension interne : part des couples sans enfant de 25 à 34 ans sans place pour un enfant en 2014 (moyenne pondérée 27,5\,\%) ; zonage : part de la population en zone A bis, A ou B1 (moyenne 55,4\,\%).
+\item \textit{Lecture} : en zones A et A bis, la part des femmes de 25 à 29 ans en couple passe de 51,5\,\% en 2014 à 43,5\,\% en 2023 ; dans un canton plus tendu de dix points de zonage qu'un canton du même département, elle recule de 0,10 point de plus.
+\item \textit{Source} : Insee, recensements de la population 2014, 2019 et 2023 ; ministère chargé du logement, zonage A/B/C ; calculs de l'auteur.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

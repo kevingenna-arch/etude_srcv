@@ -1,0 +1,57 @@
+% =====================================================================
+%  DOCUMENT DE TRAVAIL — version détaillée de l'article REP
+%  « La surface fait-elle les naissances ? Logement et fécondité en France »
+%  Modèle complet (dérivations et preuves), équations des modèles
+%  économétriques, données, résultats, robustesse, décompositions.
+%  Mise en page et police de pdf/article_rep/ (Times).
+%
+%  Compilation (depuis pdf/working_paper/) : xelatex working_paper.tex, trois passes.
+%  Tableaux : tableaux/wp_*.tex engendrés par construire_tableaux_wp.py ;
+%  tableaux communs avec l'article REP lus dans ../article_rep/tableaux/ ;
+%  tableaux SRCV d'octobre dans tableaux/srcv_*.tex.
+%  Correspondance entre résultats et scripts R : annexe D.
+% =====================================================================
+\input{preambule_wp}
+
+\title{La surface fait-elle les naissances ?\\[0.3em]
+\large Logement et fécondité en France, 2014-2025\\[0.2em]
+\normalsize Document de travail}
+\author{Kévin Genna\thanks{Institut Louis Bachelier. Ce document détaille l'article « La surface fait-elle les naissances ? Logement et fécondité en France, 2014-2025 » : modèle complet, spécifications économétriques, tests complémentaires et décompositions.}}
+\date{Décembre 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+La fécondité française est passée de 2,00 à 1,56 enfant par femme entre 2014 et 2025, et le logement figure en bonne place parmi les explications avancées. Nous formalisons l'hypothèse d'une contrainte d'espace dans un modèle à générations imbriquées où le jeune adulte achète un logement illiquide avant de décider de sa fécondité, dont nous établissons les propriétés (fonction de fécondité, état stationnaire, dynamique, chocs sur le parc, équilibre spatial, biais de sélection lorsque les ménages anticipent), puis nous confrontons ses prédictions aux recensements de 2014, 2019 et 2023 et à l'enquête SRCV de 2014 à 2025. L'association entre logement et naissances porte d'abord sur une pièce : la natalité marque une marche vers 60 m², et les couples sans enfant qui n'ont pas la place d'un enfant de plus au sens de la norme de peuplement ont une probabilité de premier enfant inférieure de 56 à 68\,\% ; à surface donnée, ni le coût du logement occupé ni le revenu mesuré avant la naissance n'ont d'effet significatif. Une partie de l'association tient à l'anticipation : elle est la plus forte chez les couples qui viennent d'emménager, et la surface ne prédit pas les naissances suivantes ; mais le manque de place les prédit et garde l'essentiel de son effet relatif chez les couples installés depuis longtemps, ce qu'attendent la contrainte comme la sélection sur les préférences. Son profil par âge évoque un report. Les conditions de logement des couples ne se sont pas dégradées entre 2014 et 2023 : même lues comme causales, elles n'expliquent aucune part du recul de la natalité, qui tient d'abord au recul de la vie en couple et à une baisse de la natalité des couples à logement donné. La dégradation des surfaces que montre SRCV tient à la pondération de ses vagues récentes.
+\end{abstract}
+
+\begin{center}
+\begin{minipage}{0.88\linewidth}\small
+\begin{otherlanguage}{english}\textbf{Abstract.} French fertility fell from 2.00 to 1.56 children per woman between 2014 and 2025, and housing is often blamed. We cast the space-constraint hypothesis in an overlapping-generations model in which young adults buy an illiquid dwelling before choosing fertility, derive its properties (fertility policy, steady state, dynamics, housing-stock shocks, spatial equilibrium, selection bias when households anticipate), and test its predictions on the 2014, 2019 and 2023 censuses and the French SILC survey (2014-2025). The association between housing and births is first about one room: birth rates jump around 60 square metres, and childless couples lacking room for a child under the official occupancy standard are 56 to 68 per cent less likely to have a first child; at given floor space, neither housing cost nor pre-birth income has a significant effect. Part of the association reflects anticipation: it is strongest among recent movers and floor space does not predict later births; but lacking a room does, and keeps most of its relative effect among long-settled couples, as both constraint and preference-based selection would imply. Its age profile suggests postponement. Couples' housing conditions did not deteriorate between 2014 and 2023: even read causally, they account for none of the fall in births, which mainly reflects fewer women living in couples and lower fertility of couples at given housing. The decline in floor space found in the SILC survey stems from the weights of its recent waves.\end{otherlanguage}
+
+\medskip
+\textbf{Classification JEL} : J13, R21, R31, D15, C21. \quad
+\textbf{Mots-clés} : fécondité, logement, générations imbriquées, norme de peuplement, recensement, France.
+\end{minipage}
+\end{center}
+
+\newpage
+\tableofcontents
+\newpage
+
+\input{sections/1_introduction}
+\input{sections/2_modele}
+\input{sections/3_donnees}
+\input{sections/4_methodes}
+\input{sections/5_resultats_coupe}
+\input{sections/6_anticipation}
+\input{sections/7_baisse}
+\input{sections/8_robustesse_discussion}
+
+\input{references_wp}
+
+\input{sections/annexes}
+
+\end{document}

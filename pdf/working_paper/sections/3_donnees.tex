@@ -1,0 +1,116 @@
+% =====================================================================
+\section{Données}\label{sec:donnees}
+
+L'étude repose sur deux sources principales, les recensements de la population et l'enquête SRCV, que complètent les transactions immobilières (DVF+), les statistiques de crédit de la Banque de France et le zonage A/B/C du logement. Les deux sources principales sont complémentaires : le recensement apporte les effectifs, la composition exacte des ménages et la géographie fine ; SRCV apporte le revenu, le coût du logement et le suivi des ménages.
+
+\subsection{Les recensements de la population}\label{sec:rp}
+
+\paragraph{Fichiers.} Nous utilisons les fichiers détail « Individus localisés au canton-ou-ville » des recensements de 2014, 2019 et 2023 (Insee). Depuis 2004, le recensement est annuel et tournant : chaque millésime rassemble cinq enquêtes annuelles, centrées sur l'année qui lui donne son nom. Le recensement de 2014 rassemble les enquêtes de 2012 à 2016, celui de 2019 celles de 2017 à 2021, celui de 2023 celles de 2021 à 2025. Les millésimes 2014 et 2019 ne se recouvrent pas ; ceux de 2019 et 2023 partagent l'enquête de 2021. Chaque individu porte un poids (IPONDI) qui permet de représenter la population.
+
+\paragraph{Champ.} Le champ est celui des couples formant la famille principale d'un ménage ordinaire, dont la femme a de 15 à 49 ans, en France métropolitaine. Concrètement, nous retenons les ménages ordinaires (CATL = 1), la première famille du ménage (NUMF = 1) lorsqu'elle est un couple (TYPFC = 2), et nous ne gardons que les couples formés d'une femme et d'un homme, l'identification du rang de naissance supposant la mère connue. L'âge est l'âge en années révolues (AGEREV). Le champ compte 2\,307\,187 couples enquêtés en 2014, 2\,150\,993 en 2019 et 1\,844\,309 en 2023, dont respectivement 663\,171, 614\,106 et 545\,363 couples sans enfant.
+
+\paragraph{Naissance et rang.} Une naissance est la présence, parmi les enfants de la famille principale (LPRF = 3), d'un enfant de moins d'un an révolu : elle est survenue dans les douze mois précédant la collecte et l'enfant vit avec ses parents. L'échantillon compte 201\,656 naissances en 2014, 182\,886 en 2019 et 143\,311 en 2023. Le rang de la naissance est défini par le nombre d'enfants de la famille présents au logement avant elle, $k_i = n^{\text{enf}}_i - B_i$, où $B_i$ est l'indicatrice de naissance. Ce nombre ne compte pas les enfants partis du foyer ; il est donc fiable aux âges de forte fécondité, mais sous-estime la descendance après quarante ans, ce dont nous tenons compte dans l'interprétation des comparaisons en fin de vie féconde.
+
+\paragraph{Logement.} Le recensement mesure le nombre de pièces d'habitation (NBPI), la surface en sept tranches (SURF : moins de 30, 30 à 39, 40 à 59, 60 à 79, 80 à 99, 100 à 119, 120 m² ou plus), le statut d'occupation (STOCD), que nous regroupons en quatre postes (propriétaires, sans distinguer accédants et non-accédants ; locataires du parc privé ; locataires HLM ; logés gratuitement), l'ancienneté d'emménagement dans le logement (ANEMR, en classes : moins de deux ans, deux à quatre ans, cinq ans ou plus) et le lieu de résidence un an auparavant (IRAN), qui sert à mesurer la mobilité résidentielle. Il ne mesure ni le revenu, ni le coût du logement.
+
+\paragraph{Autres variables.} Le diplôme de la femme est regroupé en quatre postes communs aux trois millésimes (sans diplôme ou inférieur au CAP, CAP-BEP, baccalauréat, supérieur). L'activité (TACT) est connue pour la femme et son conjoint, la catégorie socioprofessionnelle (CS) pour la femme, regroupée en six groupes plus un poste « sans ». La géographie comprend le département et le canton-ou-ville, et, pour les communes découpées en IRIS, la commune. Nous en déduisons la taille de la commune : la population d'une commune découpée en IRIS est la somme des poids de ses habitants dans le fichier même ; Paris, Lyon et Marseille sont traités comme des villes entières ; les communes non découpées, de moins de 5\,000 habitants pour la plupart, forment une classe, et Paris et la petite couronne (Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne) en forment deux autres. Cette mesure classe une commune de banlieue selon sa propre population, non selon celle de son unité urbaine.
+
+\subsection{La place pour un enfant de plus}\label{sec:norme}
+
+La surface ne dit qu'imparfaitement si un couple peut loger un enfant de plus : 60 m² suffisent à un couple sans enfant, non à un couple qui a déjà deux enfants de sexe différent. Nous mesurons directement la place disponible avec la norme de peuplement de l'Insee, qui sert à définir le surpeuplement. La norme attribue à chaque ménage une pièce de séjour, une pièce par couple, une pièce par autre personne de 19 ans ou plus et, pour les moins de 19 ans, une pièce pour deux enfants s'ils ont moins de sept ans ou sont de même sexe, une pièce par enfant sinon.
+
+\paragraph{Pièces requises.} Pour un ménage dont le couple de référence vit avec $A$ autres adultes de 19 ans ou plus, $j_g$ garçons et $j_f$ filles de moins de sept ans, $a_g$ garçons et $a_f$ filles de sept à dix-huit ans, la norme requiert
+\begin{equation}\label{eq:besoin}
+\text{besoin} = \underbrace{1}_{\text{séjour}} + \underbrace{1}_{\text{couple}} + A + R(j_g, j_f, a_g, a_f),
+\end{equation}
+où $R$ compte les pièces des enfants. Les aînés de même sexe partagent une chambre deux à deux ; un aîné seul de son sexe peut partager la sienne avec un jeune enfant du même sexe ; les jeunes enfants restants partagent deux à deux sans condition de sexe :
+\begin{equation}\label{eq:R}
+R = \Big\lceil \frac{a_g}{2} \Big\rceil + \Big\lceil \frac{a_f}{2} \Big\rceil + \Big\lceil \frac{j_g' + j_f'}{2} \Big\rceil,
+\qquad
+j_g' = \max\big(j_g - \1[a_g \text{ impair},\ j_g > 0],\ 0\big),
+\end{equation}
+et symétriquement pour $j_f'$.
+
+\paragraph{Supplément requis par un enfant de plus.} Le sexe de l'enfant à naître est inconnu. Nous calculons le supplément de pièces qu'exigerait un nouveau-né, en moyenne sur son sexe :
+\begin{equation}\label{eq:supp}
+\text{supp} = \tfrac{1}{2}\big[R(j_g + 1, j_f, a_g, a_f) + R(j_g, j_f + 1, a_g, a_f)\big] - R(j_g, j_f, a_g, a_f) \in \{0, \tfrac12, 1\}.
+\end{equation}
+Le supplément est nul si le nouveau-né peut partager la chambre d'un jeune enfant seul dans la sienne, quel que soit son sexe ; il vaut un demi s'il ne peut partager qu'avec un aîné seul de son sexe ; il vaut un sinon.
+
+\paragraph{Classement.} Notons $\text{marge} = \text{pièces} - \text{besoin}$. Chaque couple est classé dans l'une de trois situations :
+\begin{equation}\label{eq:place}
+\text{situation} =
+\begin{cases}
+\text{il manque déjà une pièce} & \text{si marge} < 0,\\
+\text{pas de place pour un enfant de plus} & \text{si } 0 \le \text{marge} < \text{supp},\\
+\text{place pour un enfant de plus} & \text{si marge} \ge \text{supp}.
+\end{cases}
+\end{equation}
+La marge étant entière, un supplément d'un demi exige une pièce libre : un couple « a la place » s'il peut loger un enfant de l'un ou l'autre sexe. La norme s'applique au ménage tel qu'il était avant la naissance éventuelle : le nouveau-né est retiré de la composition (un seul en cas de naissance multiple).
+
+Trois exemples fixent les idées. Un couple sans enfant vivant seul requiert deux pièces et un supplément d'une pièce : il a la place d'un enfant dans un trois-pièces, pas dans un deux-pièces, et il lui manque une pièce dans un studio. Un couple avec un enfant de trois ans requiert trois pièces, et le supplément est nul, deux jeunes enfants pouvant partager une chambre : un trois-pièces lui laisse la place d'un deuxième enfant. Un couple avec un garçon de dix ans requiert aussi trois pièces, mais le supplément vaut un demi, une fille ne pouvant partager la chambre de son frère : il lui faut un quatre-pièces.
+
+Pour un couple sans enfant, la place se lit presque entièrement dans le nombre de pièces : en 2023, 96\,\% des couples sans enfant qui n'ont pas la place d'un enfant vivent dans un deux-pièces. La norme est la même dans SRCV, où la composition du ménage est connue avec la même précision.
+
+\subsection{L'enquête SRCV}\label{sec:srcv}
+
+\paragraph{Échantillon.} L'enquête Statistiques sur les ressources et conditions de vie (SRCV) est le volet français du dispositif européen EU-SILC. Elle interroge chaque année un échantillon de ménages ordinaires, renouvelé par rotation, sur leurs revenus, leur logement et la composition du ménage ; les revenus proviennent pour l'essentiel des sources fiscales et sociales. Nous en utilisons les vagues 2014, 2018, 2022, 2023, 2024 et 2025, France entière. Le champ est celui des couples dont la femme, personne de référence ou conjointe, a de 15 à 49 ans : 19\,645 observations, dont 1\,519 naissances. Un même couple pouvant apparaître dans plusieurs vagues, les erreurs-types sont regroupées par ménage ; toutes les estimations sont pondérées.
+
+\paragraph{La naissance.} Elle n'est pas mesurée de la même façon sur toute la période. Jusqu'en 2018, elle est lue dans le module « événements » du questionnaire (naissance dans les douze derniers mois). Ce module ayant disparu, nous la reconstruisons à partir de 2022 comme la présence dans le ménage d'un enfant né l'année d'enquête ou l'année précédente. Le taux de naissance passe ainsi de 10,9\,\% des couples sur les vagues 2014-2018 à 6,6\,\% sur les vagues 2022-2025, écart qui mêle la baisse de la fécondité et le changement de définition, et que des effets fixes d'année absorbent. Deux fragilités propres aux vagues récentes s'y ajoutent. Un enfant né en 2022 peut être compté dans la vague 2022, puis de nouveau dans la vague 2023 si le ménage est réinterrogé, ce qui arrive à deux ménages sur trois environ. Et les poids des vagues 2022 et 2023 présentent une anomalie qui touche précisément les ménages avec nouveau-né : le rapport du poids moyen des ménages déclarant une naissance à celui des autres, stable entre 1,21 et 1,30 dans les vagues antérieures, tombe à 0,73 en 2022 et 0,62 en 2023, avant de revenir à 1,23 en 2024. La section~\ref{sec:robustesse} reprend les résultats sous cinq définitions alternatives de la naissance et avec des poids recalés.
+
+\paragraph{Logement.} La surface est la surface habitable déclarée par le ménage, en mètres carrés. Le coût au mètre carré rapporte à cette surface la dépense mensuelle de logement, loyer ou charges, augmentée pour les accédants de la mensualité d'emprunt, en euros constants de 2025 (indice des prix à la consommation). Les ménages déclarant une mensualité supérieure à 10\,000 € par mois, vraisemblablement un montant annuel ou un capital saisi à la place de la mensualité, sont écartés : dix couples du champ, tous dans les vagues 2022 à 2025. Le statut d'occupation distingue les locataires, les propriétaires accédants, qui remboursent un emprunt sur leur résidence principale, et les propriétaires non accédants. L'ancienneté dans le logement est l'écart entre l'année d'enquête et l'année d'entrée dans le logement.
+
+\paragraph{Le revenu.} Le niveau de vie usuel, revenu disponible par unité de consommation (UC), est un mauvais contrôle dans un modèle de naissance, pour deux raisons : les UC comptent le nouveau-né, ce qui abaisse mécaniquement le niveau de vie mesuré des ménages qui viennent d'avoir un enfant, et le revenu disponible inclut des transferts que la naissance déclenche, prestations familiales en tête. Nous mesurons donc le niveau de vie \emph{avant la naissance} :
+\begin{equation}\label{eq:niveau_vie}
+y_i = \frac{R_i^{\text{disp}} - PF_i - MS_i - AL_i}{UC_i^{\text{avant}}},
+\end{equation}
+où $R^{\text{disp}}$ est le revenu disponible, $PF$ les prestations familiales, $MS$ les minima sociaux, $AL$ les aides au logement, et $UC^{\text{avant}}$ les unités de consommation de l'échelle de l'OCDE modifiée (1 pour le premier adulte, 0,5 par personne de 14 ans ou plus, 0,3 par enfant de moins de 14 ans) calculées sans le nouveau-né. Le revenu, qui porte sur l'année précédant l'enquête, est exprimé en euros constants de 2025.
+
+\paragraph{Autres variables.} Les contrôles comprennent l'âge de la femme, la catégorie socioprofessionnelle de la personne de référence, un déménagement dans l'année, le degré d'urbanisation de la commune et la zone d'études et d'aménagement du territoire (ZEAT), seule géographie régionale diffusée de façon homogène. La ZEAT manque pour plus d'une observation sur cinq en 2014 ; la section~\ref{sec:robustesse} montre que cela ne change pas les résultats. Pour les naissances de rang deux ou plus, le nombre d'enfants et la taille du ménage sont mesurés \emph{avant} la naissance, les variables des fichiers comptant le nouveau-né.
+
+\paragraph{Le panel.} Une partie des ménages est réinterrogée d'une vague à l'autre. Sur les vagues consécutives de 2022 à 2025, nous suivons 7\,184 observations de couples d'une vague à la suivante. Nous suivons aussi chaque couple de sa première à sa dernière observation, de 2014 à 2018 ou de 2022 à 2025, pour compter les naissances survenues sur un à quatre ans : 5\,849 couples, dont 750 connaissent au moins une naissance après la vague de base.
+
+\subsection{Prix, crédit et tension}\label{sec:prix_donnees}
+
+\paragraph{Transactions immobilières.} La base DVF+ du Cerema enrichit les demandes de valeurs foncières de la direction générale des finances publiques : elle recense les mutations à titre onéreux depuis 2014, avec la nature et les caractéristiques des biens. Nous retenons les ventes d'un seul logement ancien, maison (code 111) ou appartement (code 121), situé dans une seule commune, de 2014 à 2025. Deux indices de prix en sont tirés. Le premier, joignable à SRCV, est le prix médian au mètre carré par ZEAT, année et type de bien. Le second, utilisé au recensement, est un indice hédonique par unité géographique et période (2014-2016, 2018-2020 et 2022-2024, autour de chaque recensement), estimé par
+\begin{equation}\label{eq:hedonique}
+\ln \frac{P_v}{S_v} = \lambda_{u(v),\,\pi(v)} + \kappa_{\text{type}(v) \times \text{pièces}(v)} + e_v ,
+\end{equation}
+où $P_v/S_v$ est le prix au mètre carré de la vente $v$, $\lambda_{u,\pi}$ un effet fixe d'unité $u$ et de période $\pi$, qui constitue l'indice, et $\kappa$ un effet fixe croisant le type de bien et le nombre de pièces. L'indice n'est pas calculé sous trente ventes dans la période. La hausse nationale des prix réels, entre 2014-2016 et 2022-2024, à commune donnée, est de 12,0\,\% (26,4\,\% en nominal, pour une hausse des prix à la consommation de 14,4\,\%).
+
+\paragraph{Crédit.} Le taux moyen des crédits nouveaux à l'habitat et le montant des crédits nouveaux proviennent de la Banque de France (statistiques MIR, Webstat). Ils permettent de calculer une capacité d'achat : la surface d'appartement, au prix médian au mètre carré, qu'achète un ménage au revenu médian consacrant le tiers de son revenu à un emprunt sur 25 ans, frais d'acquisition de 7,5\,\% compris.
+
+\paragraph{Zonage.} Le zonage A/B/C du logement classe les communes selon la tension de leur marché immobilier, de A bis (la plus tendue) à C. Nous utilisons la liste des communes de 2022 (ministère chargé du logement), rattachées aux cantons-ou-villes par la table d'appartenance géographique de l'Insee. La tension d'un territoire est la part de sa population résidant en zone A bis, A ou B1. Le zonage est fixé d'après les loyers et les prix : il décrit la tension, il n'est pas exogène.
+
+\subsection{Ce qu'ont vécu les couples entre 2014 et 2025}\label{sec:descriptif}
+
+Le tableau~\ref{tab:rp_place} décrit la place disponible au recensement. En 2014, 73,3\,\% des couples sans enfant avaient la place d'un enfant, 22,2\,\% ne l'avaient pas et 4,4\,\% manquaient déjà d'une pièce ; en 2023, 75,5, 20,9 et 3,6\,\%. Neuf couples sans enfant sur dix qui n'ont pas la place d'un enfant vivent dans moins de 60 m². Chez les parents, la part de ceux à qui une pièce manque déjà a un peu progressé, de 7,5 à 8,8\,\%. Le tableau~\ref{tab:rp_surface} donne la répartition par tranche de surface : elle est presque stable sur la période, la part des couples sans enfant logés dans moins de 60 m² passant de 33,3 à 32,1\,\%. Au recensement, les conditions de logement des couples ne se sont donc pas dégradées entre 2014 et 2023 ; celles des couples sans enfant se sont plutôt un peu améliorées.
+
+\input{tableaux/wp_rp_place}
+\input{tableaux/wp_rp_surface}
+
+Le crédit, en revanche, a connu un choc (tableau~\ref{tab:credit}). Le taux moyen des crédits à l'habitat, de 3,0\,\% en 2014, est descendu à 1,1\,\% en 2021, puis remonté à 3,4\,\% en 2024. Les crédits nouveaux, de 117 milliards d'euros de 2025 en 2014, ont culminé à 257 milliards en 2021 et sont retombés à 111 milliards en 2024 ; les ventes de logements anciens ont suivi, de plus d'un million en 2021 à 714\,000 en 2024. La capacité d'achat d'un ménage au revenu médian de 2014 a ainsi oscillé entre 75 et 92 m² d'appartement, et l'effort pour acheter 60 m² au prix médian, de 22 à 23\,\% du revenu médian entre 2016 et 2021, est revenu à 26\,\% environ en 2023-2025, son niveau de 2014 ; il atteint 39 à 40\,\% en région parisienne. La mobilité résidentielle a reculé : au recensement, la part des couples ayant changé de logement dans l'année passe de 15,6\,\% en 2014 à 13,8\,\% en 2023 ; dans SRCV, la part des couples installés depuis moins de deux ans passe de 15 à 16\,\% en 2014-2018 à 9 à 11\,\% en 2022-2025, rupture qui tient en partie à la refonte de l'enquête.
+
+\input{tableaux/wp_credit}
+
+SRCV donne de l'évolution des surfaces une image moins favorable que le recensement. Sur le champ des couples, la surface moyenne pondérée passe de 102,8 m² en 2014 à 100,9 m² en 2025, mais la médiane recule de 96 à 90 m², et la part des couples sans enfant logés sous 50 m² passe de 14,6 à 19,1\,\%. Le recul se concentrerait chez les jeunes locataires et dans les grandes unités urbaines (graphiques~\ref{fig:age} et~\ref{fig:age_densite}). La section~\ref{sec:ponderation} montre que cette dégradation n'apparaît qu'avec les poids des vagues récentes de SRCV : sans pondération, les surfaces sont stables. Les graphiques qui suivent sont donc à lire comme une description de l'enquête pondérée, non comme une évolution avérée. Le coût au mètre carré n'a presque pas augmenté en termes réels (de 13,7 à 13,9 € par mois) et le niveau de vie a progressé de 27,7 à 31,1 milliers d'euros par UC.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{graph_age_ecart_surface}
+\caption{Évolution de la surface du logement des ménages de 20 à 39 ans entre 2014 et 2025 dans SRCV, par classe d'âge et statut d'occupation (m²)}\label{fig:age}
+\par\vspace{0.2em}
+\begin{minipage}{0.85\linewidth}\scriptsize
+\textit{Champ} : ménages dont la personne de référence a de 20 à 39 ans, locataires et propriétaires accédants, France entière. \textit{Lecture} : entre 2014 et 2025, la surface moyenne pondérée des logements des locataires de 35-39 ans a reculé de 6,0 m² ; le trait représente plus ou moins un écart-type. \textit{Méthode} : écart des moyennes pondérées des vagues 2014 et 2025, traitées comme deux échantillons indépendants ; moins de 30 observations : écart non calculé. Les poids de la vague 2025 relèvent la part des petits logements (section~\ref{sec:ponderation}). \textit{Source} : Insee, SRCV 2014 et 2025 ; calculs de l'auteur.
+\end{minipage}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{graph_age_densite_ecart_surface}
+\caption{Évolution de la surface du logement entre 2014 et 2025 dans SRCV, par classe d'âge et taille d'unité urbaine (m²)}\label{fig:age_densite}
+\par\vspace{0.2em}
+\begin{minipage}{0.85\linewidth}\scriptsize
+\textit{Champ, méthode et source} : voir graphique~\ref{fig:age}. Unités urbaines regroupées en deux tranches, faute d'effectifs : moins de 200\,000 habitants (communes rurales comprises) et 200\,000 habitants ou plus (agglomération parisienne comprise).
+\end{minipage}
+\end{figure}

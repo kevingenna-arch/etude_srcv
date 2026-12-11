@@ -1,0 +1,34 @@
+% Repris de pdf/article/article_logement_fecondite.tex (octobre 2026, tab:panel), sans changement de chiffres.
+% Chiffres SRCV 2014-2025 : sorties *_2014 des scripts 29.
+\begin{table}[htbp]
+\centering\small
+\begin{threeparttable}
+\caption{Coupe et panel : effet de dix mètres carrés sur la naissance contemporaine et sur la naissance suivante}\label{tab:panel}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& Tous les couples & Installés & \shortstack{Premier enfant,\\installés} \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Coupe des vagues 2022 à 2024, naissance en $t$}} \\
+Surface (+10 m²) & 0,30\sym{***} & 0,23\sym{**} & 0,38 \\
+                 & (0,08) & (0,08) & (0,30) \\
+Observations / naissances & 10\,402 / 771 & 8\,549 / 545 & 1\,419 / 190 \\
+\addlinespace
+\multicolumn{4}{@{}l}{\textit{(a) Échantillon du panel, naissance en $t$}} \\
+Surface (+10 m²) & 0,31\sym{**} & 0,26\sym{**} & 0,28 \\
+                 & (0,10) & (0,10) & (0,38) \\
+Observations / naissances & 7\,184 / 526 & 5\,963 / 378 & 1\,014 / 139 \\
+\addlinespace
+\multicolumn{4}{@{}l}{\textit{(b) Échantillon du panel, naissance entre $t$ et $t+1$}} \\
+Surface (+10 m²) & 0,26\sym{*} & 0,09 & $-$0,36 \\
+                 & (0,11) & (0,12) & (0,35) \\
+Observations / naissances & 7\,184 / 395 & 5\,963 / 272 & 875 / 84 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \sym{***} $p<0{,}001$ ; \sym{**} $p<0{,}01$ ; \sym{*} $p<0{,}05$. Erreurs-types entre parenthèses.
+\item \textit{Champ} : couples dont la femme a de 15 à 49 ans, vagues 2022 à 2024 ; échantillon du panel : couples observés en $t$ et en $t+1$. Installés : dans leur logement depuis au moins trois ans en $t$.
+\item \textit{Modèle} : spécification du tableau~\ref{tab:surface}, identique dans les trois blocs ; seule change la naissance expliquée. En (b), le rang et les contrôles de composition sont ceux observés en $t$.
+\item \textit{Source} : Insee, SRCV 2022-2025 ; calculs de l'auteur.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

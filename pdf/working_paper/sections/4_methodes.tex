@@ -1,0 +1,163 @@
+% =====================================================================
+\section{Stratégie économétrique}\label{sec:methodes}
+
+Cette section écrit les modèles estimés. Les indices sont les suivants : $i$ désigne un couple (ou une femme), $t$ un millésime du recensement ou une vague de SRCV, $a$ l'âge détaillé de la femme, $d$ le département, $k$ le canton-ou-ville, $u$ une unité géographique des modèles spatiaux. Sauf mention contraire, les estimations sont pondérées par les poids de sondage.
+
+\subsection{Recensement : la coupe}\label{sec:m_rp}
+
+\paragraph{Modèle de référence.} Compte tenu des effectifs, nous estimons au recensement des modèles linéaires de probabilité, dont les coefficients se lisent directement en points de pourcentage. Pour chaque millésime $t$ et chaque rang (premier enfant ; rang deux ou plus), la probabilité qu'un couple ait eu un enfant dans l'année s'écrit
+\begin{equation}\label{eq:rp_lpm}
+B_i = \sum_{s \neq s_0} \beta_s\, \1[L_i = s] + X_i'\delta + \alpha_{a(i)} + \mu_{d(i)} + \varepsilon_i ,
+\end{equation}
+où $L_i$ est la situation de logement du couple, mesurée selon le modèle par la place pour un enfant de plus (trois situations, référence : la place), par la tranche de surface (sept tranches, référence : 80 à 99 m²), ou par les deux à la fois ; $\alpha_a$ et $\mu_d$ sont des effets fixes d'âge détaillé de la femme et de département. Les contrôles $X_i$ comprennent le diplôme de la femme (quatre postes), son activité et celle de son conjoint, sa catégorie socioprofessionnelle, le statut d'occupation (quatre postes), un changement de logement depuis un an et la taille de la commune (six classes) ; pour les rangs deux et plus, le nombre d'enfants avant la naissance (un, deux, trois ou plus) et la taille du ménage avant la naissance, $\min(\text{personnes} - B_i, 10)$. Les erreurs-types sont regroupées par canton-ou-ville (1\,989 à 1\,990 grappes). Le revenu et le coût du logement, absents du recensement, ne sont pas contrôlés.
+
+Deux choix méritent d'être justifiés. Le premier est le contrôle du statut d'occupation et du changement de logement, qui font partie du même choix résidentiel que la place : les contrôler retire peut-être une part légitime de son effet, et l'estimation est en ce sens prudente. Le second est le modèle linéaire plutôt que le probit : avec près de deux millions d'observations et des effets fixes nombreux, il est plus simple à estimer, et ses coefficients sont proches des effets marginaux moyens d'un probit tant que les probabilités ne sont pas proches de zéro.
+
+\paragraph{Écarts relatifs.} Le taux de première naissance a reculé de 15 à 13\,\% environ entre 2014 et 2023, et il varie fortement avec l'âge et l'ancienneté dans le logement : un même écart en points n'a pas le même sens dans tous les sous-champs. Nous rapportons donc chaque effet au taux de naissance observé du groupe de référence dans le même sous-champ :
+\begin{equation}\label{eq:relatif}
+\rho_s = \frac{\hat\beta_s}{\tau_{\text{réf}}},
+\qquad
+\tau_{\text{réf}} = \frac{\sum_{i \in \text{réf}} w_i B_i}{\sum_{i \in \text{réf}} w_i},
+\end{equation}
+où le groupe de référence est celui des couples qui ont la place d'un enfant (modèle en place) ou qui vivent dans 80 à 99 m² (modèle en surface). « Une probabilité inférieure de 60\,\% » se lit alors par rapport aux couples comparables qui ont la place.
+
+\paragraph{Ancienneté dans le logement.} Le modèle~\eqref{eq:rp_lpm} est réestimé sur trois sous-champs définis par l'ancienneté d'emménagement : les couples arrivés depuis moins de deux ans, dont le logement a pu être choisi pour l'enfant ; ceux installés depuis deux ans ou plus, dont l'enfant né dans l'année a été conçu dans le logement actuel ; ceux installés depuis cinq ans ou plus, dont le logement précède vraisemblablement le projet d'enfant. La remarque~\ref{rem:projet} en donne la lecture : l'écart entre arrivés récents et installés mesure la part de l'anticipation, l'effet chez les installés majore l'effet causal.
+
+\paragraph{Profil par âge.} Pour distinguer report et renoncement, les trois millésimes sont empilés, et l'effet de l'absence de place, $SP_i = \1[L_i \in \{\text{pas de place}, \text{pièce manquante}\}]$, varie avec la classe d'âge $g(i)$ de la femme :
+\begin{equation}\label{eq:rp_age}
+B_i = \sum_{g} \theta_g\, \1[g(i) = g]\cdot SP_i + X_i'\delta + \alpha_{a(i) \times t(i)} + \mu_{d(i) \times t(i)} + \varepsilon_i ,
+\end{equation}
+sur les couples sans enfant, puis sur ceux installés depuis deux ans ou plus. Les effets fixes d'âge et de département sont propres à chaque millésime. Un report donne des $\theta_g$ forts aux jeunes âges, qui se réduisent, voire changent de signe, après 35 ans ; un renoncement, des $\theta_g$ qui persistent.
+
+\paragraph{Taille de la commune.} Le modèle à deux régions prédit une fécondité urbaine plus faible, qui disparaît à surface donnée. Nous estimons
+\begin{equation}\label{eq:rp_geo}
+B_i = \sum_{c \neq c_0} \gamma_c\, \1[C_i = c] + \Big[\sum_{s\neq s_0} \beta_s\, \1[L_i = s]\Big] + X_i'\delta + \alpha_{a(i)} + \varepsilon_i ,
+\end{equation}
+sans puis avec le terme entre crochets, où $C_i$ est la taille de la commune (référence : communes non découpées en IRIS). Les effets fixes de département sont retirés : ils absorberaient l'essentiel du contraste entre communes. La prédiction P6 est que $\gamma_c < 0$ pour les grandes villes sans contrôle de la place, et $\gamma_c \approx 0$ avec.
+
+\subsection{Recensement : mobilité et tension}\label{sec:m_mobilite}
+
+\paragraph{Mobilité résidentielle.} Sur les trois millésimes empilés, la probabilité qu'un couple ait changé de logement depuis un an, $M_i = \1[\text{IRAN}_i \neq 1]$, s'écrit
+\begin{equation}\label{eq:mobilite}
+M_i = \psi_{2019}\,\1[t(i) = 2019] + \psi_{2023}\,\1[t(i) = 2023] + X_i'\delta + \alpha_{a(i)} + \mu_{d(i)} + \varepsilon_i ,
+\end{equation}
+séparément par sous-population (ensemble, couples sans enfant, sans enfant sans place, parents, parents à qui une pièce manque). $\psi_t$ mesure l'écart de mobilité avec 2014 à caractéristiques données. Les contrôles sont le diplôme, l'activité des deux conjoints, la catégorie socioprofessionnelle, une indicatrice de naissance dans l'année et, sauf pour les couples sans enfant, le nombre d'enfants ; ils excluent le statut d'occupation et la taille de la commune, mesurés dans le logement actuel et donc après le déménagement. La place, mesurée elle aussi dans le logement actuel, ne sert qu'à définir les sous-populations.
+
+\paragraph{Tension départementale et calendrier.} Pour comparer les départements selon la tension qu'ont connue les jeunes couples, nous mesurons celle-ci par la part des couples sans enfant de 25 à 34 ans qui n'avaient pas la place d'un enfant au recensement de 2014, $T_d^{2014}$, et estimons sur les femmes en couple du recensement de 2023
+\begin{equation}\label{eq:tension_dept}
+Y_i = \kappa\, \frac{T_{d(i)}^{2014}}{10} + X_i'\delta + \alpha_{a(i)} + \varepsilon_i ,
+\end{equation}
+pour plusieurs issues $Y_i$ : l'âge de la mère à la première naissance (sans effet fixe d'âge), la probabilité d'une première naissance à 25-34 et à 35-44 ans, celle d'une deuxième naissance, la probabilité d'être sans enfant au foyer à 40-44 ans, le nombre d'enfants au foyer et la part des mères de 40-44 ans qui n'ont qu'un enfant, ou trois et plus. Les contrôles sont le diplôme, l'activité des deux conjoints et la catégorie socioprofessionnelle ; deux variantes ajoutent la taille de la commune et écartent l'Île-de-France. Les erreurs-types sont regroupées par département, niveau de l'exposition. Les femmes de 40 à 44 ans de 2023 avaient 31 à 35 ans en 2014 : elles ont vécu la tension mesurée. Plus de naissances tardives sans plus de femmes sans enfant indique un report ; plus de femmes sans enfant, des naissances perdues.
+
+\subsection{SRCV : la coupe}\label{sec:m_srcv}
+
+\paragraph{Probit.} Nous estimons un probit pondéré de la probabilité qu'un couple $i$ déclare une naissance lors de la vague $t$ :
+\begin{equation}\label{eq:probit}
+\Pr(B_{it} = 1) = \Phi\big(\beta_S\, S_{it} + \beta_c\, c_{it} + \beta_y\, y_{it} + X_{it}'\delta + \tau_t\big),
+\end{equation}
+où $S$ est la surface (en dizaines de mètres carrés), $c$ le coût au mètre carré, $y$ le niveau de vie avant la naissance~\eqref{eq:niveau_vie} (en dizaines de milliers d'euros) et $\tau_t$ un effet fixe de vague. Les contrôles $X$ comprennent le statut d'occupation, l'âge de la femme et son carré, un déménagement dans l'année, la catégorie socioprofessionnelle, le degré d'urbanisation et la ZEAT ; pour les naissances de rang deux ou plus, le nombre d'enfants et la taille du ménage avant la naissance. Le modèle est estimé par quasi-vraisemblance sur le plan de sondage (\texttt{svyglm}, lien probit), avec des erreurs-types regroupées par ménage.
+
+L'équation~\eqref{eq:probit} sépare les trois grandeurs que le modèle distingue : la quantité d'espace $x$, mesurée par la surface, son prix $p$, mesuré par le coût au mètre carré, et le revenu $w$, mesuré par le niveau de vie. Le taux d'effort, souvent utilisé, les combinerait en un seul ratio et les contraindrait à agir dans les mêmes proportions. Les prédictions P1 à P3 s'écrivent $\beta_S > 0$, $\beta_c = 0$ et $\beta_y = 0$.
+
+\paragraph{Effets marginaux moyens.} Nous rapportons des effets marginaux moyens, en points de pourcentage. Pour une variable continue $z$ de coefficient $\beta_z$,
+\begin{equation}\label{eq:ame}
+\text{EMM}_z = \frac{\sum_i w_i\, \varphi(\mathbf{x}_i'\hat{\boldsymbol\beta})}{\sum_i w_i}\,\hat\beta_z ,
+\qquad
+\text{EMM}_{s} = \frac{\sum_i w_i \big[\Phi(\mathbf{x}_i'\hat{\boldsymbol\beta}\,|\,s) - \Phi(\mathbf{x}_i'\hat{\boldsymbol\beta}\,|\,s_0)\big]}{\sum_i w_i}
+\end{equation}
+pour une modalité $s$ d'une variable qualitative, comparée à la référence $s_0$. Leurs erreurs-types sont obtenues par la méthode delta.
+
+\paragraph{Sous-champs et rang.} Le modèle est estimé sur l'ensemble des couples, sur les couples sans enfant (premier enfant) et sur les parents (rang deux ou plus). Deux restrictions rapprochent l'estimation du cadre du modèle : les couples installés dans leur logement depuis au moins trois ans, dont la surface est prédéterminée au sens du modèle, et ceux arrivés depuis moins de trois ans. Un modèle unique où l'effet de la surface varie selon le rang, $\beta_S + \beta_{S1}\1[k_i = 0]$, teste l'égalité des effets au premier enfant et aux suivants.
+
+\paragraph{Forme de la relation et recherche du seuil.} La surface entre ensuite en tranches (moins de 50, 50 à 69, 70 à 89, 90 à 119, 120 m² ou plus ; référence : 70 à 89 m²), puis en tranches plus fines sous 70 m². Pour localiser la marche sans choisir les bornes a priori, nous estimons, pour chaque seuil $c$ d'une grille allant de 35 à 75 m²,
+\begin{equation}\label{eq:seuil}
+\Pr(B_{it} = 1) = \Phi\big(\beta_c\, \1[S_{it} < c] + \mathbf{x}_{it}'\boldsymbol\delta + \tau_t\big),
+\qquad
+\hat c = \argmin_c\, \mathcal{D}(c),
+\end{equation}
+où $\mathcal{D}(c)$ est la déviance du modèle. Le profil de $\mathcal{D}(c)$ indique la précision avec laquelle le seuil est localisé.
+
+\paragraph{Place pour un enfant et hétérogénéité.} La place, construite comme au recensement, entre dans~\eqref{eq:probit} seule, avec la surface, ou avec une indicatrice de logement de moins de 60 m². L'hétérogénéité de l'effet de la surface est testée par des interactions avec les terciles de niveau de vie et la tranche d'unité urbaine, $\sum_q \beta_{S,q}\, S_{it}\,\1[q(i) = q]$, et un test de Wald de l'égalité des $\beta_{S,q}$.
+
+\paragraph{Prix de marché.} Le coût au mètre carré du logement occupé dépend des choix du ménage. Nous ajoutons à~\eqref{eq:probit} l'indice DVF+ du prix médian au mètre carré de la ZEAT, de l'année et du type de logement, $P_{z(i),t,\text{type}(i)}$, sur les observations dont le type de logement est connu. L'indice variant au niveau de la cellule ZEAT × année × type, nous comparons les erreurs-types regroupées par ménage et par cellule.
+
+\subsection{SRCV : le panel}\label{sec:m_panel}
+
+\paragraph{Panel annuel.} Sur les vagues consécutives de 2022 à 2025, nous mettons en regard le logement en $t$ et la naissance survenue entre $t$ et $t+1$, définie comme l'apparition dans le ménage, en $t+1$, d'un enfant né en $t$ ou $t+1$ et absent en $t$ :
+\begin{equation}\label{eq:panel}
+\Pr(B_{i,t\to t+1} = 1) = \Phi\big(\beta_S^{f}\, S_{it} + \beta_c\, c_{it} + \beta_y\, y_{it} + X_{it}'\delta + \tau_t\big).
+\end{equation}
+Pour isoler l'effet de l'ordre temporel, nous estimons exactement la spécification de la coupe sur l'échantillon du panel, en ne changeant que la naissance expliquée : la comparaison de $\beta_S^{f}$ à l'effet contemporain $\beta_S$ sur les mêmes observations constitue le test de P4. Nous calculons l'effet minimal détectable à 5\,\% avec une puissance de 80\,\%, $\text{EMD} = (z_{0,975} + z_{0,80})\,\widehat{\text{se}}(\hat\beta_S^f) \approx 2{,}8\,\widehat{\text{se}}$.
+
+\paragraph{Horizon long.} Chaque couple est suivi de sa première à sa dernière observation dans le groupe de panel 2014-2018 ou 2022-2025. L'issue est la survenue d'au moins une naissance entre la vague de base et la dernière observation, sur un horizon $h \in \{1, \dots, 4\}$ ans :
+\begin{equation}\label{eq:horizon}
+\Pr(B^{\text{fut}}_i = 1) = \Phi\big(\beta^{\text{fut}}\, L_{i,0} + X_{i,0}'\delta + \lambda\, B_{i,0} + \tau_{t_0(i) \times h(i)}\big),
+\end{equation}
+où $L_{i,0}$ est le logement à la vague de base (surface, moins de 60 m², ou place pour un enfant), $B_{i,0}$ une indicatrice de naissance à la vague de base, et $\tau_{t_0 \times h}$ un effet fixe croisant la vague de base et l'horizon de suivi. Pour les naissances suivantes, la place est mesurée à la vague de base avec la composition du ménage observée à cette date, nouveau-né éventuel compris. Les taux de naissance différant selon l'horizon, nous comparons les effets contemporain et futur en proportion du taux moyen de l'échantillon.
+
+\paragraph{Ordre des événements.} Sur des séquences de trois vagues successives $t-1$, $t$, $t+1$ du panel 2022-2025, nous appelons agrandissement un déménagement vers un logement plus grand d'au moins 10 m² ou d'une pièce, et comparons deux probabilités : celle d'une naissance entre $t$ et $t+1$ selon que le couple s'est agrandi ou non entre $t-1$ et $t$ ; celle d'un agrandissement entre $t$ et $t+1$ selon qu'une naissance est survenue ou non entre $t-1$ et $t$. Les effectifs étant faibles, les proportions ne sont pas pondérées et les écarts sont testés par le test exact de Fisher.
+
+\subsection{Décompositions de la baisse}\label{sec:m_decompo}
+
+\paragraph{Trois termes.} Au recensement, l'équivalent de l'indicateur conjoncturel de fécondité est la somme, de 15 à 49 ans, des taux de naissance par âge des femmes. Notons $p_c(a)$ la part des femmes d'âge $a$ qui vivent en couple, $r_c(a)$ et $r_h(a)$ les taux de naissance des femmes en couple et hors couple. Alors $\text{ICF} = \sum_a [p_c(a) r_c(a) + (1 - p_c(a)) r_h(a)]$, et la variation entre 2014 (indice 0) et 2023 (indice 1) se décompose exactement en
+\begin{equation}\label{eq:shift_share}
+\Delta\text{ICF} =
+\underbrace{\sum_a \big(p_{c1} - p_{c0}\big)\big(r_{c0} - r_{h0}\big)}_{\text{(1) vie en couple}}
++ \underbrace{\sum_a p_{c1}\big(r_{c1} - r_{c0}\big)}_{\text{(2) natalité des couples}}
++ \underbrace{\sum_a \big(1 - p_{c1}\big)\big(r_{h1} - r_{h0}\big)}_{\text{(3) natalité hors couple}},
+\end{equation}
+toutes les grandeurs étant évaluées à l'âge $a$. Le terme (1) mesure l'effet du recul de la vie en couple à âge donné, aux taux de 2014 ; le terme (2) celui de la baisse de la natalité des couples ; le terme (3) celui des femmes qui ne vivent pas en couple. L'âge étant neutralisé par construction, le vieillissement des couples ne joue sur aucun terme.
+
+\paragraph{Le logement des couples.} Le terme (2) se partage à son tour. Pour isoler la part des conditions de logement, nous construisons, à chaque âge, un taux de naissance contrefactuel des couples de 2023 qui auraient connu la répartition des situations de logement de 2014, à âge et nombre d'enfants donnés :
+\begin{equation}\label{eq:repond_rp}
+r_c^{\text{cf}}(a) = \sum_{k} \pi_1(k \mid a) \sum_{s} \omega_0(s \mid a, k)\, r_1(a, k, s),
+\qquad
+\text{Logement} = \sum_a p_{c1}(a)\big[r_{c1}(a) - r_c^{\text{cf}}(a)\big],
+\end{equation}
+où $\pi_1(k\mid a)$ est la répartition des couples de 2023 par nombre d'enfants $k$, $\omega_0(s\mid a,k)$ celle des couples de 2014 par situation de logement $s$, et $r_1(a,k,s)$ le taux de naissance de 2023 dans la cellule. La situation de logement est la surface (sept tranches), la place pour un enfant (trois situations), le statut d'occupation (quatre postes), puis les trois croisés. La part du recul attribuable au logement est $\text{Logement}/\Delta\text{ICF}$ : elle est positive si les conditions de logement se sont dégradées dans un sens défavorable aux naissances, négative sinon. Cette décomposition prend l'association observée pour causale ; elle majore donc, en valeur absolue, la part du logement.
+
+Les autres facteurs du terme (2) proviennent de travaux compagnons et sont repris sans être réestimés ici : l'effet du barème des prestations familiales et du quotient familial, estimé sur l'enquête Revenus fiscaux et sociaux, et celui de l'offre d'accueil du jeune enfant, estimé par département. Le résidu, terme (2) moins les facteurs identifiés, est la part non expliquée de la baisse de la natalité des couples.
+
+\paragraph{Vie en couple et tension.} La part du terme (1) liée à la tension du logement est tirée de comparaisons entre cantons-ou-villes. Sur les individus de 20 à 34 ans des trois recensements, la probabilité de vivre en couple s'écrit
+\begin{equation}\label{eq:tension_canton}
+C_i = \sum_{t \in \{2019, 2023\}} \lambda_t\, \frac{T_{k(i)}}{10}\, \1[t(i) = t] + \alpha_{a(i) \times t(i)} + \mu_{k(i)} \;[+\ \mu_{d(i) \times t(i)}]\;[+\ X_i'\delta] + \varepsilon_i ,
+\end{equation}
+où $T_k$ est la tension du canton-ou-ville, mesurée par la part des couples sans enfant de 25 à 34 ans sans place pour un enfant en 2014 (tension « interne »), ou par la part de sa population en zone A bis, A ou B1 (zonage). Avec les effets fixes de département × millésime, seule compte la tension relative aux cantons du même département. La part du recul de la vie en couple des femmes de 25 à 29 ans attribuable à la tension est $\hat\lambda_{2023}\,\bar T/10$ rapportée au recul observé, $\bar T$ étant la tension moyenne : c'est la comparaison avec un monde sans tension, une extrapolation.
+
+\paragraph{SRCV : transposition par rangs.} Dans SRCV, nous attribuons à chaque couple de 2025 la surface et le coût au mètre carré de même rang dans la distribution pondérée de 2014,
+\begin{equation}\label{eq:transposition}
+S_i^{\text{cf}} = \hat F_{2014}^{-1}\big(\hat F_{2025}(S_i)\big),
+\end{equation}
+où $\hat F$ est la fonction de répartition empirique pondérée, et nous ramenons la répartition des statuts d'occupation à celle de 2014 en multipliant les poids par $\pi_{2014}(\text{statut})/\pi_{2025}(\text{statut})$. Le modèle~\eqref{eq:probit}, estimé sur les couples installés depuis trois ans ou plus, prédit la probabilité moyenne de naissance $\bar p$ des couples de 2025 avec leur logement observé et $\bar p^{\text{cf}}$ avec le logement contrefactuel. La part de la baisse attribuable au logement est
+\begin{equation}\label{eq:part_srcv}
+\text{part} = \frac{\bar p^{\text{cf}}/\bar p - 1}{-\big(\text{ICF}_{2025} - \text{ICF}_{2014}\big)/\text{ICF}_{2014}} ,
+\end{equation}
+la variation relative de l'ICF de l'Insee servant de dénominateur. La surface entre linéairement ou en tranches (seuil à 50 ou à 60 m²). Les intervalles de confiance sont obtenus par un bootstrap de 500 réplications, qui tire les ménages avec remise au sein de chaque vague, réestime le modèle et refait les contrefactuels ; nous retenons les centiles 2,5 et 97,5.
+
+\paragraph{Le canal de la mobilité.} Le recul de la mobilité a pu bloquer des couples sans place dans leur logement. Un ordre de grandeur, qui majore ce canal, est
+\begin{equation}\label{eq:canal_mobilite}
+\Delta r_1^{\text{mob}} \approx s \times \Delta m \times g ,
+\end{equation}
+où $s$ est la part des couples sans enfant sans place, $\Delta m$ le recul de leur mobilité à caractéristiques données (équation~\eqref{eq:mobilite}), et $g$ l'écart de taux de première naissance entre les couples arrivés récemment dans un logement avec place et les couples installés sans place. Ce dernier écart, brut, inclut l'anticipation : il majore le gain d'un déménagement.
+
+\subsection{Modèles spatiaux}\label{sec:m_spatial}
+
+Les comparaisons entre départements ou cantons peuvent refléter des déplacements de population : un couple qui veut un enfant quitte une commune tendue pour sa périphérie. Pour en tenir compte, nous ajoutons à la tension d'un territoire celle de ses voisins, sur trois échelles emboîtées. L'échelle « mixte » retient la commune quand le recensement la donne aux trois millésimes (communes découpées en IRIS), le reste du canton-ou-ville sinon (3\,411 unités) ; la deuxième est le canton-ou-ville (1\,989 unités) ; la troisième est l'aire d'attraction des villes de 2020 (748 unités, le canton restant l'unité hors attraction des villes). Les déplacements du centre vers la périphérie restant à l'intérieur d'une aire, un effet qui subsiste à cette échelle n'est pas qu'un tri résidentiel ; un effet qui grandit quand l'unité rétrécit en est un.
+
+\paragraph{Modèle SLX avec tension fixe.} Notons $T_u$ la tension de l'unité (part de la population en zone A bis, A ou B1) et $T_u^{(r)}$ la tension moyenne, pondérée par la population légale, des unités dont le centre se trouve dans la couronne $r$ autour de celui de $u$ (0-20 et 20-50 km ; 0-50 km pour les aires). Sur des cellules unité × âge × millésime, l'issue $Y_{iut}$ s'écrit
+\begin{equation}\label{eq:slx}
+Y_{iut} = \sum_{t \in \{2019, 2023\}} \1[t] \Big(\theta_{0t}\, \frac{T_u}{10} + \sum_r \theta_{rt}\, \frac{T_u^{(r)}}{10}\Big) + \mu_u + \alpha_{a \times t} \;[+\ \mu_{d(u) \times t}] + \varepsilon_{iut},
+\end{equation}
+pondérée par l'effectif des cellules, avec des erreurs-types regroupées par département. L'effet « uniforme » $\theta_{0t} + \sum_r \theta_{rt}$ est celui d'une tension plus forte de dix points partout ; il se compare à l'effet de l'unité seule pour juger du tri résidentiel. Les issues sont la part des femmes et des hommes de 25 à 29 ans en couple, la part des femmes de 25 à 29 ans vivant seules, et le taux de première naissance des couples sans enfant dont la femme a de 20 à 44 ans, tous puis installés (même logement un an plus tôt).
+
+\paragraph{Modèle SLX avec prix.} Le zonage est fixe ; les prix varient. Le second modèle remplace la tension par l'indice hédonique de prix~\eqref{eq:hedonique} de l'unité et de ses couronnes, en niveaux, avec effets fixes d'unité :
+\begin{equation}\label{eq:slx_prix}
+Y_{iut} = \theta_0\, \lambda_{ut} + \sum_r \theta_r\, \lambda_{ut}^{(r)} + \mu_u + \alpha_{a \times t} \;[+\ \mu_{d(u) \times t}] + \varepsilon_{iut},
+\end{equation}
+où $\lambda_{ut}$ est le logarithme de l'indice. Avec les effets fixes d'unité et de millésime, seule compte l'évolution relative des prix de l'unité et de ses voisines ; la hausse nationale est absorbée. L'effet d'une hausse relative de 10\,\% est $\ln(1{,}1) \times (\theta_0 + \sum_r\theta_r)$. Multiplier cet effet par la hausse nationale des prix réels donne un ordre de grandeur de la part du recul associée à la hausse générale des prix, en supposant qu'une hausse générale agit comme une hausse relative.
+
+\paragraph{Interdépendance.} Enfin, l'évolution 2014-2023 de la part des femmes de 25 à 29 ans en couple, $\Delta_u$, est-elle liée entre unités voisines ? Avec une matrice de voisinage $W$ normalisée en ligne (unités mixtes à moins de 20 km, au moins les quatre plus proches), nous calculons l'indice de Moran de $\Delta_u$ et celui des résidus d'une régression de $\Delta_u$ sur la tension et des effets fixes de département, puis estimons un modèle de Durbin spatial
+\begin{equation}\label{eq:sdm}
+\Delta_u = \rho\, (W\Delta)_u + \beta\, T_u + \vartheta\, (WT)_u + \mu_{d(u)} + e_u ,
+\end{equation}
+dont nous rapportons les impacts direct, indirect et total de la tension, $\big[(I - \rho W)^{-1}(\beta I + \vartheta W)\big]$ moyennés au sens de LeSage et Pace (2009). Les unités de moins de trente femmes observées sont écartées. Le modèle distingue mal une diffusion véritable d'un choc commun aux unités voisines.

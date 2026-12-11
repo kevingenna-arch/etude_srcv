@@ -1,0 +1,43 @@
+% Engendré par pdf/working_paper/construire_tableaux_wp.py (script 53, blocs B1 et B2) : ne pas modifier à la main.
+\begin{table}[htbp]
+\centering\footnotesize
+\begin{threeparttable}
+\caption{Mobilité résidentielle des couples : part des couples qui ont changé de logement depuis un an}\label{tab:mobilite}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& 2014 & 2019 & 2023 \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{A. Part des couples mobiles (\%)}} \\
+Ensemble des couples & 15{,}6 & 15{,}3 & 13{,}8 \\
+Locataires du parc privé & 30{,}6 & 28{,}8 & 26{,}0 \\
+Locataires HLM & 15{,}2 & 13{,}8 & 11{,}1 \\
+Propriétaires & 9{,}2 & 9{,}9 & 9{,}3 \\
+Sans enfant, place pour un enfant & 28{,}7 & 28{,}8 & 26{,}8 \\
+Sans enfant, pas de place & 34{,}2 & 32{,}6 & 29{,}2 \\
+Sans enfant, il manque une pièce & 34{,}1 & 31{,}2 & 27{,}1 \\
+Parents, place pour un enfant & 10{,}5 & 10{,}4 & 8{,}9 \\
+Parents, pas de place & 9{,}2 & 8{,}9 & 7{,}7 \\
+Parents, il manque une pièce & 9{,}7 & 9{,}1 & 7{,}3 \\
+\addlinespace
+\multicolumn{4}{@{}l}{\textit{B. Écart avec 2014 à caractéristiques données (points ; entre crochets, en \% du taux de 2014)}} \\
+Ensemble des couples & réf. : 15{,}6 & $-$0{,}08 [$-$1\,\%] & $-$1{,}38\sym{***} [$-$9\,\%] \\
+  &  & (0{,}05) & (0{,}07) \\
+Couples sans enfant & réf. : 30{,}2 & $-$0{,}33\sym{**} [$-$1\,\%] & $-$2{,}80\sym{***} [$-$9\,\%] \\
+  &  & (0{,}10) & (0{,}12) \\
+Sans enfant, sans place & réf. : 34{,}2 & $-$1{,}08\sym{***} [$-$3\,\%] & $-$4{,}27\sym{***} [$-$12\,\%] \\
+  &  & (0{,}26) & (0{,}36) \\
+Parents & réf. : 10{,}3 & $-$0{,}04 [0\,\%] & $-$1{,}04\sym{***} [$-$10\,\%] \\
+  &  & (0{,}05) & (0{,}06) \\
+Parents à qui il manque une pièce & réf. : 9{,}7 & $-$0{,}49\sym{***} [$-$5\,\%] & $-$2{,}06\sym{***} [$-$21\,\%] \\
+  &  & (0{,}11) & (0{,}18) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \sym{***} $p<0{,}001$ ; \sym{**} $p<0{,}01$ ; \sym{*} $p<0{,}05$. Erreurs-types entre parenthèses, regroupées par canton-ou-ville.
+\item \textit{Mobile} : couple qui ne résidait pas dans le même logement un an avant la collecte (indicateur IRAN). Statut d'occupation et place pour un enfant de plus mesurés dans le logement actuel.
+\item \textit{Modèle (panneau B)} : équation~\eqref{eq:mobilite} ; probabilité linéaire pondérée sur les trois millésimes empilés, indicatrices de millésime (référence 2014), effets fixes d'âge détaillé et de département, diplôme, activité des deux conjoints, catégorie socioprofessionnelle, naissance dans l'année ; nombre d'enfants, sauf pour les couples sans enfant. Sans place : pas de place pour un enfant de plus ou pièce manquante.
+\item \textit{Lecture} : en 2023, à caractéristiques données, la mobilité des couples sans enfant qui n'ont pas la place d'un enfant est inférieure de 4,27 points à celle de 2014, qui était de 34,2\,\%.
+\item \textit{Source} : Insee, recensements de la population ; calculs de l'auteur.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

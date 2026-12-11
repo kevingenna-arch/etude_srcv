@@ -1,0 +1,39 @@
+% Engendré par pdf/working_paper/construire_tableaux_wp.py (script 55) : ne pas modifier à la main.
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\caption{Tension du logement en 2014 et calendrier de la fécondité en 2023, par département : effet de dix points de tension}\label{tab:tension_dept}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& Moyenne & \shortstack{Contrôles\\individuels} & \shortstack{+ taille\\de commune} & \shortstack{Hors\\Île-de-France} \\
+\midrule
+Âge à la première naissance (années) & 30{,}0 & 0{,}425\sym{***} & 0{,}428\sym{***} & 0{,}528\sym{***} \\
+  &  & (0{,}026) & (0{,}049) & (0{,}057) \\
+Première naissance, sans enfant, 25-34 ans & 15{,}0 & $-$0{,}93\sym{***} & 0{,}22 & $-$1{,}16\sym{***} \\
+  &  & (0{,}24) & (0{,}18) & (0{,}28) \\
+Première naissance, sans enfant, 35-44 ans & 10{,}8 & 0{,}46\sym{***} & 0{,}61\sym{***} & 0{,}53\sym{**} \\
+  &  & (0{,}12) & (0{,}14) & (0{,}16) \\
+Deuxième naissance, un enfant, 25-34 ans & 20{,}0 & $-$0{,}03 & 0{,}25 & $-$0{,}56\sym{*} \\
+  &  & (0{,}12) & (0{,}29) & (0{,}24) \\
+Deuxième naissance, un enfant, 35-44 ans & 9{,}1 & 0{,}60\sym{***} & 0{,}38\sym{\dag} & 0{,}31 \\
+  &  & (0{,}11) & (0{,}20) & (0{,}19) \\
+Sans enfant au foyer, 40-44 ans & 9{,}4 & 0{,}49\sym{*} & $-$0{,}12 & 0{,}54\sym{**} \\
+  &  & (0{,}22) & (0{,}19) & (0{,}17) \\
+Nombre d'enfants au foyer, 40-44 ans & 2{,}0 & 0{,}011 & 0{,}007 & $-$0{,}020 \\
+  &  & (0{,}013) & (0{,}021) & (0{,}019) \\
+Un seul enfant, mères de 40-44 ans & 22{,}2 & 0{,}07 & $-$0{,}06 & 0{,}76 \\
+  &  & (0{,}31) & (0{,}61) & (0{,}63) \\
+Trois enfants ou plus, mères de 40-44 ans & 28{,}4 & 1{,}25\sym{**} & 0{,}13 & $-$0{,}32 \\
+  &  & (0{,}47) & (0{,}79) & (0{,}73) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \sym{***} $p<0{,}001$ ; \sym{**} $p<0{,}01$ ; \sym{*} $p<0{,}05$ ; \sym{\dag} $p<0{,}10$. Erreurs-types entre parenthèses, regroupées par département.
+\item \textit{Tension} : part des couples sans enfant de 25 à 34 ans qui n'ont pas la place d'un enfant de plus, par département, au recensement de 2014 (médiane 14\,\%, Paris 72\,\%).
+\item \textit{Modèle} : équation~\eqref{eq:tension_dept} ; femmes en couple (famille principale) du recensement de 2023, probabilité linéaire pondérée (régression linéaire pour l'âge à la première naissance et le nombre d'enfants) ; contrôles individuels : effets fixes d'âge détaillé (sauf pour l'âge à la naissance), diplôme, activité des deux conjoints, catégorie socioprofessionnelle. Les enfants partis du foyer ne sont pas comptés. Effets en points de pourcentage pour dix points de tension, sauf l'âge (années) et le nombre d'enfants (enfants).
+\item \textit{Lecture} : là où la tension de 2014 était plus forte de dix points, les mères de 2023 avaient leur premier enfant 0,42 an plus tard.
+\item \textit{Source} : Insee, recensements de la population 2014 et 2023 ; calculs de l'auteur.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

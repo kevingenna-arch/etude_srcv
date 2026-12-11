@@ -1,0 +1,43 @@
+% Repris de pdf/article/article_logement_fecondite.tex (octobre 2026, tab:pieces), sans changement de chiffres.
+% Chiffres SRCV 2014-2025 : sorties *_2014 des scripts 44.
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\caption{Place pour un enfant de plus selon la norme de peuplement : répartition des couples, taux de naissance et effets marginaux moyens}\label{tab:pieces}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{3}{c}{Premier enfant} & \multicolumn{3}{c}{Rang 2 et plus} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\multicolumn{7}{@{}l}{\textit{A. Répartition des couples et taux de naissance}} \\
+& Part (\%) & \shortstack{Surface\\médiane (m²)} & Taux (\%) & Part (\%) & \shortstack{Surface\\médiane (m²)} & Taux (\%) \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Place pour un enfant de plus & 73,5 & 84 & 18,6 & 79,7 & 110 & 8,0 \\
+Pas de place                 & 23,4 & 47 & 7,7  & 12,3 & 80  & 4,2 \\
+Il manque déjà une pièce     & 3,1  & 29 & 2,4  & 8,0  & 70  & 6,5 \\
+\addlinespace
+\multicolumn{7}{@{}l}{\textit{B. Effets marginaux moyens (points) ; référence : place pour un enfant de plus}} \\
+& (1) & (2) & (3) & (4) & (5) & (6) \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Pas de place             & $-$10,17\sym{***} & $-$9,88\sym{***} & $-$7,96\sym{***} & $-$2,11\sym{**} & $-$1,81\sym{*} & $-$2,08\sym{**} \\
+                         & (1,46) & (1,50) & (2,02) & (0,77) & (0,79) & (0,78) \\
+Il manque déjà une pièce & $-$13,00\sym{***} & $-$12,78\sym{***} & $-$11,35\sym{***} & $-$1,80\sym{*} & $-$1,38 & $-$1,58 \\
+                         & (2,15) & (2,21) & (2,69) & (0,88) & (0,92) & (0,98) \\
+Surface (+10 m²)         & & 0,22 & & & 0,26\sym{**} & \\
+                         & & (0,21) & & & (0,08) & \\
+Moins de 60 m²           & & & $-$4,50\sym{*} & & & $-$0,75 \\
+                         & & & (2,26) & & & (1,29) \\
+Observations             & 4\,336 & 4\,336 & 4\,336 & 15\,192 & 15\,192 & 15\,192 \\
+Taux de naissance (\%)   & \multicolumn{3}{c}{13,8} & \multicolumn{3}{c}{6,3} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \sym{***} $p<0{,}001$ ; \sym{**} $p<0{,}01$ ; \sym{*} $p<0{,}05$. Erreurs-types entre parenthèses, regroupées au niveau du ménage.
+\item \textit{Norme de peuplement} : une pièce de séjour, une pièce par couple, une pièce par autre personne de 19 ans ou plus ; pour les moins de 19 ans, une pièce pour deux enfants s'ils ont moins de 7 ans ou sont de même sexe, une pièce par enfant sinon. Composition du ménage avant la naissance, nouveau-né exclu. Un couple a la place d'un enfant de plus si un enfant supplémentaire, quel que soit son sexe, peut être logé selon la norme, dans une pièce libre ou dans la chambre d'un autre enfant.
+\item \textit{Champ} : couples dont la femme a de 15 à 49 ans ; panneau A, vagues 2014, 2018, 2024 et 2025, moyennes pondérées (les vagues 2022 et 2023 sont écartées en raison de l'anomalie de pondération) ; panneau B, toutes les vagues.
+\item \textit{Modèle} : spécification du tableau~\ref{tab:surface}, la place disponible remplaçant la surface (colonnes 1 et 4), puis s'ajoutant à la surface (2 et 5) ou à une indicatrice de logement de moins de 60 m² (3 et 6).
+\item \textit{Lecture} : 23,4\,\% des couples sans enfant n'ont pas la place d'un enfant ; leur probabilité de première naissance est inférieure de 10,17 points à celle des couples qui l'ont, à caractéristiques données.
+\item \textit{Source} : Insee, SRCV ; calculs de l'auteur.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

@@ -1,0 +1,37 @@
+% Engendré par pdf/working_paper/construire_tableaux_wp.py (script 68, blocs Par diplome et Par groupe socioprofessionnel) : ne pas modifier à la main.
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{threeparttable}
+\caption{Décomposition du recul des naissances par femme de 25 à 49 ans entre 2014 et 2023, par diplôme et groupe socioprofessionnel de la femme}\label{tab:decompo_groupes}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+& \multicolumn{2}{c}{\shortstack{Part des\\femmes (\%)}} & \multicolumn{2}{c}{\shortstack{Naissances\\par femme}} & & \multicolumn{3}{c}{Part du recul (\%)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){7-9}
+& 2014 & 2023 & 2014 & 2023 & \shortstack{Variation\\(\%)} & \shortstack{Vie en\\couple} & \shortstack{Logement\\des couples} & \shortstack{Autres, couples\\et hors couple} \\
+\midrule
+\multicolumn{9}{@{}l}{\textit{A. Diplôme}} \\
+Ensemble, 25-49 ans &  &  & 1{,}55 & 1{,}36 & $-$11{,}9 & 43 & $-$9 & 65 \\
+Sans diplôme ou infra CAP & 15{,}8 & 11{,}2 & 1{,}58 & 1{,}49 & $-$5{,}8 & 74 & $-$15 & 41 \\
+CAP-BEP & 19{,}7 & 14{,}2 & 1{,}46 & 1{,}39 & $-$5{,}4 & 65 & $-$25 & 60 \\
+Baccalauréat & 20{,}1 & 20{,}4 & 1{,}51 & 1{,}35 & $-$10{,}2 & 50 & $-$12 & 62 \\
+Supérieur & 44{,}3 & 54{,}3 & 1{,}58 & 1{,}36 & $-$13{,}9 & 43 & $-$9 & 66 \\
+\addlinespace
+\multicolumn{9}{@{}l}{\textit{B. Groupe socioprofessionnel}} \\
+Cadres & 13{,}1 & 17{,}3 & 1{,}49 & 1{,}29 & $-$13{,}3 & 35 & $-$10 & 75 \\
+Professions intermédiaires & 25{,}7 & 26{,}7 & 1{,}48 & 1{,}29 & $-$13{,}0 & 38 & $-$14 & 76 \\
+Employées & 37{,}6 & 32{,}4 & 1{,}30 & 1{,}20 & $-$7{,}4 & 68 & $-$16 & 48 \\
+Ouvrières & 7{,}2 & 6{,}8 & 1{,}11 & 1{,}00 & $-$9{,}6 & 40 & $-$14 & 74 \\
+Indépendantes & 3{,}5 & 4{,}0 & 1{,}26 & 1{,}17 & $-$7{,}7 & 55 & $-$14 & 59 \\
+Sans activité professionnelle & 13{,}0 & 12{,}8 & 2{,}62 & 2{,}22 & $-$14{,}9 & 40 & $-$2 & 62 \\
+\addlinespace
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Champ} : femmes de 25 à 49 ans en France métropolitaine (ensemble des femmes, en couple ou non). Naissances par femme : somme des taux de naissance par âge de 25 à 49 ans. Diplôme et groupe socioprofessionnel de la femme ; sans activité professionnelle : catégorie « autres personnes sans activité professionnelle » de la nomenclature (et retraitées).
+\item \textit{Méthode} : décomposition de l'équation~\eqref{eq:shift_share} au sein de chaque groupe ; logement des couples : équation~\eqref{eq:repond_rp} (statut × surface × place) ; dernière colonne : natalité des couples à logement donné et natalité hors couple. Les trois parts somment à 100.
+\item \textit{Lecture} : chez les femmes sans diplôme ou de niveau inférieur au CAP, les naissances par femme de 25 à 49 ans reculent de 5,8\,\% ; le recul de la vie en couple en explique 74\,\%.
+\item \textit{Source} : Insee, recensements de la population 2014 et 2023 ; calculs de l'auteur.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

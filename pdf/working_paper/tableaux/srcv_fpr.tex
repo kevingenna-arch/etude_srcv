@@ -1,0 +1,29 @@
+% Repris de pdf/article/article_logement_fecondite.tex (octobre 2026, tab:fpr), sans changement de chiffres.
+% Chiffres SRCV 2014-2025 : sorties *_2014 des scripts 28 et 47.
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\caption{Robustesse à la mesure de la naissance}\label{tab:fpr}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{3}{c}{Surface (+10 m²)} & \shortstack{Moins de\\50 m²} & \shortstack{Accédant vs\\locataire} & \shortstack{Part de la\\baisse (\%)} \\
+\cmidrule(lr){2-4}
+& Ensemble & 1\textsuperscript{er} enfant & \shortstack{1\textsuperscript{er} enfant,\\installés} & \shortstack{1\textsuperscript{er} enfant,\\installés} & 1\textsuperscript{er} enfant & \shortstack{Surface en\\tranches} \\
+\midrule
+Référence (né en N ou N$-$1)   & 0,34\sym{***} & 0,59\sym{**} & 0,35 & $-$9,13\sym{***} & 5,15\sym{**} & 19,0 \\
+Né en N seulement              & 0,22\sym{***} & 0,55\sym{***} & 0,31\sym{\dag} & $-$5,49\sym{**} & 1,41 & 34,7 \\
+Né en N$-$1 seulement          & 0,31\sym{***} & 0,47\sym{*} & 0,26 & $-$8,11\sym{**} & 5,69\sym{***} & 18,0 \\
+Dédupliqué                     & 0,27\sym{***} & 0,53\sym{**} & 0,24 & $-$7,05\sym{**} & 4,67\sym{**} & 22,4 \\
+Référence, hors 2022-2023      & 0,44\sym{***} & 0,78\sym{**} & 0,31 & $-$11,66\sym{***} & 4,80\sym{*} & 18,2 \\
+Dédupliqué, hors 2022-2023     & 0,35\sym{***} & 0,67\sym{**} & 0,13 & $-$8,99\sym{**} & 4,36\sym{*} & 22,0 \\
+\addlinespace
+Référence, poids 2022-2023 recalés & 0,35\sym{***} & 0,58\sym{**} & 0,36 & $-$9,79\sym{***} & 6,02\sym{***} & 18,9 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \sym{***} $p<0{,}001$ ; \sym{**} $p<0{,}01$ ; \sym{*} $p<0{,}05$ ; \sym{\dag} $p<0{,}10$.
+\item \textit{Champ, modèle et source} : voir tableaux~\ref{tab:surface}, \ref{tab:seuil} et \ref{tab:decompo}. Moins de 50 m² : écart avec les couples logés entre 70 et 89 m². Accédant : écart de probabilité de première naissance avec les locataires, à surface, coût au mètre carré, âge, niveau de vie, catégorie sociale et géographie donnés. Les taux de naissance de référence diffèrent d'une variante à l'autre. Dernière ligne : définition de référence, poids des vagues 2022 et 2023 recalés sur l'état civil (voir texte).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

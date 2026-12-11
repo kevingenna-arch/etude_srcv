@@ -1,0 +1,285 @@
+% =====================================================================
+\section{Un modèle de fécondité sous contrainte d'espace}\label{sec:modele}
+
+Cette section présente le modèle, en établit les propriétés et en tire les prédictions que les sections suivantes confrontent aux données. Les preuves figurent dans le texte.
+
+\subsection{Environnement}
+
+Le temps est discret, $t = 0, 1, 2, \dots$ Chaque individu passe une période d'enfance chez ses parents, puis vit trois périodes : jeune adulte en $t$, adulte en $t+1$, retraité en $t+2$. La cohorte $t$, de taille $N_t$, devient jeune adulte en $t$. Nous raisonnons sur des ménages-individus : $n_t$ désigne le nombre d'enfants par adulte de la cohorte $t$, de sorte que $n = 1$ correspond au remplacement des générations (2,05 enfants par femme environ).
+
+\begin{hypothese}[Logement]\label{hyp:logement}
+Le parc est un stock fixe $H$ de mètres carrés, divisible. Un logement acheté par un jeune adulte est conservé jusqu'à la retraite, où il est revendu au prix courant.
+\end{hypothese}
+
+\begin{hypothese}[Contrainte]\label{hyp:myopie}
+Le jeune adulte achète son logement pour son usage du moment, sans valoriser les enfants qu'il n'a pas encore décidé d'avoir.
+\end{hypothese}
+
+\begin{hypothese}[Enfants]\label{hyp:enfants}
+Chaque enfant coûte à l'adulte une fraction $\phi \in (0,1)$ de son temps de travail et $\sigma > 0$ mètres carrés, prélevés sur le logement acquis. Les enfants de la cohorte $t$ naissent en $t+1$ et deviennent jeunes adultes en $t+2$, quand leurs parents revendent.
+\end{hypothese}
+
+L'hypothèse~\ref{hyp:logement} rend le logement illiquide sur le cycle de vie : il n'y a ni marché locatif, ni revente avant la retraite. Elle exprime de façon extrême un fait que les données confirment : les coûts de transaction et de déménagement rendent le logement durable, et les couples ne déménagent pas à chaque naissance. L'hypothèse~\ref{hyp:myopie} exprime la lecture « contrainte » : le logement est choisi avant le projet d'enfant. Nous la levons à la section~\ref{sec:selection}, où le jeune adulte anticipe sa fécondité. L'hypothèse~\ref{hyp:enfants} est la seule hypothèse non standard du modèle : un enfant consomme de l'espace. Le coût $\sigma$ est continu ; nous reviendrons sur l'indivisibilité d'une pièce, que le modèle ignore et que les données font apparaître.
+
+\subsection{Les choix du ménage}
+
+\paragraph{Le jeune adulte.} En $t$, le jeune adulte perçoit le salaire $w_1$ et partage sa dépense entre consommation $c_1$ et surface $x$, achetée au prix $p_t$ :
+\begin{equation}\label{eq:P1}
+\max_{c_1,\,x}\ \ln c_1 + \gamma \ln x \quad \text{s.c.} \quad c_1 + p_t x = w_1 .
+\end{equation}
+Le paramètre $\gamma > 0$ mesure le goût de l'espace. Les conditions du premier ordre donnent la fonction de demande, à part budgétaire constante $\gamma/(1+\gamma)$ :
+\begin{equation}\label{eq:x}
+x_t = \frac{\gamma\, w_1}{(1+\gamma)\, p_t}, \qquad c_{1t} = \frac{w_1}{1+\gamma} .
+\end{equation}
+
+\paragraph{L'adulte.} En $t+1$, l'adulte perçoit $w_2$ et choisit sa consommation et sa fécondité à surface $x_t$ donnée :
+\begin{equation}\label{eq:P2}
+\max_{c_2,\,n}\ \ln c_2 + \gamma \ln(x_t - \sigma n) + \eta \ln n \quad \text{s.c.} \quad c_2 = w_2(1-\phi n), \qquad 0 < n < \min\!\Big(\frac{1}{\phi},\ \frac{x_t}{\sigma}\Big).
+\end{equation}
+Le paramètre $\eta > 0$ mesure la préférence pour les enfants. Les enfants réduisent l'espace dont jouit l'adulte, $x_t - \sigma n$, et le temps qu'il consacre au travail. En substituant la contrainte, l'objectif s'écrit $\ln w_2 + \ln(1-\phi n) + \gamma\ln(x_t - \sigma n) + \eta \ln n$, strictement concave en $n$ sur l'intervalle admissible, aux bornes duquel il tend vers $-\infty$. La solution est donc intérieure, unique, et caractérisée par la condition du premier ordre
+\begin{equation}\label{eq:foc}
+\Psi(n; x_t) \equiv \frac{\eta}{n} - \frac{\phi}{1-\phi n} - \frac{\gamma\sigma}{x_t - \sigma n} = 0,
+\end{equation}
+qui égalise l'utilité marginale d'un enfant à son coût marginal, en temps ($T_1 \equiv \phi/(1-\phi n)$) et en espace ($E_1 \equiv \gamma\sigma/(x-\sigma n)$). Elle définit une fonction de politique $n_t = \nu(x_t)$. Notons que $w_2$ n'apparaît pas dans~\eqref{eq:foc}.
+
+\begin{lemme}[Fonction de fécondité]\label{lem:nu}
+$\nu$ est continûment dérivable et strictement croissante, $\nu(x) \to 0$ quand $x \to 0^+$ et $\nu(x) \to \bar n \equiv \eta/[\phi(1+\eta)]$ quand $x \to \infty$. Son élasticité s'écrit
+\begin{equation}\label{eq:eps}
+\eps(x) \equiv \frac{x\,\nu'(x)}{\nu(x)} = \frac{E_1 + E_2}{E_1 + E_2 + T_1 + T_2} \in (0,1),
+\qquad
+E_2 \equiv \frac{n\gamma\sigma^2}{(x-\sigma n)^2}, \quad T_2 \equiv \frac{n\phi^2}{(1-\phi n)^2},
+\end{equation}
+où les termes sont évalués en $n = \nu(x)$.
+\end{lemme}
+
+\begin{proof}
+Les dérivées partielles de $\Psi$ sont
+\[
+\Psi_x = \frac{\gamma\sigma}{(x-\sigma n)^2} > 0,
+\qquad
+\Psi_n = -\frac{\eta}{n^2} - \frac{\phi^2}{(1-\phi n)^2} - \frac{\gamma\sigma^2}{(x-\sigma n)^2} < 0 .
+\]
+Le théorème des fonctions implicites donne $\nu'(x) = -\Psi_x/\Psi_n > 0$. Quand $x \to 0^+$, la contrainte $n < x/\sigma$ impose $\nu(x) \to 0$. Quand $x \to \infty$, le dernier terme de~\eqref{eq:foc} s'annule et la condition devient $\eta/n = \phi/(1-\phi n)$, dont la solution est $\bar n$. Pour l'élasticité,
+\[
+\eps = \frac{x\nu'}{n} = \frac{\gamma\sigma x/(x-\sigma n)^2}{n\big[\eta/n^2 + \phi^2/(1-\phi n)^2 + \gamma\sigma^2/(x-\sigma n)^2\big]}
+= \frac{\gamma\sigma x/(x-\sigma n)^2}{\eta/n + T_2 + E_2} .
+\]
+Au numérateur, écrire $x = (x-\sigma n) + \sigma n$ donne $E_1 + E_2$ ; au dénominateur, \eqref{eq:foc} remplace $\eta/n$ par $T_1 + E_1$. Tous les termes étant strictement positifs, $\eps \in (0,1)$.
+\end{proof}
+
+L'élasticité~\eqref{eq:eps} a une lecture simple : au premier ordre, elle est égale à la part de l'espace dans le coût marginal de l'enfant, $E_1/(E_1+T_1)$. Le canal d'espace est d'autant plus fort que l'enfant coûte surtout en mètres carrés plutôt qu'en temps.
+
+\begin{proposition}[Contrainte d'espace]\label{prop:coeur}
+La fécondité de la cohorte $t$ décroît avec le prix qu'elle a payé à l'achat et ne dépend pas du prix courant :
+\[
+\frac{dn_t}{dp_t} = \nu'(x_t)\,\frac{dx_t}{dp_t} = -\eps(x_t)\,\frac{n_t}{p_t} < 0,
+\qquad
+\frac{\partial n_t}{\partial p_{t+1}} = 0 .
+\]
+À surface donnée, ni le salaire $w_2$, ni le prix courant n'ont d'effet sur la fécondité.
+\end{proposition}
+
+\begin{proof}
+Par~\eqref{eq:x}, $x_t$ ne dépend que de $p_t$, avec $dx_t/dp_t = -x_t/p_t$ ; par~\eqref{eq:foc}, $n_t$ ne dépend que de $x_t$, et ni de $p_{t+1}$ ni de $w_2$. D'où $dn_t/dp_t = -\nu'(x_t)x_t/p_t = -\eps(x_t) n_t/p_t$, négatif par le lemme~\ref{lem:nu}.
+\end{proof}
+
+\paragraph{La neutralité du revenu.} La neutralité du salaire à surface donnée tient à deux hypothèses : l'utilité logarithmique de la consommation et un coût de l'enfant en temps, donc proportionnel au salaire. Un salaire plus élevé rend l'enfant plus coûteux (effet de substitution) et l'adulte plus riche (effet revenu) ; avec le logarithme, les deux effets se compensent exactement. Un coût en biens romprait cette neutralité. Si chaque enfant coûte $\theta$ unités de bien, $c_2 = w_2 - \theta n$, la condition du premier ordre devient
+\[
+\frac{\eta}{n} = \frac{\theta}{w_2 - \theta n} + \frac{\gamma\sigma}{x - \sigma n},
+\]
+et la dérivée du membre de droite par rapport à $w_2$, $-\theta/(w_2-\theta n)^2$, étant négative, la fécondité croît avec le salaire. Dans le cas mixte, $c_2 = w_2(1-\phi n) - \theta n$, l'effet du revenu est positif et d'autant plus faible que le coût en temps domine. La prédiction de neutralité du revenu teste donc aussi la nature du coût de l'enfant ; nous verrons que mesurer le revenu correctement est indispensable pour la tester.
+
+\paragraph{La forme de la relation.} Le lemme~\ref{lem:nu} n'établit pas la concavité de $\nu$ en général. Sur l'ensemble des paramètres que nous avons explorés, l'élasticité décroît avec la surface : avec le calibrage de la section~\ref{sec:calibrage}, elle vaut 0,22 à 50 m², 0,11 à 100 m² et 0,06 à 200 m². Un mètre carré compte davantage dans un petit logement. Comme les ménages modestes vivent plus petit, l'effet de la surface devrait aussi y être plus fort.
+
+\subsection{Équilibre et dynamique}\label{sec:equilibre}
+
+\paragraph{Apurement du marché.} Le retraité revend son logement au prix courant. À chaque date $\tau$, les jeunes de la cohorte $\tau$ achètent ce que les retraités de la cohorte $\tau-2$ revendent, et le parc est détenu par les jeunes adultes et les adultes :
+\begin{equation}\label{eq:apurement}
+H = N_\tau x_\tau + N_{\tau-1} x_{\tau-1}, \qquad N_{\tau+2} = n_\tau N_\tau = \nu(x_\tau)\, N_\tau .
+\end{equation}
+Par~\eqref{eq:x}, le prix d'équilibre est $p_\tau = \gamma w_1 / [(1+\gamma) x_\tau]$.
+
+\begin{proposition}[État stationnaire]\label{prop:stationnaire}
+Un état stationnaire, où $N$, $x$ et $p$ sont constants, existe si et seulement si $\bar n > 1$, soit $\eta > \phi/(1-\phi)$. Il est alors unique, avec $n^* = 1$,
+\begin{equation}\label{eq:xstar}
+x^* = \sigma\Big(1 + \frac{\gamma}{\eta - \phi/(1-\phi)}\Big), \qquad N^* = \frac{H}{2x^*}, \qquad p^* = \frac{\gamma w_1}{(1+\gamma)x^*} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+À l'état stationnaire, $N_{\tau+2} = N_\tau$ impose $n^* = 1$. Poser $n = 1$ dans~\eqref{eq:foc} donne $\gamma\sigma/(x-\sigma) = \eta - \phi/(1-\phi)$, qui admet une solution $x > \sigma$ si et seulement si le membre de droite est positif ; elle s'écrit~\eqref{eq:xstar}. De façon équivalente, $\nu$ étant continue, strictement croissante, de limites 0 et $\bar n$, elle croise 1 une fois exactement si et seulement si $\bar n > 1$, et $\bar n > 1 \Leftrightarrow \eta > \phi(1+\eta) \Leftrightarrow \eta > \phi/(1-\phi)$. L'apurement~\eqref{eq:apurement} avec $N_\tau = N_{\tau-1}$ donne $N^*$, et~\eqref{eq:x} le prix.
+\end{proof}
+
+La condition $\bar n > 1$ est naturelle : si la fécondité désirée sans contrainte d'espace était inférieure au remplacement, aucune surface ne permettrait à la population de se maintenir. La contrainte d'espace sépare alors la fécondité désirée $\bar n$ de la fécondité réalisée $n^* = 1$ : c'est elle qui, à l'état stationnaire, ramène la fécondité au remplacement, la surface par ménage s'ajustant à la taille de la population.
+
+\begin{lemme}[Conservation par lignée]\label{lem:lignee}
+À parc constant, $N_\tau x_\tau = N_{\tau-2} x_{\tau-2}$ pour tout $\tau$ : les cohortes des dates paires détiennent ensemble, à l'âge de jeune adulte, une surface constante $a$, et celles des dates impaires $H-a$.
+\end{lemme}
+
+\begin{proof}
+L'apurement aux dates $\tau-1$ et $\tau$ donne $H = N_{\tau-1}x_{\tau-1} + N_{\tau-2}x_{\tau-2} = N_\tau x_\tau + N_{\tau-1}x_{\tau-1}$, d'où $N_\tau x_\tau = N_{\tau-2}x_{\tau-2}$. À la date $\tau$, les seuls vendeurs sont les retraités de la cohorte $\tau-2$, et les seuls acheteurs leurs enfants.
+\end{proof}
+
+Le logement passe ainsi des parents aux enfants, une génération sur deux : le modèle comporte deux lignées, paire et impaire, qui ne se partagent jamais le parc.
+
+\begin{proposition}[Dynamique]\label{prop:dynamique}
+Supposons $\bar n > 1$. Dans la lignée paire, notons $N_k \equiv N_{2k}$ ; la taille des cohortes suit $N_{k+1} = G(N_k) \equiv N_k\,\nu(a/N_k)$. Pour toute condition initiale $N_0 > 0$, la suite $(N_k)$ est monotone et converge vers $N_a^* \equiv a/x^*$ ; la surface, le prix et la fécondité convergent vers $x^*$, $p^*$ et 1. La lignée impaire converge de même vers $(H-a)/x^*$. Si $a \ne H/2$, la taille des cohortes alterne indéfiniment d'une date à l'autre.
+\end{proposition}
+
+\begin{proof}
+Par le lemme~\ref{lem:lignee}, la cohorte $2k$ partage la surface $a$ : $x_{2k} = a/N_k$ et $N_{k+1} = \nu(x_{2k})N_k = G(N_k)$. Le rapport $G(N)/N = \nu(a/N)$ décroît strictement en $N$ et vaut 1 en $N_a^*$. La dérivée
+\[
+G'(N) = \nu(a/N) - \frac{a}{N}\,\nu'(a/N) = \nu(x)\,[1 - \eps(x)] > 0
+\]
+est positive par le lemme~\ref{lem:nu} : $G$ est strictement croissante. Si $N_k < N_a^*$, alors $G(N_k)/N_k > 1$, soit $N_{k+1} > N_k$, et $N_{k+1} = G(N_k) < G(N_a^*) = N_a^*$. La suite est croissante et majorée ; sa limite est un point fixe de $G$, donc $N_a^*$. Le cas $N_k > N_a^*$ est symétrique. La convergence de $x_{2k} = a/N_k$ vers $x^*$ en découle, et celle de $p$ et de $n$ par~\eqref{eq:x} et la continuité de $\nu$.
+\end{proof}
+
+La convergence est monotone, sans oscillation, parce que l'élasticité est inférieure à 1 : une cohorte nombreuse se loge plus petit et a moins d'enfants, mais pas au point que la génération suivante soit moins nombreuse que la précédente.
+
+\begin{proposition}[Variation du parc]\label{prop:choc}
+Partant de l'état stationnaire symétrique ($a = H/2$), une variation permanente $\Delta H$ du parc à la date $\tau_0$ est achetée tout entière par la cohorte $\tau_0$, dont la surface et la fécondité deviennent
+\begin{equation}\label{eq:choc}
+x_{\tau_0} = x^*\Big(1 + \frac{2\Delta H}{H}\Big), \qquad n_{\tau_0} = \nu(x_{\tau_0}) \approx 1 + \eps(x^*)\,\frac{2\Delta H}{H},
+\end{equation}
+et le prix $p_{\tau_0} = p^*/(1+2\Delta H/H)$. L'autre lignée n'est pas affectée. À long terme, la lignée $\tau_0$ compte $N^*(1 + 2\Delta H/H)$ ménages par cohorte, logés dans $x^*$ : la variation du parc est absorbée par le nombre de ménages d'une lignée sur deux, non par leur surface.
+\end{proposition}
+
+\begin{proof}
+À la date $\tau_0$, les retraités de la cohorte $\tau_0-2$ revendent $H/2$ ; la cohorte $\tau_0$, de taille $N^*$, achète $H/2 + \Delta H$, d'où~\eqref{eq:choc} et le prix par~\eqref{eq:x}. La cohorte $\tau_0-1$ conserve $H/2$ et sa lignée reste à l'état stationnaire. La proposition~\ref{prop:dynamique}, avec $a = H/2 + \Delta H$, donne le long terme de la lignée $\tau_0$.
+\end{proof}
+
+Le choc laisse un écho : la cohorte $\tau_0+2$ est plus nombreuse, se loge un peu moins grand que $x_{\tau_0}$, et ainsi de suite jusqu'à $N_a^*$, tandis que la taille des cohortes alterne d'une date à l'autre. Le prix ne baisse qu'une date sur deux. Le modèle prédit aussi une asymétrie : $\nu$ étant concave sur les paramètres explorés, un retrait du parc réduit davantage la fécondité qu'une extension de même ampleur ne l'accroît.
+
+\subsection{Deux régions}\label{sec:regions}
+
+Supposons deux régions, une ville $u$ et une campagne $r$, de parcs fixes $H_u$ et $H_r$ et de salaires de jeune adulte $w_1^u > w_1^r$. Le jeune adulte choisit sa région en même temps que son logement, sur l'utilité de la période conformément à l'hypothèse~\ref{hyp:myopie}, et la mobilité égalise les utilités entre régions.
+
+\begin{proposition}[Équilibre spatial]\label{prop:regions}
+À l'équilibre,
+\begin{equation}\label{eq:regions}
+\frac{p_u}{p_r} = \Big(\frac{w_1^u}{w_1^r}\Big)^{(1+\gamma)/\gamma},
+\qquad
+\frac{x_u}{x_r} = \Big(\frac{w_1^u}{w_1^r}\Big)^{-1/\gamma}.
+\end{equation}
+Les logements urbains sont plus petits et plus chers, la fécondité urbaine est plus faible, $n_u = \nu(x_u) < \nu(x_r) = n_r$, et, à surface donnée, la région n'a pas d'effet sur la fécondité.
+\end{proposition}
+
+\begin{proof}
+En substituant~\eqref{eq:x} dans~\eqref{eq:P1}, le jeune adulte obtient en région $j$ l'utilité indirecte $V_j = (1+\gamma)\ln w_1^j - \gamma \ln p_j + \text{cste}$. L'égalité $V_u = V_r$ donne le rapport des prix, et~\eqref{eq:x} donne $x_u/x_r = (w_1^u/w_1^r)(p_r/p_u) = (w_1^u/w_1^r)^{1 - (1+\gamma)/\gamma}$. La fécondité urbaine est plus faible parce que $\nu$ est croissante, et la région n'a pas d'effet à surface donnée parce que~\eqref{eq:foc} ne contient ni salaire, ni prix.
+\end{proof}
+
+Les parcs régionaux déterminent la répartition de la population entre régions : $N_j x_j$ s'ajuste à $H_j$. La ville est plus chère parce que les salaires y sont plus élevés, et ses logements sont plus petits parce que l'élasticité de la demande de surface au prix est unitaire alors que le prix y croît plus que le salaire.
+
+\subsection{Contrainte, anticipation et sélection}\label{sec:selection}
+
+L'hypothèse~\ref{hyp:myopie} est essentielle à l'interprétation causale de la relation entre surface et naissances. Levons-la. Le jeune adulte anticipe désormais sa fécondité : il choisit $x$ en sachant qu'il choisira ensuite $n = \nu(x;\eta)$. Les ménages diffèrent par leur préférence pour les enfants $\eta$, que le statisticien n'observe pas, et font face aux mêmes prix et salaires. Son programme s'écrit
+\begin{equation}\label{eq:P1_anticipe}
+\max_{x}\ \ln(w_1 - p x) + \gamma\ln x + \Big[\ln w_2 + \ln\big(1-\phi\nu(x;\eta)\big) + \gamma \ln\big(x - \sigma\nu(x;\eta)\big) + \eta\ln \nu(x;\eta)\Big],
+\end{equation}
+sans actualisation pour alléger l'écriture. Par le théorème de l'enveloppe, la dérivée du terme entre crochets par rapport à $x$ se réduit à sa dérivée partielle, et la condition du premier ordre est
+\begin{equation}\label{eq:foc_anticipe}
+F(x;\eta) \equiv -\frac{p}{w_1 - p x} + \frac{\gamma}{x} + \frac{\gamma}{x - \sigma\nu(x;\eta)} = 0 .
+\end{equation}
+Le troisième terme est la valeur de l'espace pour l'adulte, une fois les enfants logés : un ménage qui anticipe achète davantage de surface qu'un ménage myope.
+
+\begin{proposition}[Sélection]\label{prop:selection}
+Avec des ménages qui anticipent et diffèrent par $\eta$ :
+\begin{enumerate}[label=(\roman*),itemsep=0.1em]
+\item la surface achetée croît avec la préférence pour les enfants : $X_\eta \equiv dx/d\eta > 0$ ;
+\item la pente de la relation entre surface et fécondité observée en coupe surestime l'effet causal de la surface :
+\begin{equation}\label{eq:biais}
+\frac{dn}{dx}\Big|_{\text{coupe}} = \nu_x + \frac{\nu_\eta}{X_\eta} > \nu_x ;
+\end{equation}
+\item à surface donnée, ni le salaire $w_2$ ni le prix courant n'agissent sur la fécondité, et le prix d'achat la réduit toujours à travers la surface.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Par~\eqref{eq:foc}, $\Psi_\eta = 1/n > 0$, d'où $\nu_\eta = -\Psi_\eta/\Psi_n > 0$ : à surface donnée, la fécondité croît avec $\eta$. On a ensuite
+\[
+F_\eta = \frac{\gamma\sigma\,\nu_\eta}{(x-\sigma\nu)^2} > 0,
+\qquad
+F_x = -\frac{p^2}{(w_1-px)^2} - \frac{\gamma}{x^2} - \frac{\gamma\,(1 - \sigma\nu_x)}{(x-\sigma\nu)^2} < 0,
+\]
+où $1 - \sigma\nu_x > 0$ parce que $\sigma\nu_x = [\gamma\sigma^2/(x-\sigma n)^2]/(-\Psi_n) < 1$. La condition du second ordre est donc vérifiée, et la dérivée $X_\eta = -F_\eta/F_x$ est positive, d'où (i). En coupe, les couples observés sont les paires $(x(\eta), \nu(x(\eta);\eta))$ ; la pente de la relation est $(\nu_x X_\eta + \nu_\eta)/X_\eta$, d'où (ii). Le salaire $w_2$ entre dans~\eqref{eq:P1_anticipe} de façon additive et n'affecte ni $x$ ni $n$ ; le prix courant n'entre pas dans~\eqref{eq:foc}. Enfin, $F_p = -w_1/(w_1-px)^2 < 0$, d'où $dx/dp = -F_p/F_x < 0$ et $dn/dp = \nu_x\,dx/dp < 0$, d'où (iii).
+\end{proof}
+
+La proposition~\ref{prop:selection} a trois conséquences pour l'empirie. D'abord, les prédictions sur le prix et le revenu ne départagent pas la contrainte et l'anticipation : elles valent dans les deux cas. Ensuite, la pente observée en coupe majore l'effet causal de la surface du terme $\nu_\eta/X_\eta$, d'autant plus grand que les préférences sont hétérogènes et que la surface y répond peu. Enfin, aucune régression en coupe, si riche soit-elle en contrôles observables, ne corrige ce biais, puisque $\eta$ n'est pas observé.
+
+\begin{remarque}[Goût de l'espace]\label{rem:gamma}
+Sous l'hypothèse~\ref{hyp:myopie}, la surface ne dépend pas de $\eta$ et la coupe n'est biaisée que si le goût de l'espace $\gamma$ varie entre ménages. Par~\eqref{eq:x}, $x_\gamma = w_1/[(1+\gamma)^2 p] > 0$ ; par~\eqref{eq:foc}, $\Psi_\gamma = -\sigma/(x-\sigma n) < 0$, d'où $\nu_\gamma < 0$ : à surface donnée, un ménage qui aime l'espace a moins d'enfants. Si les ménages diffèrent par un indice $\vartheta$ dont dépendent $\gamma(\vartheta)$ et $\eta(\vartheta)$, la pente en coupe est
+\[
+\frac{dn}{dx}\Big|_{\text{coupe}} = \nu_x + \frac{\nu_\gamma}{x_\gamma} + \frac{\nu_\eta\,\eta'(\vartheta)}{x_\gamma\,\gamma'(\vartheta)} .
+\]
+Le deuxième terme, négatif, atténue la pente ; le troisième la majore si les deux goûts sont corrélés positivement, les couples désireux d'enfants étant aussi ceux qui aiment l'espace. Le signe du biais est alors indéterminé a priori.
+\end{remarque}
+
+\begin{remarque}[Projet d'enfant et préférences durables]\label{rem:projet}
+Décomposons la préférence pour les enfants en une composante durable et un projet transitoire, $\eta_i = \bar\eta_i + u_i$, où $u_i$ est connu au moment où le ménage choisit son logement puis se renouvelle. Chez les couples qui viennent d'emménager, la surface reflète $\bar\eta_i$ et $u_i$ ; chez les couples installés depuis longtemps, elle ne reflète plus que $\bar\eta_i$. La pente observée chez les arrivés récents cumule donc le biais d'anticipation (le projet $u_i$, lecture « choix ») et le biais de sélection ($\bar\eta_i$, lecture « préférences ») ; celle des couples installés ne contient plus que le second. L'écart entre les deux mesure l'anticipation, et la pente des couples installés est un majorant de l'effet causal $\nu_x$. C'est la logique des tests de la section~\ref{sec:anticipation}.
+\end{remarque}
+
+\subsection{Calibrage}\label{sec:calibrage}
+
+Le modèle n'est pas calibré pour reproduire les données, mais l'ordre de grandeur de $\eps$ aidera à lire les estimations. Quatre cibles suffisent.
+\begin{itemize}[leftmargin=1.5em,itemsep=0.1em]
+\item La part du logement dans la dépense du jeune adulte est de 30\,\%, soit $\gamma/(1+\gamma) = 0{,}3$ et $\gamma \approx 0{,}43$.
+\item La fécondité désirée est de 2,3 enfants par femme (Bouchet-Valat et Toulemon, 2025), soit $\bar n = 2{,}3/2{,}05 \approx 1{,}122$ en unités de remplacement.
+\item Le coût en temps d'un enfant, $\phi$, est de 0,10 à 0,15.
+\item La surface stationnaire est de $x^* = 100$ m², proche de celle des couples de nos données.
+\end{itemize}
+De $\bar n = \eta/[\phi(1+\eta)]$, on tire $\eta = \phi\bar n/(1-\phi\bar n)$ ; de~\eqref{eq:xstar}, $\sigma = x^* D/(\gamma + D)$ avec $D \equiv \eta - \phi/(1-\phi)$. À l'état stationnaire ($n = 1$), les termes de~\eqref{eq:eps} valent $E_1 = D$, $E_2 = \gamma\sigma^2/(x^*-\sigma)^2$, $T_1 = \phi/(1-\phi)$ et $T_2 = \phi^2/(1-\phi)^2$. Le tableau~\ref{tab:calibrage} donne les valeurs obtenues.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\begin{threeparttable}
+\caption{Calibrage du modèle et ordres de grandeur}\label{tab:calibrage}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Coût en temps d'un enfant $\phi$ & 0,10 & 0,125 & 0,15 \\
+\midrule
+Préférence pour les enfants $\eta$ & 0,126 & 0,163 & 0,202 \\
+Espace par unité de fécondité $\sigma$ (m²) & 3,43 & 4,50 & 5,68 \\
+Élasticité à l'état stationnaire $\eps(x^*)$ & 0,114 & 0,115 & 0,117 \\
+Élasticité à 50 m² / à 200 m² & 0,22 / 0,06 & 0,22 / 0,06 & 0,23 / 0,06 \\
+\addlinespace
+\multicolumn{4}{@{}l}{\textit{Choc permanent sur le parc, cohorte qui achète à la date du choc}} \\
+Parc $+10\,\%$ : surface, prix & \multicolumn{3}{c}{$+20\,\%$, $-16{,}7\,\%$} \\
+\quad fécondité & $+1{,}9\,\%$ & $+1{,}9\,\%$ & $+2{,}0\,\%$ \\
+Parc $-10\,\%$ : surface, prix & \multicolumn{3}{c}{$-20\,\%$, $+25\,\%$} \\
+\quad fécondité & $-2{,}8\,\%$ & $-2{,}8\,\%$ & $-2{,}9\,\%$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Calibrage} : $\gamma = 0{,}43$, $\bar n = 1{,}122$, $x^* = 100$ m². Effets du choc calculés en résolvant exactement~\eqref{eq:foc} à la surface~\eqref{eq:choc}.
+\item \textit{Lecture} : avec $\phi = 0{,}10$, une surface plus grande de 10\,\% élève la fécondité de 1,1\,\% à l'état stationnaire ; une extension de 10\,\% du parc élève de 1,9\,\% la fécondité de la cohorte qui achète à cette date.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+L'élasticité est de 0,11 à 0,12 quel que soit $\phi$ : une surface plus grande de 10\,\% élève la fécondité de 1,1\,\% environ. Cette stabilité tient à ce que $\sigma$ s'ajuste à $\phi$ pour reproduire la même surface stationnaire. Avec $\phi = 0{,}10$, $E_1 = 0{,}015$ et $T_1 = 0{,}111$ : l'espace représente 12\,\% du coût marginal de l'enfant, et l'élasticité en découle. Le canal d'espace pur est donc modeste ; il est deux fois plus fort dans un logement de 50 m². Une extension de 10\,\% du parc, concentrée par construction sur une seule cohorte, élève sa surface de 20\,\% et sa fécondité de 1,9\,\% ; un retrait de même ampleur la réduit de 2,8\,\%.
+
+\subsection{Prédictions}\label{sec:predictions}
+
+Le modèle livre six prédictions, rassemblées dans le tableau~\ref{tab:predictions}. Les trois premières portent sur la coupe : la surface élève la probabilité de naissance (P1) ; à surface donnée, ni le prix au mètre carré (P2) ni le revenu (P3) n'ont d'effet. Le modèle ne connaît que des propriétaires ; dans les données, P2 porte sur la dépense de logement au mètre carré, loyer pour les locataires, mensualité d'emprunt pour les accédants. La quatrième porte sur le calendrier : la surface acquise prédit les naissances \emph{à venir} (P4). Un logement choisi pour un enfant déjà projeté ne les prédirait pas au-delà de ce projet ; des préférences durables les prédiraient aussi (remarque~\ref{rem:projet}), de sorte que P4 est nécessaire à la lecture « contrainte » sans lui être propre. Les deux dernières portent sur la forme de la relation, concave et plus forte dans les petits logements, donc chez les ménages modestes (P5), et sur la géographie : logements urbains plus petits, fécondité urbaine plus faible, aucun effet de la ville à surface donnée (P6).
+
+\begin{table}[htbp]
+\centering\footnotesize
+\begin{threeparttable}
+\caption{Prédictions du modèle, tests et résultats}\label{tab:predictions}
+\begin{tabular}{@{}p{0.04\linewidth}p{0.30\linewidth}p{0.27\linewidth}p{0.30\linewidth}@{}}
+\toprule
+& Prédiction & Test & Résultat \\
+\midrule
+P1 & La surface élève la probabilité de naissance & Recensement, SRCV : surface, place pour un enfant (§\ref{sec:coupe}) & Vérifiée, sous forme de marche vers 60 m² : une pièce \\
+P2 & À surface donnée, le prix au m² n'a pas d'effet & SRCV : coût au m² du logement occupé ; indice DVF+ (§\ref{sec:prix_revenu}) & Vérifiée pour le coût occupé ; effet du prix de marché local non exclu \\
+P3 & À surface donnée, le revenu n'a pas d'effet & SRCV : niveau de vie avant la naissance (§\ref{sec:prix_revenu}) & Vérifiée pour l'essentiel ; la mesure usuelle crée un faux effet négatif \\
+P4 & La surface acquise prédit les naissances à venir & Ancienneté, panel, horizon long, ordre des événements (§\ref{sec:anticipation}) & Partiellement : non pour les m², oui pour la pièce manquante, avec une ampleur réduite \\
+P5 & Relation concave, plus forte chez les modestes & Forme, interactions par tercile (§\ref{sec:forme}) & Concavité vérifiée (marche) ; pas plus forte chez les modestes \\
+P6 & Ville : logements plus petits, fécondité plus faible, pas d'effet à surface donnée & Taille de commune, avec et sans la place (§\ref{sec:ville}) & Vérifiée pour le premier enfant ; écart résiduel dans les grandes villes \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item La proposition~\ref{prop:selection} ajoute qu'aucune de ces prédictions ne sépare la contrainte de la sélection sur les préférences ; seule P4, avec l'ancienneté dans le logement, borne la part de l'anticipation.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
