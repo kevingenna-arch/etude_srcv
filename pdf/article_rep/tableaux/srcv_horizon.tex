@@ -1,4 +1,5 @@
-% Repris tel quel de pdf/article/article_logement_fecondite.tex (octobre, tab:horizon).
+% Repris de pdf/article/article_logement_fecondite.tex (octobre, tab:horizon) ;
+% décembre 2026 : en-tête « % du taux moyen » et note sur la base des écarts relatifs.
 % Chiffres SRCV : sorties des scripts 43 et 44.
 \begin{table}[htbp]
 \centering\footnotesize
@@ -8,7 +9,7 @@
 \toprule
 & \multicolumn{2}{c}{\shortstack{Naissance à la\\vague de base}} & \multicolumn{2}{c}{\shortstack{Naissances des\\années suivantes}} \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
-& Points & \% du taux & Points & \% du taux \\
+& Points & \shortstack{\% du taux\\moyen} & Points & \shortstack{\% du taux\\moyen} \\
 \midrule
 \multicolumn{5}{@{}l}{\textit{A. Surface}} \\
 Surface (+10 m²), tous les couples   & 0,32\sym{*} & 3,2 & 0,23 & 1,5 \\
@@ -38,7 +39,7 @@ Parents                              & 7,0 & 4\,498 / 296 & 13,5 & 4\,714 / 506 
 \begin{tablenotes}\scriptsize
 \item \sym{***} $p<0{,}001$ ; \sym{**} $p<0{,}01$ ; \sym{*} $p<0{,}05$ ; \sym{\dag} $p<0{,}10$. Erreurs-types entre parenthèses, regroupées au niveau du ménage.
 \item \textit{Champ} : couples dont la femme a de 15 à 49 ans, suivis de leur première à leur dernière observation dans le groupe de panel 2014-2018 ou 2022-2025 (horizon d'un à quatre ans). Couples sans enfant : sans enfant avant la naissance éventuelle de la vague de base (première colonne), sans enfant à la vague de base (troisième colonne). Installés : dans leur logement depuis au moins trois ans à la vague de base.
-\item \textit{Modèle} : spécification du tableau~\ref{tab:surface} ; pour les naissances suivantes, parité observée à la vague de base, indicatrice de naissance à cette vague, effets fixes croisant la vague de base et l'horizon. Naissances suivantes : au moins un enfant présent à la dernière vague, né après la vague de base ou absent du ménage à cette vague. Panneau B : référence, les couples qui ont la place d'un enfant de plus (tableau~\ref{tab:rp_coupe}) ; panneau A, troisième ligne : référence, 60 m² ou plus. Effectifs : observations / naissances.
+\item \textit{Modèle} : spécification du tableau~\ref{tab:surface} ; pour les naissances suivantes, parité observée à la vague de base, indicatrice de naissance à cette vague, effets fixes croisant la vague de base et l'horizon. Naissances suivantes : au moins un enfant présent à la dernière vague, né après la vague de base ou absent du ménage à cette vague. Panneau B : référence, les couples qui ont la place d'un enfant de plus (tableau~\ref{tab:rp_coupe}) ; panneau A, troisième ligne : référence, 60 m² ou plus. Écarts relatifs rapportés au taux moyen du champ de la ligne (dernier panneau), et non, comme aux tableaux~\ref{tab:rp_anciennete} et~\ref{tab:rp_age}, au taux du groupe de référence. Effectifs : observations / naissances.
 \item \textit{Source} : Insee, SRCV 2014, 2018 et 2022-2025 ; calculs de l'auteur.
 \end{tablenotes}
 \end{threeparttable}

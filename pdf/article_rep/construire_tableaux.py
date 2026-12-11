@@ -8,6 +8,8 @@ Aucun chiffre n'est recopié à la main : relancer ce script après les R.
 
 Sources :
   Output/recensement_trois_vagues.csv   script 53 (recensements 2014, 2019, 2023)
+  Output/rp_taux_reference.csv          script 75 (taux des groupes de référence,
+                                        base des écarts relatifs)
   Output/report_naissances_age.csv      script 55 (manque de place selon l'âge)
   Output/decomposition_recensement.csv  script 68 (décomposition de référence)
   Output/decomposition_bootstrap_2014.csv  script 45 (décomposition SRCV, 500 tirages)
@@ -64,6 +66,15 @@ def ecrire(nom, texte):
 
 RP = lire("recensement_trois_vagues.csv")
 coupe = [x for x in RP if x["bloc"] == "A2-A3 Coupe et anticipation"]
+REF = lire("rp_taux_reference.csv")
+
+
+def taux_ref(champ, rang, annee, col):
+    """Taux de naissance (%) du groupe de référence d'un sous-champ (script 75) ;
+    col : taux_place_pct (place pour un enfant de plus) ou taux_80_99_pct."""
+    m = [x for x in REF if x["sous_champ"] == champ and x["rang"] == rang and x["annee"] == annee]
+    assert len(m) == 1, (champ, rang, annee, len(m))
+    return num(m[0][col])
 
 
 def coef(spec, champ, rang, annee, debut_terme):
@@ -159,6 +170,10 @@ for lib, terme in [("Pas de place", "placePas de place"), ("Il manque déjà une
 ref = [coef("Place seule", "Tous les couples", r, a, "placePas de place") for r, a in cols]
 t += "\\midrule\n"
 t += "Taux de naissance (\\%) & " + " & ".join(fr(num(x["taux_pct"]), 1) for x in ref) + " \\\\\n"
+t += "\\quad couples avec place & " + " & ".join(
+    fr(taux_ref("Tous les couples", r, a, "taux_place_pct"), 1) for r, a in cols) + " \\\\\n"
+t += "\\quad couples de 80 à 99 m² & " + " & ".join(
+    fr(taux_ref("Tous les couples", r, a, "taux_80_99_pct"), 1) for r, a in cols) + " \\\\\n"
 t += "Couples & " + " & ".join(entier(num(x["n"])) for x in ref) + " \\\\\n"
 t += "Naissances & " + " & ".join(entier(num(x["naissances"])) for x in ref) + " \\\\\n"
 lec = coef("Place seule", "Tous les couples", "1er enfant", "2023", "placePas de place")
@@ -167,8 +182,8 @@ t += f"""\\bottomrule
 \\begin{{tablenotes}}\\scriptsize
 \\item \\sym{{***}} $p<0{{,}}001$ ; \\sym{{**}} $p<0{{,}}01$ ; \\sym{{*}} $p<0{{,}}05$. Erreurs-types entre parenthèses, regroupées par canton-ou-ville.
 \\item \\textit{{Champ et source}} : voir graphique~\\ref{{fig:rp_surface}}. Naissance : enfant de moins d'un an au recensement ; rang : nombre d'enfants du couple avant la naissance.
-\\item \\textit{{Modèle}} : probabilité linéaire pondérée, coefficients en points de pourcentage ; effets fixes d'âge détaillé de la femme et de département ; contrôles : diplôme, activité de la femme et du conjoint, catégorie socioprofessionnelle, statut d'occupation, emménagement depuis le précédent recensement, taille de la commune. Place pour un enfant de plus : norme de peuplement de l'Insee appliquée au ménage avant la naissance.
-\\item \\textit{{Lecture}} : en 2023, à caractéristiques données, les couples sans enfant qui n'ont pas la place d'un enfant ont une probabilité de première naissance inférieure de {fr(-num(lec["effet_pts"]), 1)} points, pour un taux de {fr(num(lec["taux_pct"]), 1)}\\,\\%.
+\\item \\textit{{Modèle}} : probabilité linéaire pondérée, coefficients en points de pourcentage ; effets fixes d'âge détaillé de la femme et de département ; contrôles : diplôme, activité de la femme et du conjoint, catégorie socioprofessionnelle, statut d'occupation, changement de logement depuis un an, taille de la commune. Place pour un enfant de plus : norme de peuplement de l'Insee appliquée au ménage avant la naissance.
+\\item \\textit{{Lecture}} : en 2023, à caractéristiques données, les couples sans enfant qui n'ont pas la place d'un enfant ont une probabilité de première naissance inférieure de {fr(-num(lec["effet_pts"]), 1)} points à celle des couples qui l'ont, dont le taux est de {fr(taux_ref("Tous les couples", "1er enfant", "2023", "taux_place_pct"), 1)}\\,\\%.
 \\end{{tablenotes}}
 \\end{{threeparttable}}
 \\end{{table}}
@@ -182,9 +197,9 @@ CHAMPS = [("Arrivés depuis moins de 2 ans", "Arrives depuis moins de 2 ans"),
           ("Ensemble", "Tous les couples")]
 
 
-def cellule_rel(x):
-    """Effet (points) avec étoiles, puis écart relatif au taux du sous-champ."""
-    e, tx = num(x["effet_pts"]), num(x["taux_pct"])
+def cellule_rel(x, tx):
+    """Effet (points) avec étoiles, puis écart relatif au taux tx du groupe de référence."""
+    e = num(x["effet_pts"])
     return fr(e, 1) + etoiles(num(x["p"])), f"[{fr(100 * e / tx, 0)}\\,\\%]"
 
 
@@ -205,13 +220,15 @@ for k, rang in enumerate(RANGS):
     titre = "A. Premier enfant" if k == 0 else "B. Rang 2 et plus"
     t += ("\\addlinespace\n" if k else "") + f"\\multicolumn{{7}}{{@{{}}l}}{{\\textit{{{titre}}}}} \\\\\n"
     for lib, champ in CHAMPS:
-        cel = [cellule_rel(coef("Place seule", champ, rang, a, "placePas de place")) for a in ANS] + \
-              [cellule_rel(coef("Surface seule", champ, rang, a, "surf_cl::40 a 59")) for a in ANS]
+        cel = [cellule_rel(coef("Place seule", champ, rang, a, "placePas de place"),
+                           taux_ref(champ, rang, a, "taux_place_pct")) for a in ANS] + \
+              [cellule_rel(coef("Surface seule", champ, rang, a, "surf_cl::40 a 59"),
+                           taux_ref(champ, rang, a, "taux_80_99_pct")) for a in ANS]
         t += f"{lib} & " + " & ".join(c[0] for c in cel) + " \\\\\n  & " + " & ".join(c[1] for c in cel) + " \\\\\n"
 t += """\\bottomrule
 \\end{tabular}
 \\begin{tablenotes}\\scriptsize
-\\item \\sym{***} $p<0{,}001$ ; \\sym{**} $p<0{,}01$ ; \\sym{*} $p<0{,}05$ (erreurs-types regroupées par canton-ou-ville). Entre crochets : écart rapporté au taux de naissance du sous-champ.
+\\item \\sym{***} $p<0{,}001$ ; \\sym{**} $p<0{,}01$ ; \\sym{*} $p<0{,}05$ (erreurs-types regroupées par canton-ou-ville). Entre crochets : écart rapporté au taux de naissance du groupe de référence dans le même sous-champ, couples qui ont la place d'un enfant de plus (a) ou logés dans 80 à 99 m² (b).
 \\item[a] Modèle « place seule » du tableau~\\ref{tab:rp_coupe}, estimé séparément sur chaque sous-champ (référence : place pour un enfant de plus).
 \\item[b] Modèle « surface seule » (référence : 80 à 99 m²).
 \\item \\textit{Lecture} : une naissance dans l'année chez un couple installé depuis deux ans ou plus a été conçue dans le logement actuel ; chez un couple arrivé depuis moins de deux ans, le logement a pu être choisi en vue de l'enfant.
@@ -254,7 +271,7 @@ t += f"""\\bottomrule
 \\begin{{tablenotes}}\\scriptsize
 \\item \\sym{{***}} $p<0{{,}}001$ ; \\sym{{**}} $p<0{{,}}01$ ; \\sym{{*}} $p<0{{,}}05$ (erreurs-types regroupées par canton-ou-ville).
 \\item[a] Taux de première naissance des couples qui ont la place d'un enfant (\\%).
-\\item[b] Écart de probabilité de première naissance des couples sans place (pas de place ou pièce manquante), à caractéristiques données (points) ; contrôles du tableau~\\ref{{tab:rp_coupe}}, interaction entre l'âge et l'absence de place.
+\\item[b] Écart de probabilité de première naissance des couples sans place (pas de place ou pièce manquante), à caractéristiques données (points) ; contrôles du tableau~\\ref{{tab:rp_coupe}}, interaction entre l'âge et l'absence de place, effets fixes d'âge détaillé et de département propres à chaque millésime.
 \\item \\textit{{Lecture}} : à 30-34 ans, les couples sans enfant qui n'ont pas la place d'un enfant ont une probabilité de premier enfant inférieure de {fr(-num(a30["effet_pts"]), 1)} points ; à 40-49 ans, chez les couples installés, l'écart est de {fr(num(a40["effet_pts"]), 1)} point et n'est pas significatif.
 \\end{{tablenotes}}"""
 t += """
@@ -318,7 +335,7 @@ t += """\\bottomrule
 \\end{tabular}
 \\begin{tablenotes}\\scriptsize
 \\item \\textit{Lecture} : les conditions de logement de 2014, appliquées aux couples de 2023 à âge et nombre d'enfants donnés, ne relèveraient pas leur natalité : elles la réduiraient légèrement (part négative). Dans SRCV, la surface explique entre 4 et 19\\,\\% du recul selon la forme retenue, mais la dégradation des surfaces qui la porte n'apparaît qu'avec la pondération de 2023 (panneau C).
-\\item \\textit{Méthode} : A, taux de naissance des couples par âge et nombre d'enfants appliqués à la répartition des situations de logement de 2014 (script 68) ; B, simulation à partir du modèle de référence de SRCV, intervalles par 500 tirages de bootstrap regroupés par vague (script 45).
+\\item \\textit{Méthode} : A, taux de naissance des couples par âge et nombre d'enfants appliqués à la répartition des situations de logement de 2014 ; B, simulation à partir du modèle de référence de SRCV, intervalles par 500 tirages de bootstrap regroupés par vague.
 \\end{tablenotes}
 \\end{threeparttable}
 \\end{table}
