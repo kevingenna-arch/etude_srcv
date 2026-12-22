@@ -15,6 +15,7 @@ Sources :
   Output/tension_voisinage.csv          script 70 (tension fixe, modèle SLX)
   Output/prix_voisinage.csv             script 72 (prix DVF+, modèle SLX)
   Output/credit_marche_fluidite.csv     script 54 (crédit, marché, capacité d'achat)
+  Output/simulation_sans_contrainte.csv script 77 (monde sans effet du logement)
 """
 import csv
 import math
@@ -462,6 +463,42 @@ t.append("\\bottomrule\n\\end{tabular}\n\\begin{tablenotes}\\scriptsize\n"
          "\\item \\textit{Source} : Insee, recensements de la population 2014, 2019 et 2023 ; ministère chargé du logement, zonage A/B/C ; calculs de l'auteur.\n"
          "\\end{tablenotes}\n\\end{threeparttable}\n\\end{table}\n")
 ecrire("wp_couple_zone.tex", "".join(t))
+
+
+# ── Un monde sans effet du logement (script 77) ─────────────────────────────
+SIM = lire("simulation_sans_contrainte.csv")
+LIGNES_SIM = [
+    ("A. Moments visés", [("taux", "Taux de première naissance", 1), ("part_S", "Part des couples sans place", 1),
+                          ("part_rec", "Part des arrivés depuis moins de deux ans", 1),
+                          ("part_inst5", "Part des installés depuis cinq ans ou plus", 1),
+                          ("part_rec_S", "Part des arrivés récents chez les couples sans place", 1),
+                          ("ecart_tous", "Écart relatif, tous les couples", 0),
+                          ("ecart_moins2", "Écart relatif, arrivés depuis moins de deux ans", 0)]),
+    ("B. Écarts relatifs non visés", [("ecart_2plus", "Installés depuis deux ans ou plus", 0),
+                                      ("ecart_5plus", "Installés depuis cinq ans ou plus", 0),
+                                      ("ecart_futur", "Naissances à venir", 0)])]
+t = ["% Engendré par construire_tableaux_wp.py (script 77) : ne pas modifier à la main.\n"
+     "\\begin{table}[htbp]\n\\centering\\footnotesize\n\\begin{threeparttable}\n"
+     "\\caption{Un monde où le logement n'a aucun effet : moments et écarts entre couples sans place et avec place (\\%)}\\label{tab:sans_contrainte}\n"
+     "\\begin{tabular}{@{}lccc@{}}\n\\toprule\n"
+     "& Observé & \\multicolumn{2}{c}{Simulé sans effet du logement} \\\\\n\\cmidrule(lr){3-4}\n"
+     "& & Médiane & 5\\,\\% -- 95\\,\\% \\\\\n\\midrule\n"]
+for k, (titre, lignes) in enumerate(LIGNES_SIM):
+    t.append(("\\addlinespace\n" if k else "") + f"\\multicolumn{{4}}{{@{{}}l}}{{\\textit{{{titre}}}}} \\\\\n")
+    for g, lib, d in lignes:
+        x = unique(SIM, grandeur=g)
+        t.append(f"{lib} & {fr(num(x['observe']), d)} & {fr(num(x['mediane']), d)} & "
+                 f"{fr(num(x['q05']), d)} ; {fr(num(x['q95']), d)} \\\\\n")
+x = SIM[0]
+t.append("\\bottomrule\n\\end{tabular}\n\\begin{tablenotes}\\scriptsize\n"
+         "\\item \\textit{Simulation} : couples sans enfant identiques, dont la probabilité de concevoir ne dépend jamais du logement ; "
+         f"{entier(num(x['n_tirages']))} jeux de paramètres tirés au hasard, dont {entier(num(x['n_retenus']))} reproduisent les moments du panneau A et sont retenus. Paramètres et chaîne de Markov : section~\\ref{{sec:sans_contrainte}}.\n"
+         "\\item \\textit{Observé} : couples sans enfant dont la femme a de 20 à 39 ans, moyenne des recensements de 2014, 2019 et 2023 ; les écarts sont estimés par le modèle de Poisson~\\eqref{eq:relatif}. Naissances à venir : panel de SRCV (tableau~\\ref{tab:horizon}), intervalle de confiance à 95\\,\\% de $-62$ à $-8\\,\\%$ ; horizon simulé de trois ans.\n"
+         "\\item \\textit{Lecture} : dans un monde où le logement n'a aucun effet sur les naissances, les couples sans place installés depuis cinq ans ou plus auraient, dans le jeu de paramètres médian, "
+         f"une probabilité de premier enfant inférieure de {fr(-num(unique(SIM, grandeur='ecart_5plus')['mediane']), 0)}\\,\\% ; l'écart observé est de {fr(-num(unique(SIM, grandeur='ecart_5plus')['observe']), 0)}\\,\\%.\n"
+         "\\item \\textit{Source} : Insee, recensements de la population 2014, 2019 et 2023, SRCV ; calculs de l'auteur.\n"
+         "\\end{tablenotes}\n\\end{threeparttable}\n\\end{table}\n")
+ecrire("wp_sans_contrainte.tex", "".join(t))
 
 
 # ── Décomposition SRCV : tableau de l'article REP, panneau C sur deux lignes ──

@@ -43,7 +43,7 @@ Canton-ou-ville & CANTVILLE & grappe des erreurs-types \\
 \clearpage
 \section{Correspondance entre résultats et programmes}\label{app:programmes}
 
-Tous les résultats sont produits par des programmes R (et Python pour la construction des tableaux) à partir des fichiers de l'Insee, du Cerema, de la Banque de France et du ministère chargé du logement. Les micro-données ne sont pas diffusées avec le document ; les programmes le sont. Le tableau~\ref{tab:programmes} indique, pour chaque résultat, le programme qui le produit et le fichier de sortie qui l'alimente.
+Tous les résultats sont produits par des programmes R (et Python pour la construction des tableaux et les simulations du modèle) à partir des fichiers de l'Insee, du Cerema, de la Banque de France et du ministère chargé du logement. Les micro-données ne sont pas diffusées avec le document ; les programmes le sont. Le tableau~\ref{tab:programmes} indique, pour chaque résultat, le programme qui le produit et le fichier de sortie qui l'alimente.
 
 \begin{table}[H]
 \centering\footnotesize
@@ -56,6 +56,8 @@ Résultat & Programme(s) & Sortie \\
 \multicolumn{3}{@{}l}{\textit{Recensement}} \\
 Extraction des couples, place pour un enfant (norme de peuplement) & 48, 00 & extraits \texttt{couples\_RP*.rds} \\
 Tableaux~\ref{tab:rp_place}, \ref{tab:rp_surface}, \ref{tab:rp_coupe}, \ref{tab:rp_anciennete}, \ref{tab:rp_geo}, graphique~\ref{fig:rp_surface} & 53, 75 & \texttt{recensement\_trois\_vagues.csv}, \texttt{rp\_taux\_reference.csv} \\
+Écarts relatifs (tableaux~\ref{tab:rp_anciennete}, \ref{tab:rp_age} et texte) & 76 & \texttt{ecarts\_relatifs\_poisson.csv} \\
+Tableau~\ref{tab:sans_contrainte}, simulation sans effet du logement & 77 & \texttt{simulation\_sans\_contrainte.csv} \\
 Tableau~\ref{tab:mobilite}, canal de la mobilité & 53, 55 & \texttt{recensement\_trois\_vagues.csv}, \texttt{report\_naissances\_age.csv} \\
 Tableaux~\ref{tab:rp_age}, \ref{tab:tension_dept} & 55 & \texttt{report\_naissances\_age.csv} \\
 Tableaux~\ref{tab:decompo_rp}, \ref{tab:decompo_groupes} & 66, 67, 68 (et 57, 65) & \texttt{decomposition\_recensement.csv} \\
@@ -81,6 +83,7 @@ Graphiques~\ref{fig:age} et~\ref{fig:age_densite} & 31 & graphiques PNG \\
 \multicolumn{3}{@{}l}{\textit{Autres sources}} \\
 Tableau~\ref{tab:credit} & 51, 54 & \texttt{credit\_marche\_fluidite.csv} \\
 Tableau~\ref{tab:calibrage} & calcul direct (section~\ref{sec:calibrage}) & --- \\
+Tableaux~\ref{tab:simulations}, \ref{tab:regions}, graphique~\ref{fig:simulations} & simulations (Python) & \texttt{simulations\_modele.py}, \texttt{sim\_lignee\_*.dat} \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}\scriptsize\raggedright

@@ -8,8 +8,9 @@ Aucun chiffre n'est recopié à la main : relancer ce script après les R.
 
 Sources :
   Output/recensement_trois_vagues.csv   script 53 (recensements 2014, 2019, 2023)
-  Output/rp_taux_reference.csv          script 75 (taux des groupes de référence,
-                                        base des écarts relatifs)
+  Output/rp_taux_reference.csv          script 75 (taux des groupes de référence)
+  Output/ecarts_relatifs_poisson.csv    script 76 (écarts relatifs à caractéristiques
+                                        données, modèle de Poisson)
   Output/report_naissances_age.csv      script 55 (manque de place selon l'âge)
   Output/decomposition_recensement.csv  script 68 (décomposition de référence)
   Output/decomposition_bootstrap_2014.csv  script 45 (décomposition SRCV, 500 tirages)
@@ -67,6 +68,7 @@ def ecrire(nom, texte):
 RP = lire("recensement_trois_vagues.csv")
 coupe = [x for x in RP if x["bloc"] == "A2-A3 Coupe et anticipation"]
 REF = lire("rp_taux_reference.csv")
+REL = lire("ecarts_relatifs_poisson.csv")
 
 
 def taux_ref(champ, rang, annee, col):
@@ -75,6 +77,14 @@ def taux_ref(champ, rang, annee, col):
     m = [x for x in REF if x["sous_champ"] == champ and x["rang"] == rang and x["annee"] == annee]
     assert len(m) == 1, (champ, rang, annee, len(m))
     return num(m[0][col])
+
+
+def ecart_relatif(bloc, champ, rang, annee, modele, terme):
+    """Écart relatif de natalité (%) à caractéristiques données (script 76)."""
+    m = [x for x in REL if x["bloc"] == bloc and x["sous_champ"] == champ and x["rang"] == rang
+         and x["annee"] == annee and x["modele"] == modele and x["terme"] == terme]
+    assert len(m) == 1, (bloc, champ, rang, annee, modele, terme, len(m))
+    return num(m[0]["ecart_pct"])
 
 
 def coef(spec, champ, rang, annee, debut_terme):
@@ -197,13 +207,12 @@ CHAMPS = [("Arrivés depuis moins de 2 ans", "Arrives depuis moins de 2 ans"),
           ("Ensemble", "Tous les couples")]
 
 
-def cellule_rel(x, tx):
-    """Effet (points) avec étoiles, puis écart relatif au taux tx du groupe de référence."""
-    e = num(x["effet_pts"])
-    return fr(e, 1) + etoiles(num(x["p"])), f"[{fr(100 * e / tx, 0)}\\,\\%]"
+def cellule_rel(x, rel):
+    """Effet (points) avec étoiles, puis écart relatif rel (%, modèle de Poisson)."""
+    return fr(num(x["effet_pts"]), 1) + etoiles(num(x["p"])), f"[{fr(rel, 0)}\\,\\%]"
 
 
-t = """% Engendré par construire_tableaux.py (script 53, bloc A2-A3) : ne pas modifier à la main.
+t = """% Engendré par construire_tableaux.py (script 53, bloc A2-A3 ; script 76) : ne pas modifier à la main.
 \\begin{table}[htbp]
 \\centering\\footnotesize
 \\setlength{\\tabcolsep}{4pt}
@@ -221,28 +230,30 @@ for k, rang in enumerate(RANGS):
     t += ("\\addlinespace\n" if k else "") + f"\\multicolumn{{7}}{{@{{}}l}}{{\\textit{{{titre}}}}} \\\\\n"
     for lib, champ in CHAMPS:
         cel = [cellule_rel(coef("Place seule", champ, rang, a, "placePas de place"),
-                           taux_ref(champ, rang, a, "taux_place_pct")) for a in ANS] + \
+                           ecart_relatif("Coupe et anciennete", champ, rang, a, "Place", "Pas de place")) for a in ANS] + \
               [cellule_rel(coef("Surface seule", champ, rang, a, "surf_cl::40 a 59"),
-                           taux_ref(champ, rang, a, "taux_80_99_pct")) for a in ANS]
+                           ecart_relatif("Coupe et anciennete", champ, rang, a, "Surface", "3")) for a in ANS]
         t += f"{lib} & " + " & ".join(c[0] for c in cel) + " \\\\\n  & " + " & ".join(c[1] for c in cel) + " \\\\\n"
 t += """\\bottomrule
 \\end{tabular}
 \\begin{tablenotes}\\scriptsize
-\\item \\sym{***} $p<0{,}001$ ; \\sym{**} $p<0{,}01$ ; \\sym{*} $p<0{,}05$ (erreurs-types regroupées par canton-ou-ville). Entre crochets : écart rapporté au taux de naissance du groupe de référence dans le même sous-champ, couples qui ont la place d'un enfant de plus (a) ou logés dans 80 à 99 m² (b).
+\\item \\sym{***} $p<0{,}001$ ; \\sym{**} $p<0{,}01$ ; \\sym{*} $p<0{,}05$ (erreurs-types regroupées par canton-ou-ville). Entre crochets : écart relatif de probabilité de naissance avec le même groupe de référence, à caractéristiques données, estimé par un modèle de Poisson avec les mêmes contrôles et effets fixes.
 \\item[a] Modèle « place seule » du tableau~\\ref{tab:rp_coupe}, estimé séparément sur chaque sous-champ (référence : place pour un enfant de plus).
 \\item[b] Modèle « surface seule » (référence : 80 à 99 m²).
-\\item \\textit{Lecture} : une naissance dans l'année chez un couple installé depuis deux ans ou plus a été conçue dans le logement actuel ; chez un couple arrivé depuis moins de deux ans, le logement a pu être choisi en vue de l'enfant.
+\\item \\textit{Lecture} : une naissance dans l'année chez un couple installé depuis deux ans ou plus a presque toujours été conçue dans le logement actuel ; chez un couple arrivé depuis moins de deux ans, le logement a pu être choisi en vue de l'enfant. À caractéristiques données, les couples sans enfant et sans place installés depuis cinq ans ou plus avaient en 2023 une probabilité de premier enfant inférieure de @REL5@\\,\\% à celle des couples de même ancienneté qui ont la place.
 \\end{tablenotes}
 \\end{threeparttable}
 \\end{table}
 """
+t = t.replace("@REL5@", fr(-ecart_relatif("Coupe et anciennete", "Installes 5 ans et plus", "1er enfant", "2023",
+                                          "Place", "Pas de place"), 0))
 ecrire("tab_rp_anciennete.tex", t)
 
 # ── Tableau : selon l'âge de la femme (premier enfant) ──────────────────────
 AGE = lire("report_naissances_age.csv")
 eff_age = [x for x in AGE if x["bloc"] == "Effet de l'absence de place par age" and x["annee"] == "2014-2023"]
 AGES = ["15-24", "25-29", "30-34", "35-39", "40-49"]
-t = """% Engendré par construire_tableaux.py (script 55) : ne pas modifier à la main.
+t = """% Engendré par construire_tableaux.py (scripts 55 et 76) : ne pas modifier à la main.
 \\begin{table}[htbp]
 \\centering\\footnotesize
 \\setlength{\\tabcolsep}{5pt}
@@ -262,7 +273,7 @@ for a in AGES:
         assert len(m) == 1, (a, champ)
         x = m[0]
         cel += [fr(num(x["taux_avec_place_pct"]), 1), fr(num(x["effet_pts"]), 1) + etoiles(num(x["p"])),
-                fr(num(x["ecart_relatif_pct"]), 0)]
+                fr(ecart_relatif("Par age", x["champ"], "1er enfant", "2014-2023", "Place", a), 0)]
     t += f"{a} ans & " + " & ".join(cel) + " \\\\\n"
 a30 = [x for x in eff_age if x["age5"] == "30-34" and x["champ"].startswith("Tous")][0]
 a40 = [x for x in eff_age if x["age5"] == "40-49" and x["champ"].startswith("Install")][0]
@@ -271,7 +282,7 @@ t += f"""\\bottomrule
 \\begin{{tablenotes}}\\scriptsize
 \\item \\sym{{***}} $p<0{{,}}001$ ; \\sym{{**}} $p<0{{,}}01$ ; \\sym{{*}} $p<0{{,}}05$ (erreurs-types regroupées par canton-ou-ville).
 \\item[a] Taux de première naissance des couples qui ont la place d'un enfant (\\%).
-\\item[b] Écart de probabilité de première naissance des couples sans place (pas de place ou pièce manquante), à caractéristiques données (points) ; contrôles du tableau~\\ref{{tab:rp_coupe}}, interaction entre l'âge et l'absence de place, effets fixes d'âge détaillé et de département propres à chaque millésime.
+\\item[b] Écart de probabilité de première naissance des couples sans place (pas de place ou pièce manquante), à caractéristiques données (points) ; contrôles du tableau~\\ref{{tab:rp_coupe}}, interaction entre l'âge et l'absence de place, effets fixes d'âge détaillé et de département propres à chaque millésime. En \\% : écart relatif à caractéristiques données, estimé par un modèle de Poisson avec les mêmes contrôles.
 \\item \\textit{{Lecture}} : à 30-34 ans, les couples sans enfant qui n'ont pas la place d'un enfant ont une probabilité de premier enfant inférieure de {fr(-num(a30["effet_pts"]), 1)} points ; à 40-49 ans, chez les couples installés, l'écart est de {fr(num(a40["effet_pts"]), 1)} point et n'est pas significatif.
 \\end{{tablenotes}}"""
 t += """

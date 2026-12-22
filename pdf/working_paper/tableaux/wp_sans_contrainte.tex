@@ -1,0 +1,34 @@
+% Engendré par construire_tableaux_wp.py (script 77) : ne pas modifier à la main.
+\begin{table}[htbp]
+\centering\footnotesize
+\begin{threeparttable}
+\caption{Un monde où le logement n'a aucun effet : moments et écarts entre couples sans place et avec place (\%)}\label{tab:sans_contrainte}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& Observé & \multicolumn{2}{c}{Simulé sans effet du logement} \\
+\cmidrule(lr){3-4}
+& & Médiane & 5\,\% -- 95\,\% \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{A. Moments visés}} \\
+Taux de première naissance & 15{,}4 & 15{,}2 & 13{,}6 ; 16{,}9 \\
+Part des couples sans place & 25{,}9 & 26{,}4 & 22{,}4 ; 29{,}6 \\
+Part des arrivés depuis moins de deux ans & 34{,}3 & 32{,}5 & 30{,}7 ; 35{,}1 \\
+Part des installés depuis cinq ans ou plus & 20{,}6 & 18{,}6 & 16{,}8 ; 21{,}3 \\
+Part des arrivés récents chez les couples sans place & 32{,}9 & 34{,}2 & 31{,}8 ; 36{,}5 \\
+Écart relatif, tous les couples & $-$58 & $-$59 & $-$63 ; $-$54 \\
+Écart relatif, arrivés depuis moins de deux ans & $-$70 & $-$70 & $-$77 ; $-$64 \\
+\addlinespace
+\multicolumn{4}{@{}l}{\textit{B. Écarts relatifs non visés}} \\
+Installés depuis deux ans ou plus & $-$51 & $-$55 & $-$61 ; $-$49 \\
+Installés depuis cinq ans ou plus & $-$42 & $-$51 & $-$58 ; $-$44 \\
+Naissances à venir & $-$35 & $-$13 & $-$22 ; $-$7 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Simulation} : couples sans enfant identiques, dont la probabilité de concevoir ne dépend jamais du logement ; 200\,000 jeux de paramètres tirés au hasard, dont 154 reproduisent les moments du panneau A et sont retenus. Paramètres et chaîne de Markov : section~\ref{sec:sans_contrainte}.
+\item \textit{Observé} : couples sans enfant dont la femme a de 20 à 39 ans, moyenne des recensements de 2014, 2019 et 2023 ; les écarts sont estimés par le modèle de Poisson~\eqref{eq:relatif}. Naissances à venir : panel de SRCV (tableau~\ref{tab:horizon}), intervalle de confiance à 95\,\% de $-62$ à $-8\,\%$ ; horizon simulé de trois ans.
+\item \textit{Lecture} : dans un monde où le logement n'a aucun effet sur les naissances, les couples sans place installés depuis cinq ans ou plus auraient, dans le jeu de paramètres médian, une probabilité de premier enfant inférieure de 51\,\% ; l'écart observé est de 42\,\%.
+\item \textit{Source} : Insee, recensements de la population 2014, 2019 et 2023, SRCV ; calculs de l'auteur.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

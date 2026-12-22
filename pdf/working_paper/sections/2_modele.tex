@@ -148,7 +148,7 @@ et le prix $p_{\tau_0} = p^*/(1+2\Delta H/H)$. L'autre lignée n'est pas affect�
 À la date $\tau_0$, les retraités de la cohorte $\tau_0-2$ revendent $H/2$ ; la cohorte $\tau_0$, de taille $N^*$, achète $H/2 + \Delta H$, d'où~\eqref{eq:choc} et le prix par~\eqref{eq:x}. La cohorte $\tau_0-1$ conserve $H/2$ et sa lignée reste à l'état stationnaire. La proposition~\ref{prop:dynamique}, avec $a = H/2 + \Delta H$, donne le long terme de la lignée $\tau_0$.
 \end{proof}
 
-Le choc laisse un écho : la cohorte $\tau_0+2$ est plus nombreuse, se loge un peu moins grand que $x_{\tau_0}$, et ainsi de suite jusqu'à $N_a^*$, tandis que la taille des cohortes alterne d'une date à l'autre. Le prix ne baisse qu'une date sur deux. Le modèle prédit aussi une asymétrie : $\nu$ étant concave sur les paramètres explorés, un retrait du parc réduit davantage la fécondité qu'une extension de même ampleur ne l'accroît.
+Le choc laisse un écho (section~\ref{sec:simulations}) : la cohorte $\tau_0+2$ est plus nombreuse, se loge un peu moins grand que $x_{\tau_0}$, et ainsi de suite jusqu'à $N_a^*$, tandis que la taille des cohortes alterne d'une date à l'autre. Le prix ne baisse qu'une date sur deux. Le modèle prédit aussi une asymétrie : $\nu$ étant concave sur les paramètres explorés, un retrait du parc réduit davantage la fécondité qu'une extension de même ampleur ne l'accroît.
 
 \subsection{Deux régions}\label{sec:regions}
 
@@ -214,8 +214,12 @@ Sous l'hypothèse~\ref{hyp:myopie}, la surface ne dépend pas de $\eta$ et la co
 Le deuxième terme, négatif, atténue la pente ; le troisième la majore si les deux goûts sont corrélés positivement, les couples désireux d'enfants étant aussi ceux qui aiment l'espace. Le signe du biais est alors indéterminé a priori.
 \end{remarque}
 
-\begin{remarque}[Projet d'enfant et préférences durables]\label{rem:projet}
-Décomposons la préférence pour les enfants en une composante durable et un projet transitoire, $\eta_i = \bar\eta_i + u_i$, où $u_i$ est connu au moment où le ménage choisit son logement puis se renouvelle. Chez les couples qui viennent d'emménager, la surface reflète $\bar\eta_i$ et $u_i$ ; chez les couples installés depuis longtemps, elle ne reflète plus que $\bar\eta_i$. La pente observée chez les arrivés récents cumule donc le biais d'anticipation (le projet $u_i$, lecture « choix ») et le biais de sélection ($\bar\eta_i$, lecture « préférences ») ; celle des couples installés ne contient plus que le second. L'écart entre les deux mesure l'anticipation, et la pente des couples installés est un majorant de l'effet causal $\nu_x$. C'est la logique des tests de la section~\ref{sec:anticipation}.
+\begin{remarque}[Projet d'enfant, préférences durables et départs]\label{rem:projet}
+Décomposons la préférence pour les enfants en une composante durable et un projet transitoire, $\eta_i = \bar\eta_i + u_i$, où $u_i$ est connu au moment où le ménage choisit son logement puis se renouvelle. Chez les couples qui viennent d'emménager, la surface reflète $\bar\eta_i$ et $u_i$ : la pente observée cumule le biais d'anticipation (le projet $u_i$, lecture « choix ») et le biais de sélection ($\bar\eta_i$, lecture « préférences »). Chez les couples installés depuis longtemps, le projet qui a guidé le choix du logement est passé, mais l'anticipation n'a pas disparu pour autant : elle agit par les départs. Supposons des couples identiques, qui forment un projet d'enfant au taux $h$ puis conçoivent au taux $\chi > h$, quel que soit leur logement. Dans un logement sans place pour un enfant, ceux qui ont un projet déménagent en outre au taux $m$. Parmi les couples qui y restent, le rapport $r$ du nombre de couples avec projet au nombre de couples sans projet suit $\dot r = h - (\chi + m - h)\,r$ : la part des couples avec projet tend vers $h/(\chi+m)$, contre $h/\chi$ dans un logement qui a la place. Le taux de conception des couples installés sans place est donc, à long terme, inférieur de
+\begin{equation}\label{eq:departs}
+\frac{m}{\chi + m}
+\end{equation}
+à celui des couples installés qui ont la place, sans contrainte ni différence de préférences : de moitié si un couple qui projette un enfant a autant de chances, chaque mois, de déménager que de concevoir. L'écart entre couples installés reste un majorant de l'effet causal $\nu_x$, mais il n'est pas débarrassé de l'anticipation ; l'écart entre arrivés récents et installés ne mesure que la part de celle-ci qui s'efface avec l'ancienneté. C'est ainsi que se lisent les tests de la section~\ref{sec:anticipation}.
 \end{remarque}
 
 \subsection{Calibrage}\label{sec:calibrage}
@@ -258,9 +262,57 @@ Parc $-10\,\%$ : surface, prix & \multicolumn{3}{c}{$-20\,\%$, $+25\,\%$} \\
 
 L'élasticité est de 0,11 à 0,12 quel que soit $\phi$ : une surface plus grande de 10\,\% élève la fécondité de 1,1\,\% environ. Cette stabilité tient à ce que $\sigma$ s'ajuste à $\phi$ pour reproduire la même surface stationnaire. Avec $\phi = 0{,}10$, $E_1 = 0{,}015$ et $T_1 = 0{,}111$ : l'espace représente 12\,\% du coût marginal de l'enfant, et l'élasticité en découle. Le canal d'espace pur est donc modeste ; il est deux fois plus fort dans un logement de 50 m². Une extension de 10\,\% du parc, concentrée par construction sur une seule cohorte, élève sa surface de 20\,\% et sa fécondité de 1,9\,\% ; un retrait de même ampleur la réduit de 2,8\,\%.
 
+\subsection{Simulations : la taille des cohortes}\label{sec:simulations}
+
+Les propositions~\ref{prop:dynamique} et~\ref{prop:choc} décrivent l'impact d'un choc et le long terme ; la transition se simule. Nous partons de l'état stationnaire symétrique, avec le calibrage du tableau~\ref{tab:calibrage} ($\phi = 0{,}10$) et un parc de 10\,000 m², soit $N^* = 50$ ménages par cohorte logés dans 100 m². À chaque date, la cohorte qui achète a la taille que lui donne la fécondité de ses parents, achète le parc que libèrent les retraités, et sa fécondité suit de~\eqref{eq:foc} résolue exactement. Le graphique~\ref{fig:simulations} donne la taille des cohortes dans quatre cas, et le tableau~\ref{tab:simulations} les grandeurs qui en résument la dynamique pour les trois valeurs de $\phi$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 2, horizontal sep=1.4cm, vertical sep=2.1cm},
+    width=0.47\linewidth, height=4.6cm, xmin=-2, xmax=40, ymin=37, ymax=68,
+    xtick={0,10,20,30,40}, ytick={40,50,60},
+    x tick label style={font=\scriptsize}, y tick label style={font=\scriptsize},
+    xlabel={\footnotesize Date}, ylabel style={font=\footnotesize}, title style={font=\small},
+    legend style={font=\scriptsize, draw=none, fill=none}, legend cell align=left,
+    ymajorgrids, grid style={gray!25}, axis line style={gray!60}, tick style={gray!60}]
+\nextgroupplot[title={(a) Construction de 10\,\% en une date}, ylabel={Ménages par cohorte}, legend pos=north west]
+    \addplot[black, thick, mark=*, mark size=1pt] table[x=t, y=constr] {tableaux/sim_lignee_paire.dat};
+    \addlegendentry{lignée touchée (dates paires)}
+    \addplot[gray, dashed, mark=o, mark size=1pt, mark options={solid}] table[x=t, y=constr] {tableaux/sim_lignee_impaire.dat};
+    \addlegendentry{autre lignée (dates impaires)}
+\nextgroupplot[title={(b) Retrait de 10\,\% en une date}]
+    \addplot[black, thick, mark=*, mark size=1pt] table[x=t, y=retrait] {tableaux/sim_lignee_paire.dat};
+    \addplot[gray, dashed, mark=o, mark size=1pt, mark options={solid}] table[x=t, y=retrait] {tableaux/sim_lignee_impaire.dat};
+\nextgroupplot[title={(c) Construction de 10\,\% étalée sur deux dates}, ylabel={Ménages par cohorte}]
+    \addplot[black, thick, mark=*, mark size=1pt] table[x=t, y=etale] {tableaux/sim_lignee_paire.dat};
+    \addplot[gray, dashed, mark=o, mark size=1pt, mark options={solid}] table[x=t, y=etale] {tableaux/sim_lignee_impaire.dat};
+\nextgroupplot[title={(d) Cohorte plus nombreuse de 30\,\%}]
+    \addplot[black, thick, mark=*, mark size=1pt] table[x=t, y=pop] {tableaux/sim_lignee_paire.dat};
+    \addplot[gray, dashed, mark=o, mark size=1pt, mark options={solid}] table[x=t, y=pop] {tableaux/sim_lignee_impaire.dat};
+\end{groupplot}
+\end{tikzpicture}
+\caption{Taille des cohortes après un choc sur le parc ou sur la population}\label{fig:simulations}
+\begin{minipage}{0.95\linewidth}\scriptsize
+\textit{Calibrage} : tableau~\ref{tab:calibrage}, $\phi = 0{,}10$ ; parc initial de 10\,000 m², état stationnaire symétrique de 50 ménages par cohorte. Le choc a lieu à la date 0 ; une génération dure deux dates. En (c), la moitié de la construction est achetée en 0, l'autre en 1. En (d), la cohorte de la date 0 compte 65 ménages au lieu de 50, à parc inchangé. \textit{Source} : simulations, programme \texttt{simulations\_modele.py}.
+\end{minipage}
+\end{figure}
+
+\input{tableaux/wp_simulations}
+
+\paragraph{Un écho permanent.} Une construction de 10\,\% du parc, concentrée sur une date, est achetée tout entière par la cohorte de cette date, dont la surface passe à 120 m² (panneau a). Sa lignée en hérite : la cohorte suivante de la lignée, plus nombreuse, se loge dans 118 m², et ainsi de suite, jusqu'à 60 ménages logés dans 100 m². L'autre lignée reste à 50 ménages. La taille des cohortes alterne alors indéfiniment entre 50 et 60, écho de $\Delta H/x^* = 10$ ménages que rien n'amortit, puisque le marché ne transmet jamais le parc d'une lignée à l'autre (lemme~\ref{lem:lignee}). Un retrait produit l'image inverse, avec une lignée qui tombe à 40 ménages (panneau b). Étalée également sur deux dates, la même construction profite aux deux lignées, logées chacune dans 110 m² à l'impact, qui convergent ensemble vers 55 ménages : il n'y a pas d'écho (panneau c). Un choc de population, enfin, s'efface (panneau d) : la cohorte plus nombreuse de 30\,\% achète le même parc que ses aînés, se loge dans 77 m², a 3,3\,\% d'enfants de moins, et sa lignée revient à 50 ménages, parce que le choc ne change pas la part du parc qu'elle détient. Le parc fixe la population de long terme, la démographie seule ne la fixe pas.
+
+\paragraph{Une transition lente.} Au voisinage de l'état stationnaire, l'écart d'une lignée à sa taille de long terme se réduit à chaque génération du facteur $G'(N^*) = 1-\eps(x^*) \approx 0{,}89$, soit d'un neuvième seulement. En temps calendaire, la linéarisation du système des deux lignées a pour valeurs propres $\pm\sqrt{1-\eps(x^*)} \approx \pm 0{,}94$, les deux lignées s'écartant de leur taille stationnaire dans le même sens ou en sens opposés, et $-1$, qui traduit le partage invariant du parc entre lignées : c'est l'écho, ni amorti ni explosif. Il faut ainsi sept générations pour que la moitié d'une construction se traduise en ménages supplémentaires, et cinq pour un retrait, plus rapide parce que l'élasticité est plus forte dans les petits logements (tableau~\ref{tab:simulations}) ; avec des générations de trente ans, c'est de l'ordre de deux siècles. Sur une fenêtre de quinze ans comme la nôtre, le canal d'espace n'agit donc que par l'effet d'impact sur la fécondité des cohortes qui achètent ; l'ajustement démographique qui le suit est invisible.
+
+\paragraph{Qui reçoit les mètres carrés, qui fait les enfants.} Introduisons deux types de revenu, de salaire de jeunesse égal à 0,6 et 1,4 fois la moyenne, en proportions égales, le type étant tiré à chaque génération indépendamment de celui des parents. Le marché s'apure sur la demande moyenne, $H = N_\tau \sum_i \pi_i x_i(p_\tau) + N_{\tau-1}\sum_i \pi_i x_i(p_{\tau-1})$, et la démographie devient $N_{t+2} = N_t \sum_i \pi_i\,\nu(x_{i,t})$. Face au même prix, les surfaces sont proportionnelles aux salaires par~\eqref{eq:x}, et $\nu$ ne dépend pas du salaire. À l'état stationnaire, la fécondité moyenne vaut 1 : la surface moyenne est de 118 m², de 71 m² pour les ménages modestes, dont la fécondité est inférieure de 4,6\,\% au remplacement, et de 165 m² pour les ménages aisés, dont la fécondité le dépasse d'autant. Une construction de 10\,\% élève de 20\,\% la surface des deux types de la cohorte qui achète : les ménages aisés reçoivent 70\,\% des mètres carrés nouveaux, leur part du revenu. Mais la fécondité des ménages modestes, logés plus petit et dont l'élasticité est plus forte, augmente de 2,7\,\%, contre 1,2\,\% pour les aisés ; un retrait de même taille l'abaisse de 3,8\,\% contre 1,7\,\%. Construire profite aux aisés en mètres carrés, aux modestes en naissances. Les données ne confirment pas cette plus grande sensibilité des ménages modestes (section~\ref{sec:forme}).
+
+\input{tableaux/wp_regions}
+
+\paragraph{La ville et la campagne.} Le tableau~\ref{tab:regions} donne l'état stationnaire à deux régions de même parc selon la prime urbaine. Une prime de 20\,\% suffit à rendre les logements urbains plus petits de 35\,\%, puisque l'exposant $1/\gamma$ de~\eqref{eq:regions} vaut 2,3. La fécondité urbaine passe alors sous le remplacement, et la campagne doit le dépasser d'autant, en pondérant par les effectifs, pour que la population se maintienne : $N_u\,\nu(x_u) + N_r\,\nu(x_r) = N_u + N_r$, avec $N_j = H_j/(2x_j)$. Cette condition fixe la surface rurale, et la surface urbaine s'en déduit par~\eqref{eq:regions}. Plus la prime est forte, plus la ville attire de jeunes, logés plus petit (de 55,5 à 64,8\,\% de chaque cohorte quand la prime passe de 10 à 30\,\%), et plus les ménages ruraux doivent disposer d'espace pour compenser (de 114 à 154 m², contre 91 à 83 m² en ville) : la campagne se vide plus que la ville ne se densifie, et la population de long terme diminue, de 49,4 à 46,2 ménages par cohorte. À l'impact, une hausse de la prime de 10 à 30\,\% fait passer la part de la cohorte qui achète installée en ville de 55,5 à 64,8\,\%, et sa fécondité moyenne baisse de 0,8\,\% : 29\,\% de la baisse viennent de la composition, davantage de jeunes vivant là où la fécondité est basse, le reste de ce que la perte de fécondité urbaine touche deux tiers de la cohorte et le gain rural un tiers. Ces prédictions portent sur la surface ; à surface donnée, la région n'a pas d'effet (proposition~\ref{prop:regions}), ce que la section~\ref{sec:ville} confronte aux données.
+
 \subsection{Prédictions}\label{sec:predictions}
 
-Le modèle livre six prédictions, rassemblées dans le tableau~\ref{tab:predictions}. Les trois premières portent sur la coupe : la surface élève la probabilité de naissance (P1) ; à surface donnée, ni le prix au mètre carré (P2) ni le revenu (P3) n'ont d'effet. Le modèle ne connaît que des propriétaires ; dans les données, P2 porte sur la dépense de logement au mètre carré, loyer pour les locataires, mensualité d'emprunt pour les accédants. La quatrième porte sur le calendrier : la surface acquise prédit les naissances \emph{à venir} (P4). Un logement choisi pour un enfant déjà projeté ne les prédirait pas au-delà de ce projet ; des préférences durables les prédiraient aussi (remarque~\ref{rem:projet}), de sorte que P4 est nécessaire à la lecture « contrainte » sans lui être propre. Les deux dernières portent sur la forme de la relation, concave et plus forte dans les petits logements, donc chez les ménages modestes (P5), et sur la géographie : logements urbains plus petits, fécondité urbaine plus faible, aucun effet de la ville à surface donnée (P6).
+Le modèle livre six prédictions, rassemblées dans le tableau~\ref{tab:predictions}. Les trois premières portent sur la coupe : la surface élève la probabilité de naissance (P1) ; à surface donnée, ni le prix au mètre carré (P2) ni le revenu (P3) n'ont d'effet. Le modèle ne connaît que des propriétaires ; dans les données, P2 porte sur la dépense de logement au mètre carré, loyer pour les locataires, mensualité d'emprunt pour les accédants. La quatrième porte sur le calendrier : la surface acquise prédit les naissances \emph{à venir} (P4). P4 est nécessaire à la lecture « contrainte » sans lui être propre. Des préférences durables la produiraient aussi, de même que les départs décrits à la remarque~\ref{rem:projet} : les couples qui projettent un enfant quittent les logements trop petits, et ceux qui y restent ont moins de naissances à venir, même si leur logement n'y est pour rien. Les deux dernières portent sur la forme de la relation, concave et plus forte dans les petits logements, donc chez les ménages modestes (P5), et sur la géographie : logements urbains plus petits, fécondité urbaine plus faible, aucun effet de la ville à surface donnée (P6).
 
 \begin{table}[htbp]
 \centering\footnotesize
@@ -279,7 +331,7 @@ P6 & Ville : logements plus petits, fécondité plus faible, pas d'effet à surf
 \bottomrule
 \end{tabular}
 \begin{tablenotes}\scriptsize
-\item La proposition~\ref{prop:selection} ajoute qu'aucune de ces prédictions ne sépare la contrainte de la sélection sur les préférences ; seule P4, avec l'ancienneté dans le logement, borne la part de l'anticipation.
+\item La proposition~\ref{prop:selection} ajoute qu'aucune de ces prédictions ne sépare la contrainte de la sélection sur les préférences ; P4, avec l'ancienneté dans le logement, montre que l'anticipation joue, sans en borner la part (remarque~\ref{rem:projet}, section~\ref{sec:sans_contrainte}).
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
