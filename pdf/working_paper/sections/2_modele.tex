@@ -227,7 +227,7 @@ Décomposons la préférence pour les enfants en une composante durable et un pr
 Le modèle n'est pas calibré pour reproduire les données, mais l'ordre de grandeur de $\eps$ aidera à lire les estimations. Quatre cibles suffisent.
 \begin{itemize}[leftmargin=1.5em,itemsep=0.1em]
 \item La part du logement dans la dépense du jeune adulte est de 30\,\%, soit $\gamma/(1+\gamma) = 0{,}3$ et $\gamma \approx 0{,}43$.
-\item La fécondité désirée est de 2,3 enfants par femme (Bouchet-Valat et Toulemon, 2025), soit $\bar n = 2{,}3/2{,}05 \approx 1{,}122$ en unités de remplacement.
+\item La fécondité désirée, celle d'un ménage que l'espace ne limiterait pas, est de 2,3 enfants par femme : c'est le nombre idéal d'enfants dans une famille, en moyenne, déclaré en 2024 (Bouchet-Valat et Toulemon, 2025). Soit $\bar n = 2{,}3/2{,}05 \approx 1{,}122$ en unités de remplacement.
 \item Le coût en temps d'un enfant, $\phi$, est de 0,10 à 0,15.
 \item La surface stationnaire est de $x^* = 100$ m², proche de celle des couples de nos données.
 \end{itemize}
@@ -243,7 +243,7 @@ Coût en temps d'un enfant $\phi$ & 0,10 & 0,125 & 0,15 \\
 \midrule
 Préférence pour les enfants $\eta$ & 0,126 & 0,163 & 0,202 \\
 Espace par unité de fécondité $\sigma$ (m²) & 3,43 & 4,50 & 5,68 \\
-Élasticité à l'état stationnaire $\eps(x^*)$ & 0,114 & 0,115 & 0,117 \\
+Élasticité à l'état stationnaire $\eps(x^*)$ & 0,113 & 0,115 & 0,117 \\
 Élasticité à 50 m² / à 200 m² & 0,22 / 0,06 & 0,22 / 0,06 & 0,23 / 0,06 \\
 \addlinespace
 \multicolumn{4}{@{}l}{\textit{Choc permanent sur le parc, cohorte qui achète à la date du choc}} \\
@@ -261,6 +261,8 @@ Parc $-10\,\%$ : surface, prix & \multicolumn{3}{c}{$-20\,\%$, $+25\,\%$} \\
 \end{table}
 
 L'élasticité est de 0,11 à 0,12 quel que soit $\phi$ : une surface plus grande de 10\,\% élève la fécondité de 1,1\,\% environ. Cette stabilité tient à ce que $\sigma$ s'ajuste à $\phi$ pour reproduire la même surface stationnaire. Avec $\phi = 0{,}10$, $E_1 = 0{,}015$ et $T_1 = 0{,}111$ : l'espace représente 12\,\% du coût marginal de l'enfant, et l'élasticité en découle. Le canal d'espace pur est donc modeste ; il est deux fois plus fort dans un logement de 50 m². Une extension de 10\,\% du parc, concentrée par construction sur une seule cohorte, élève sa surface de 20\,\% et sa fécondité de 1,9\,\% ; un retrait de même ampleur la réduit de 2,8\,\%.
+
+L'élasticité dépend en revanche beaucoup de la fécondité désirée. L'espace étant, à l'état stationnaire, ce qui ramène celle-ci au remplacement, son poids dans le coût marginal croît avec l'écart entre les deux : avec $\phi = 0{,}10$, $\eps(x^*)$ vaut 0,07 pour 2,2 enfants par femme, 0,19 pour 2,5 et 0,26 pour 2,7, l'idéal moyen de 1998. La cible retenue porte de plus sur la taille idéale d'une famille, non sur les souhaits personnels : les femmes de moins de 30 ans ne souhaitent que 1,9 enfant en moyenne (Bouchet-Valat et Toulemon, 2025), moins que le remplacement, et le modèle n'aurait alors pas d'état stationnaire (proposition~\ref{prop:stationnaire}). Le calibrage donne donc un ordre de grandeur, non une estimation.
 
 \subsection{Simulations : la taille des cohortes}\label{sec:simulations}
 
@@ -312,7 +314,7 @@ Les propositions~\ref{prop:dynamique} et~\ref{prop:choc} décrivent l'impact d'u
 
 \subsection{Prédictions}\label{sec:predictions}
 
-Le modèle livre six prédictions, rassemblées dans le tableau~\ref{tab:predictions}. Les trois premières portent sur la coupe : la surface élève la probabilité de naissance (P1) ; à surface donnée, ni le prix au mètre carré (P2) ni le revenu (P3) n'ont d'effet. Le modèle ne connaît que des propriétaires ; dans les données, P2 porte sur la dépense de logement au mètre carré, loyer pour les locataires, mensualité d'emprunt pour les accédants. La quatrième porte sur le calendrier : la surface acquise prédit les naissances \emph{à venir} (P4). P4 est nécessaire à la lecture « contrainte » sans lui être propre. Des préférences durables la produiraient aussi, de même que les départs décrits à la remarque~\ref{rem:projet} : les couples qui projettent un enfant quittent les logements trop petits, et ceux qui y restent ont moins de naissances à venir, même si leur logement n'y est pour rien. Les deux dernières portent sur la forme de la relation, concave et plus forte dans les petits logements, donc chez les ménages modestes (P5), et sur la géographie : logements urbains plus petits, fécondité urbaine plus faible, aucun effet de la ville à surface donnée (P6).
+Le modèle livre six prédictions, rassemblées dans le tableau~\ref{tab:predictions}. Les trois premières portent sur la coupe : la surface élève la probabilité de naissance (P1) ; à surface donnée, ni le prix au mètre carré (P2) ni le revenu (P3) n'ont d'effet. Le modèle ne connaît que des propriétaires ; dans les données, P2 porte sur la dépense de logement au mètre carré, loyer pour les locataires, mensualité d'emprunt pour les accédants. La quatrième porte sur le calendrier : la surface acquise prédit les naissances \emph{à venir} (P4). P4 est nécessaire à la lecture « contrainte » sans lui être propre. Des préférences durables la produiraient aussi, de même que le départ des couples qui projettent un enfant (remarque~\ref{rem:projet}). Les deux dernières portent sur la forme de la relation, concave et plus forte dans les petits logements, donc chez les ménages modestes (P5), et sur la géographie : logements urbains plus petits, fécondité urbaine plus faible, aucun effet de la ville à surface donnée (P6).
 
 \begin{table}[htbp]
 \centering\footnotesize

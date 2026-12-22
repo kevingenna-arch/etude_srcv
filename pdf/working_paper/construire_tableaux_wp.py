@@ -291,8 +291,10 @@ for terme, lib in [("vie_en_couple", "(1) Recul de la vie en couple, à âge don
                    ("hors_couple", "(3) Natalité hors couple")]:
     v = num(tt[terme])
     t.append(f"{lib} & {fr(v, 3)} & {fr(100 * v / var, 1)} & \\\\\n")
-x = ligne_syn("dont tension immobiliere")
-t.append(f"\\quad dont tension du logement & {fr(-num(x['enfants_par_femme']), 3)} & {fr(num(x['part_pct']), 1)} & {ic(x)} \\\\\n\\addlinespace\n")
+    if terme == "vie_en_couple":
+        x = ligne_syn("dont tension immobiliere")
+        t.append(f"\\quad dont tension du logement & {fr(-num(x['enfants_par_femme']), 3)} & {fr(num(x['part_pct']), 1)} & {ic(x)} \\\\\n")
+t.append("\\addlinespace\n")
 t.append("\\multicolumn{4}{@{}l}{\\textit{Terme (2), natalité des couples :}} \\\\\n")
 for v, lib in [("Surface (7 tranches)", "\\quad logement : surface seule"), ("Place pour un enfant", "\\quad logement : place pour un enfant seule"),
                ("Statut d'occupation", "\\quad logement : statut d'occupation seul"),
@@ -309,7 +311,7 @@ for f, lib in [("Politique familiale (bareme)", "\\quad barème de la politique 
 t.append("\\bottomrule\n\\end{tabular}\n\\begin{tablenotes}\\scriptsize\n"
          "\\item[a] Effet du barème des prestations familiales et du quotient familial sur la natalité, estimé sur l'enquête Revenus fiscaux et sociaux (ERFS) dans un travail compagnon ; part de la baisse 2014-2023, intervalle de confiance à 95\\,\\%. Avec l'effet estimé sur 2005-2023 : 19,8\\,\\% [$-$4,9 ; 44,4].\n"
          "\\item[b] Places d'accueil pour 100 femmes de 20 à 39 ans par département, recul 2019-2023, rapporté au terme (2).\n"
-         "\\item \\textit{Méthode} : naissances par femme = somme des taux de naissance par âge des femmes de 15 à 49 ans au recensement. Termes (1) à (3) : équation~\\eqref{eq:shift_share}. Logement : équation~\\eqref{eq:repond_rp}, répartition des situations de logement de 2014 appliquée aux couples de 2023 à âge et nombre d'enfants donnés, taux de naissance de 2023 par situation ; une part négative signifie que le logement des couples a évolué dans le sens de plus de naissances. Fourchette du logement : chaque variable seule ou les trois croisées. Tension du logement : effet de la tension départementale sur la vie en couple des femmes de 25 à 29 ans (deux mesures de la tension). Non expliqué : terme (2) moins les facteurs identifiés.\n"
+         "\\item \\textit{Méthode} : naissances par femme = somme des taux de naissance par âge des femmes de 15 à 49 ans au recensement. Termes (1) à (3) : équation~\\eqref{eq:shift_share}. Logement : équation~\\eqref{eq:repond_rp}, répartition des situations de logement de 2014 appliquée aux couples de 2023 à âge et nombre d'enfants donnés, taux de naissance de 2023 par situation ; une part négative signifie que le logement des couples a évolué dans le sens de plus de naissances. Fourchette du logement : chaque variable seule ou les trois croisées. Tension du logement, part du terme (1) : effet de la tension du canton-ou-ville sur la vie en couple des femmes de 25 à 29 ans, à l'intérieur des départements ; la fourchette est celle des deux mesures de la tension (tableau~\\ref{tab:couple_zone}). Non expliqué : terme (2) moins les facteurs identifiés.\n"
          "\\item \\textit{Lecture} : le recul de la vie en couple à âge donné représente 41,2\\,\\% de la baisse des naissances par femme entre 2014 et 2023 ; les conditions de logement de 2014, appliquées aux couples de 2023, réduiraient leur natalité, d'où une part de $-$4,7\\,\\%.\n"
          "\\item \\textit{Source} : Insee, recensements de la population 2014 et 2023 ; calculs de l'auteur.\n"
          "\\end{tablenotes}\n\\end{threeparttable}\n\\end{table}\n")

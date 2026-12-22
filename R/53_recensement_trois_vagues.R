@@ -3,9 +3,9 @@
 #             des résultats et mobilité résidentielle
 # ----------------------------------------------------------------------------
 #  Extraits du script 48 (couples de la famille principale, femme 15-49 ans,
-#  France métropolitaine). RP 2014 = enquêtes 2012-2016 ; RP 2019 = 2017-2021 ;
-#  RP 2023 = 2021-2025 (2014 et 2019 ne se recouvrent pas ; 2019 et 2023
-#  partagent l'enquête de 2021).
+#  France métropolitaine). RP 2014 = enquêtes 2012-2016 ; RP 2019 = 2016-2020 ;
+#  RP 2023 = 2020 et 2022-2025 (pas de collecte en 2021 : 2014 et 2023 n'ont
+#  aucune enquête en commun ; 2019 en partage une avec chacun).
 #  Partie A — les tests de l'annexe C de l'article (script 49), étendus à
 #  2014, avec un diplôme en quatre postes commun aux trois millésimes (le
 #  script 49, à cinq postes, reste celui de l'article) :

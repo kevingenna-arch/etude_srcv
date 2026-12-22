@@ -2,7 +2,8 @@
 #  SRCV — 48. Recensement 2014, 2019 et 2023 : extraction des couples féconds
 # ----------------------------------------------------------------------------
 #  Fichiers détail Insee « individus localisés au canton-ou-ville » (INDCVI) :
-#  RP 2014 (collectes 2012 à 2016), RP 2019 (2017 à 2021) et RP 2023 (2021 à 2025), environ
+#  RP 2014 (collectes 2012 à 2016), RP 2019 (2016 à 2020) et RP 2023 (2020 et 2022 à 2025 :
+#  pas de collecte en 2021 en métropole, crise sanitaire), environ
 #  18 à 20 millions de lignes chacun. On en tire, pour chaque ménage ordinaire dont
 #  la famille principale est un couple où la femme a de 15 à 49 ans :
 #   - la naissance : un enfant de la famille âgé de moins d'un an (AGEREV = 0),

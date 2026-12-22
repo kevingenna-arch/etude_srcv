@@ -4111,7 +4111,8 @@ section("L21", "Recensement : extraction des couples féconds", {
 #  SRCV — 48. Recensement 2014, 2019 et 2023 : extraction des couples féconds
 # ----------------------------------------------------------------------------
 #  Fichiers détail Insee « individus localisés au canton-ou-ville » (INDCVI) :
-#  RP 2014 (collectes 2012 à 2016), RP 2019 (2017 à 2021) et RP 2023 (2021 à 2025), environ
+#  RP 2014 (collectes 2012 à 2016), RP 2019 (2016 à 2020) et RP 2023 (2020 et 2022 à 2025 :
+#  pas de collecte en 2021 en métropole, crise sanitaire), environ
 #  18 à 20 millions de lignes chacun. On en tire, pour chaque ménage ordinaire dont
 #  la famille principale est un couple où la femme a de 15 à 49 ans :
 #   - la naissance : un enfant de la famille âgé de moins d'un an (AGEREV = 0),
@@ -4427,9 +4428,9 @@ section("L23", "Recensement sur trois millésimes (2014, 2019, 2023)", {
 #             des résultats et mobilité résidentielle
 # ----------------------------------------------------------------------------
 #  Extraits du script 48 (couples de la famille principale, femme 15-49 ans,
-#  France métropolitaine). RP 2014 = enquêtes 2012-2016 ; RP 2019 = 2017-2021 ;
-#  RP 2023 = 2021-2025 (2014 et 2019 ne se recouvrent pas ; 2019 et 2023
-#  partagent l'enquête de 2021).
+#  France métropolitaine). RP 2014 = enquêtes 2012-2016 ; RP 2019 = 2016-2020 ;
+#  RP 2023 = 2020 et 2022-2025 (pas de collecte en 2021 : 2014 et 2023 n'ont
+#  aucune enquête en commun ; 2019 en partage une avec chacun).
 #  Partie A — les tests de l'annexe C de l'article (script 49), étendus à
 #  2014, avec un diplôme en quatre postes commun aux trois millésimes (le
 #  script 49, à cinq postes, reste celui de l'article) :
