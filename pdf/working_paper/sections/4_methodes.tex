@@ -116,6 +116,16 @@ r_c^{\text{cf}}(a) = \sum_{k} \pi_1(k \mid a) \sum_{s} \omega_0(s \mid a, k)\, r
 \end{equation}
 où $\pi_1(k\mid a)$ est la répartition des couples de 2023 par nombre d'enfants $k$, $\omega_0(s\mid a,k)$ celle des couples de 2014 par situation de logement $s$, et $r_1(a,k,s)$ le taux de naissance de 2023 dans la cellule. La situation de logement est la surface (sept tranches), la place pour un enfant (trois situations), le statut d'occupation (quatre postes), puis les trois croisés. La part du recul attribuable au logement est $\text{Logement}/\Delta\text{ICF}$ : elle est positive si les conditions de logement se sont dégradées dans un sens défavorable aux naissances, négative sinon. Cette décomposition prend l'association observée pour causale ; elle majore donc, en valeur absolue, la part du logement.
 
+\paragraph{Les couples manquants.} Le calcul précédent ne porte que sur les couples observés. Si les couples qui ne se forment plus sont ceux qui auraient été le plus à l'étroit, le logement des couples s'améliore en moyenne sans que celui de personne ne s'améliore. Nous appelons \emph{manquants} les couples qui existeraient en 2023 si la part des femmes en couple à chaque âge était restée celle de 2014 :
+\begin{equation}\label{eq:manquants}
+M(a) = C_1(a)\, \frac{p_{c0}(a) - p_{c1}(a)}{p_{c1}(a)},
+\end{equation}
+où $C_1(a)$ est le nombre de couples de 2023 dont la femme a l'âge $a$. Soit $s_0(a)$ et $s_1(a)$ la part des couples sans enfant qui n'ont pas la place d'un enfant en 2014 et en 2023, et $N_1(a)$ le nombre de couples sans enfant en 2023. En supposant les couples manquants sans enfant, la part d'entre eux qui devrait être sans place pour annuler l'écart entre les deux dates est
+\begin{equation}\label{eq:seuil_manquants}
+\theta^* = \frac{\sum_a \big\{ s_0(a)\,[N_1(a) + M(a)] - s_1(a)\,N_1(a) \big\}}{\sum_a M(a)} .
+\end{equation}
+Nous la comparons à la part que donnent les caractéristiques observées : les couples manquants sont répartis entre des cellules d'âge, de diplôme, de taille de commune et de département selon le recul de la vie en couple dans chacune, et reçoivent la part sans place des couples sans enfant de la cellule en 2014. Enfin, nous réintroduisons les couples manquants dans l'équation~\eqref{eq:repond_rp}, avec une part sans place $\theta$ donnée.
+
 Les autres facteurs du terme (2) proviennent de travaux compagnons et sont repris sans être réestimés ici : l'effet du barème des prestations familiales et du quotient familial, estimé sur l'enquête Revenus fiscaux et sociaux, et celui de l'offre d'accueil du jeune enfant, estimé par département. Le résidu, terme (2) moins les facteurs identifiés, est la part non expliquée de la baisse de la natalité des couples.
 
 \paragraph{Vie en couple et tension.} La part du terme (1) liée à la tension du logement est tirée de comparaisons entre cantons-ou-villes. Sur les individus de 20 à 34 ans des trois recensements, la probabilité de vivre en couple s'écrit

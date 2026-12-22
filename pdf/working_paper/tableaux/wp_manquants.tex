@@ -1,0 +1,33 @@
+% Engendré par pdf/working_paper/construire_tableaux_wp.py (script 78) : ne pas modifier à la main.
+\begin{table}[htbp]
+\centering\footnotesize
+\begin{threeparttable}
+\caption{Le logement des couples et les couples manquants, femmes de 20 à 34 ans}\label{tab:manquants}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textit{A. À âge donné (\%)} & 2014 & 2023 & Écart \\
+\midrule
+Femmes vivant en couple & 53{,}7 & 48{,}7 & $-$5{,}1 \\
+Couples sans enfant, parmi les couples & 42{,}9 & 50{,}4 & +7{,}6 \\
+Couples sans enfant : sans place pour un enfant & 30{,}7 & 27{,}9 & $-$2{,}8 \\
+Couples sans enfant : moins de 60 m² & 38{,}1 & 36{,}5 & $-$1{,}6 \\
+Tous les couples : moins de 60 m² & 22{,}8 & 23{,}9 & +1{,}1 \\
+\midrule
+\textit{B. Couples manquants réintroduits en 2023} & \multicolumn{2}{c}{\shortstack{Part sans place\\supposée (\%)}} & \shortstack{Part du logement\\dans le recul (\%)} \\
+\midrule
+Aucun : couples observés & \multicolumn{2}{c}{--} & $-$5{,}0 \\
+Part de 2014 au même âge & \multicolumn{2}{c}{31{,}9} & $-$4{,}5 \\
+Part la plus élevée d'après les caractéristiques & \multicolumn{2}{c}{35{,}1} & $-$3{,}1 \\
+Part qui annule l'amélioration du panneau A & \multicolumn{2}{c}{45{,}4 [39{,}1 ; 53{,}7]} & $-$0{,}5 \\
+Part pour que le logement explique 5\,\% du recul & \multicolumn{2}{c}{67{,}2} & 5{,}0 \\
+Tous sans place & \multicolumn{2}{c}{100} & 13{,}3 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Panneau A} : moyennes par âge, pondérées par la structure par âge de 2023.
+\item \textit{Panneau B} : couples manquants, équation~\eqref{eq:manquants}, soit 10{,}3\,\% des couples observés de 20 à 34 ans, supposés sans enfant et réintroduits parmi les couples de 2023 ; part du logement calculée comme dans l'équation~\eqref{eq:repond_rp}, avec la place pour un enfant. Caractéristiques : âge, diplôme, taille de la commune et département. Entre crochets, intervalle de confiance à 95\,\%, 1\,000 tirages de bootstrap par canton-ou-ville, les mêmes cantons étant tirés aux deux millésimes.
+\item \textit{Lecture} : si 45\,\% des couples manquants avaient été sans place pour un enfant, la part des couples sans enfant sans place serait la même en 2023 qu'en 2014, à âge donné.
+\item \textit{Source} : Insee, recensements de la population 2014 et 2023 ; calculs de l'auteur.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

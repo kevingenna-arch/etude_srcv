@@ -16,6 +16,7 @@ Sources :
   Output/prix_voisinage.csv             script 72 (prix DVF+, modèle SLX)
   Output/credit_marche_fluidite.csv     script 54 (crédit, marché, capacité d'achat)
   Output/simulation_sans_contrainte.csv script 77 (monde sans effet du logement)
+  Output/selection_mise_en_couple.csv   script 78 (couples manquants)
 """
 import csv
 import math
@@ -499,3 +500,42 @@ t.append("\\bottomrule\n\\end{tabular}\n\\begin{tablenotes}\\scriptsize\n"
          "\\item \\textit{Source} : Insee, recensements de la population 2014, 2019 et 2023, SRCV ; calculs de l'auteur.\n"
          "\\end{tablenotes}\n\\end{threeparttable}\n\\end{table}\n")
 ecrire("wp_sans_contrainte.tex", "".join(t))
+
+
+# ── Couples manquants (script 78) ───────────────────────────────────────────
+SEL = lire("selection_mise_en_couple.csv")
+t = [ENTETE.format(src="script 78"),
+     "\\begin{table}[htbp]\n\\centering\\footnotesize\n\\begin{threeparttable}\n"
+     "\\caption{Le logement des couples et les couples manquants, femmes de 20 à 34 ans}\\label{tab:manquants}\n"
+     "\\begin{tabular}{@{}lccc@{}}\n\\toprule\n"
+     "\\textit{A. À âge donné (\\%)} & 2014 & 2023 & Écart \\\\\n\\midrule\n"]
+for g, lib in [("Femmes en couple", "Femmes vivant en couple"),
+               ("Part des couples sans enfant", "Couples sans enfant, parmi les couples"),
+               ("Couples sans enfant : sans place pour un enfant", "Couples sans enfant : sans place pour un enfant"),
+               ("Couples sans enfant : moins de 60 m2", "Couples sans enfant : moins de 60 m²"),
+               ("Tous les couples : moins de 60 m2", "Tous les couples : moins de 60 m²")]:
+    x = unique(SEL, bloc="Niveaux", grandeur=g)
+    a, b = num(x["valeur_2014"]), num(x["valeur"])
+    t.append(f"{lib} & {fr(a, 1)} & {fr(b, 1)} & {fr(b - a, 1, signe=True)} \\\\\n")
+t.append("\\midrule\n\\textit{B. Couples manquants réintroduits en 2023} & \\multicolumn{2}{c}{\\shortstack{Part sans place\\\\supposée (\\%)}} & \\shortstack{Part du logement\\\\dans le recul (\\%)} \\\\\n\\midrule\n")
+seuil = unique(SEL, bloc="Manquants", grandeur="Seuil, manquants tous sans enfant")
+for g, lib in [("Reference : couples observes", "Aucun : couples observés"),
+               ("Part de 2014 au meme age", "Part de 2014 au même âge"),
+               ("Part maximale d'apres les caracteristiques", "Part la plus élevée d'après les caractéristiques"),
+               ("Seuil", "Part qui annule l'amélioration du panneau A"),
+               ("Pour 5 % du recul", "Part pour que le logement explique 5\\,\\% du recul"),
+               ("Tous sans place", "Tous sans place")]:
+    x = unique(SEL, bloc="Part du recul", grandeur=g)
+    p = fr(num(x["part_sans_place"]), 0 if g == "Tous sans place" else 1) or "--"
+    if g == "Seuil":
+        p += f" [{fr(num(seuil['ic_bas']), 1)} ; {fr(num(seuil['ic_haut']), 1)}]"
+    t.append(f"{lib} & \\multicolumn{{2}}{{c}}{{{p}}} & {fr(num(x['valeur']), 1)} \\\\\n")
+manq = num(unique(SEL, bloc="Manquants", grandeur="Couples manquants, en % des couples observes")["valeur"])
+t.append("\\bottomrule\n\\end{tabular}\n\\begin{tablenotes}\\scriptsize\n"
+         "\\item \\textit{Panneau A} : moyennes par âge, pondérées par la structure par âge de 2023.\n"
+         f"\\item \\textit{{Panneau B}} : couples manquants, équation~\\eqref{{eq:manquants}}, soit {fr(manq, 1)}\\,\\% des couples observés de 20 à 34 ans, supposés sans enfant et réintroduits parmi les couples de 2023 ; part du logement calculée comme dans l'équation~\\eqref{{eq:repond_rp}}, avec la place pour un enfant. "
+         "Caractéristiques : âge, diplôme, taille de la commune et département. Entre crochets, intervalle de confiance à 95\\,\\%, 1\\,000 tirages de bootstrap par canton-ou-ville, les mêmes cantons étant tirés aux deux millésimes.\n"
+         f"\\item \\textit{{Lecture}} : si {fr(num(seuil['valeur']), 0)}\\,\\% des couples manquants avaient été sans place pour un enfant, la part des couples sans enfant sans place serait la même en 2023 qu'en 2014, à âge donné.\n"
+         "\\item \\textit{Source} : Insee, recensements de la population 2014 et 2023 ; calculs de l'auteur.\n"
+         "\\end{tablenotes}\n\\end{threeparttable}\n\\end{table}\n")
+ecrire("wp_manquants.tex", "".join(t))
