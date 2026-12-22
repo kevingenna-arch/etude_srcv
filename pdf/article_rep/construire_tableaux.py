@@ -341,6 +341,9 @@ if pond_f.exists():
     for src, lib in [("SRCV pondere", "SRCV, pondéré"), ("SRCV non pondere", "SRCV, non pondéré"),
                      ("Recensement", "Recensement, pondéré")]:
         vals = [f"{an} : {val(src, an)}" for an in annees_p if val(src, an) != "--"]
+        if len(vals) > 3:                        # six vagues SRCV : deux lignes, pour tenir dans la marge
+            t += f"{lib} & \\multicolumn{{2}}{{l}}{{{' ; '.join(vals[:3])} ;}} \\\\\n"
+            lib, vals = "", vals[3:]
         t += f"{lib} & \\multicolumn{{2}}{{l}}{{{' ; '.join(vals)}}} \\\\\n"
 t += """\\bottomrule
 \\end{tabular}

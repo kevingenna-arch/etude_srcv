@@ -499,21 +499,3 @@ t.append("\\bottomrule\n\\end{tabular}\n\\begin{tablenotes}\\scriptsize\n"
          "\\item \\textit{Source} : Insee, recensements de la population 2014, 2019 et 2023, SRCV ; calculs de l'auteur.\n"
          "\\end{tablenotes}\n\\end{threeparttable}\n\\end{table}\n")
 ecrire("wp_sans_contrainte.tex", "".join(t))
-
-
-# ── Décomposition SRCV : tableau de l'article REP, panneau C sur deux lignes ──
-# (la ligne des six vagues SRCV dépasse la marge du document de travail)
-import re as _re
-src_rep = (RACINE / "pdf" / "article_rep" / "tableaux" / "tab_decompo.tex").read_text(encoding="utf-8")
-sortie = []
-for ligne in src_rep.splitlines():
-    m = _re.match(r"^(SRCV[^&]*|Recensement[^&]*)& \\multicolumn\{2\}\{l\}\{(.*)\} \\\\$", ligne)
-    if m and m.group(2).count(";") >= 3:
-        morceaux = m.group(2).split(" ; ")
-        sortie.append(f"{m.group(1)}& \\multicolumn{{2}}{{l}}{{{' ; '.join(morceaux[:3])} ;}} \\\\")
-        sortie.append(f" & \\multicolumn{{2}}{{l}}{{{' ; '.join(morceaux[3:])}}} \\\\")
-    elif ligne.startswith("% Engendré"):
-        sortie.append("% Repris de pdf/article_rep/tableaux/tab_decompo.tex par construire_tableaux_wp.py (panneau C sur deux lignes) : ne pas modifier à la main.")
-    else:
-        sortie.append(ligne)
-ecrire("srcv_decompo.tex", "\n".join(sortie) + "\n")

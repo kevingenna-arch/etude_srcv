@@ -2,8 +2,11 @@
 % Compilation : xelatex (deux passes). Polyglossia plante avec le noyau MiKTeX installé : babel.
 \documentclass[11pt,a4paper]{article}
 
+% Police Times, comme le document de travail : formules par mathptmx, texte en TeX Gyre Termes
+% (clone de Times) par fontspec. Pas de fontenc T1 sous xelatex : il change « m² » en « mš ».
+\usepackage{mathptmx}
 \usepackage{fontspec}
-\setmainfont{EB Garamond}
+\setmainfont{TeX Gyre Termes}
 \usepackage[english,french]{babel}
 % Espaces insécables seulement là où une espace est tapée ; guillemets actifs.
 \frenchsetup{AutoSpacePunctuation=false, og=«, fg=»}
