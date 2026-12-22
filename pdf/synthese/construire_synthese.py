@@ -11,6 +11,7 @@ référence, 2014-2023) ; dans Output/, hors dépôt. Si le document est ouvert 
 Word, il est écrit sous le nom synthese_logement_fecondite_maj.docx.
 """
 import csv
+import math
 import re
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
@@ -416,8 +417,8 @@ def vue_ensemble(s, pf, e, rc):
         "**Les prix n'y sont pour rien.** Là où les prix ont le plus monté, la vie en couple n'a pas reculé "
         "davantage : le lien avec le zonage tient à la grande ville, pas à la hausse des prix. Pour le premier "
         "enfant, le signal est négatif mais faible, significatif à une seule échelle. Les prix réels n'ont "
-        f"d'ailleurs monté que de {fr(100 * float(h['reelle']), 0)} % entre 2014-2016 et 2022-2024 "
-        f"({fr(100 * float(h['nominale']), 0)} % en nominal, {fr(100 * float(h['inflation']), 0)} % "
+        f"d'ailleurs monté que de {fr(100 * math.expm1(float(h['reelle'])), 0)} % entre 2014-2016 et 2022-2024 "
+        f"({fr(100 * math.expm1(float(h['nominale'])), 0)} % en nominal, {fr(100 * math.expm1(float(h['inflation'])), 0)} % "
         f"d'inflation). La part de la tension dans la décomposition reste de {fr(rc['tension_bas'], 1)} à "
         f"{fr(rc['tension_haut'], 1)} %.",
     ])

@@ -341,7 +341,7 @@
   \end{tabular}
   \vspace{0.3cm}
 
-  \raggedright\small L'élasticité observée en coupe, environ 0,4, est quatre fois celle que produit la contrainte d'espace calibrée (0,11) : l'association dépasse ce que le canal d'espace pur peut expliquer.
+  \raggedright\small L'élasticité observée en coupe, environ 0,4, est près de quatre fois celle que produit la contrainte d'espace calibrée (0,11) : l'association dépasse ce que le canal d'espace pur peut expliquer.
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -351,7 +351,7 @@
   \begin{columns}[T]
     \begin{column}{0.235\textwidth}\kpi{2,3 M}{couples du champ en 2014, 2,2 M en 2019, 1,8 M en 2023}\end{column}
     \begin{column}{0.235\textwidth}\kpi[tdteorange]{202\,000}{naissances dans l'année en 2014, 183\,000 en 2019, 143\,000 en 2023}\end{column}
-    \begin{column}{0.235\textwidth}\kpi{3}{millésimes : enquêtes 2012-2016, 2017-2021 et 2021-2025}\end{column}
+    \begin{column}{0.235\textwidth}\kpi{3}{millésimes : enquêtes 2012-2016, 2016-2020 et 2020-2025 (sans 2021)}\end{column}
     \begin{column}{0.235\textwidth}\kpi[tdtegrey]{1\,519}{naissances dans SRCV sur toute la période}\end{column}
   \end{columns}
   \vspace{0.3cm}
@@ -428,17 +428,17 @@
   \begin{columns}[T]
     \begin{column}{0.55\textwidth}
       \begin{tikzpicture}
-        \begin{axis}[tdte, ybar, bar width=0.27cm, height=5.3cm, ymin=0, ymax=97,
+        \begin{axis}[tdte, ybar, bar width=0.27cm, height=5.3cm, ymin=0, ymax=80,
             symbolic x coords={a,b,c,d}, xtick={a,b,c,d},
             xticklabels={{Tous},{Installés\\$\geq$ 2 ans},{Installés\\$\geq$ 5 ans},{Arrivés\\< 2 ans}},
             x tick label style={font=\scriptsize,color=tdteink,align=center},
-            ylabel={premier enfant, baisse (\% du taux)}, ymajorgrids, enlarge x limits=0.15,
+            ylabel={premier enfant, écart relatif (\%)}, ymajorgrids, enlarge x limits=0.15,
             nodes near coords, every node near coord/.append style={font=\tiny,color=tdteink},
             legend style={at={(0.5,1.03)},anchor=south,legend columns=3,/tikz/every even column/.append style={column sep=8pt}},
             legcarre]
-          \addplot[fill=tdtegrey!60,draw=none] coordinates {(a,79) (b,71) (c,66) (d,89)};
-          \addplot[fill=tdtenavy,draw=none] coordinates {(a,76) (b,68) (c,62) (d,86)};
-          \addplot[fill=tdteorange,draw=none] coordinates {(a,65) (b,58) (c,57) (d,77)};
+          \addplot[fill=tdtegrey!60,draw=none] coordinates {(a,60) (b,52) (c,41) (d,71)};
+          \addplot[fill=tdtenavy,draw=none] coordinates {(a,59) (b,52) (c,41) (d,71)};
+          \addplot[fill=tdteorange,draw=none] coordinates {(a,55) (b,49) (c,41) (d,69)};
           \legend{RP 2014, RP 2019, RP 2023}
         \end{axis}
       \end{tikzpicture}
@@ -447,13 +447,13 @@
       \small
       \begin{itemize}\setlength{\itemsep}{0.5em}
         \item Installé depuis deux ans, un couple a conçu son enfant de l'année dans ce logement.
-        \item L'effet est le plus fort chez les \alert{arrivés récents} ($-$77 à $-$89\,\% du taux) : la trace de l'anticipation.
-        \item Il garde plus des \textbf{quatre cinquièmes} de son ampleur chez les couples installés depuis cinq ans ou plus, aux trois millésimes.
+        \item L'effet est le plus fort chez les \alert{arrivés récents} ($-$69 à $-$71\,\%) : la trace de l'anticipation.
+        \item Il se réduit sans disparaître : $-$\textbf{41}\,\% chez les couples installés depuis cinq ans ou plus, aux trois millésimes.
         \item Comme dans SRCV, les parents qui viennent d'avoir un enfant sont deux fois plus souvent arrivés récemment.
       \end{itemize}
     \end{column}
   \end{columns}
-  \source{Insee, recensements 2014, 2019 et 2023 ; effet rapporté au taux de chaque sous-population.}
+  \source{Insee, recensements 2014, 2019 et 2023 ; écart avec les couples qui ont la place d'un enfant, à caractéristiques données (modèle de Poisson, script R/76).}
 \end{frame}
 
 \begin{frame}{Moins de premières naissances en ville}
@@ -503,15 +503,14 @@
       \begin{callout}[tdtered]{Limites}
         \begin{itemize}\setlength{\itemsep}{2pt}
           \item Ni panel, ni revenu, ni coût du logement.
-          \item 2019 et 2023 partagent l'enquête de 2021.
+          \item 2019 et 2023 partagent l'enquête de 2020 (pas de collecte en 2021).
           \item Taille de commune et non unité urbaine.
           \item Diplôme en quatre postes pour comparer 2014.
+          \item L'annexe C de l'article (2019 et 2023) peut passer à trois millésimes.
         \end{itemize}
       \end{callout}
     \end{column}
   \end{columns}
-  \vspace{0.15cm}
-  \small L'\textbf{annexe C de l'article} (2019 et 2023) peut passer à trois millésimes.
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1395,7 +1394,7 @@
   \raggedright\small
   \begin{aere}
     \item Les voisines comptent peu, et rien ne passe d'un territoire à l'autre : la vie seule progresse sur place, dans les zones tendues.
-    \item Là où les prix ont le plus monté, la vie en couple n'a pas reculé davantage : le lien tient à la grande ville, pas à la hausse des prix (+12\,\% en réel).
+    \item Là où les prix ont le plus monté, la vie en couple n'a pas reculé davantage : le lien tient à la grande ville, pas à la hausse des prix (+13\,\% en réel).
   \end{aere}
   \source{Insee, recensements 2014, 2019, 2023 ; DVF+ (Cerema), 7 millions de ventes, à type et pièces donnés ; IGN ; couronnes 0-20 et 20-50 km ; effets fixes d'unité, d'âge et de département $\times$ millésime ; * p $<$ 0,05, ** p $<$ 0,01 ; a : commune si connue, sinon reste du canton. Scripts R/70 et R/72.}
 \end{frame}
