@@ -1,0 +1,44 @@
+% Engendré par pdf/working_paper/construire_tableaux_wp.py (script 79) : ne pas modifier à la main.
+\begin{table}[htbp]
+\centering\footnotesize
+\begin{threeparttable}
+\caption{La place pour un enfant d'après le sexe des enfants déjà nés}\label{tab:sexe}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textit{A. Taux de quatrième naissance (\%)} & Trois pièces & Quatre pièces & Cinq pièces & Six pièces \\
+\midrule
+Composition qui n'exige pas d'autre pièce & 6{,}2 & 5{,}5 & 4{,}1 & 3{,}3 \\
+Composition qui peut en exiger une & 6{,}7 & 5{,}5 & 4{,}1 & 3{,}5 \\
+Pièces manquantes en plus, après la naissance & 0{,}5 & 0{,}5 & 0 & 0 \\
+\midrule
+\textit{B. Effet d'une pièce manquante} & \multicolumn{2}{c}{Modèle linéaire (points)} & \multicolumn{2}{c}{Poisson (écart relatif, \%)} \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Quatrième enfant : pièce qui manquerait après la naissance}} \\
+Association, selon le nombre de pièces & \multicolumn{2}{c}{$-$0{,}92\sym{***} (0{,}15)} & \multicolumn{2}{c}{$-$16\sym{***} [$-$20 ; $-$12]} \\
+Selon le sexe des enfants & \multicolumn{2}{c}{$-$0{,}23 (0{,}38)} & \multicolumn{2}{c}{$-$6 [$-$20 ; 10]} \\
+\quad goût pour une fratrie mixte variable & \multicolumn{2}{c}{} & \multicolumn{2}{c}{+3 [$-$15 ; 24]} \\
+\quad installés depuis cinq ans ou plus & \multicolumn{2}{c}{$-$0{,}69\sym{\dag} (0{,}41)} & \multicolumn{2}{c}{$-$21\sym{*} [$-$36 ; $-$1]} \\
+\quad placebo, logements assez grands & \multicolumn{2}{c}{$-$0{,}38 (0{,}44)} & \multicolumn{2}{c}{$-$10 [$-$29 ; 13]} \\
+Écart entre les deux mesures & \multicolumn{2}{c}{} & \multicolumn{2}{c}{+13 [$-$5 ; 34]} \\
+\addlinespace
+\multicolumn{5}{@{}l}{\textit{Troisième enfant : pièce qui manque déjà}} \\
+Selon le sexe des enfants & \multicolumn{2}{c}{+0{,}12 (0{,}13)} & \multicolumn{2}{c}{+10\sym{***} [4 ; 16]} \\
+\quad goût pour une fratrie mixte variable & \multicolumn{2}{c}{} & \multicolumn{2}{c}{+5 [$-$1 ; 11]} \\
+\quad installés depuis cinq ans ou plus & \multicolumn{2}{c}{$-$0{,}12 (0{,}14)} & \multicolumn{2}{c}{+8\sym{*} [1 ; 16]} \\
+\quad placebo, logements assez grands & \multicolumn{2}{c}{$-$0{,}07 (0{,}08)} & \multicolumn{2}{c}{+1 [$-$4 ; 7]} \\
+Fratrie mixte, logements assez grands & \multicolumn{2}{c}{} & \multicolumn{2}{c}{$-$20\sym{***} [$-$21 ; $-$18]} \\
+\addlinespace
+\multicolumn{5}{@{}l}{\textit{Cinquième enfant : pièce qui manque déjà}} \\
+Selon le sexe des enfants & \multicolumn{2}{c}{0{,}00 (0{,}32)} & \multicolumn{2}{c}{+1 [$-$10 ; 14]} \\
+\quad placebo, logements assez grands & \multicolumn{2}{c}{$-$0{,}20 (0{,}36)} & \multicolumn{2}{c}{$-$4 [$-$19 ; 12]} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \sym{***} $p<0{,}001$ ; \sym{**} $p<0{,}01$ ; \sym{*} $p<0{,}05$ ; \sym{\dag} $p<0{,}10$. Erreurs-types entre parenthèses, intervalles de confiance à 95\,\% entre crochets, regroupés par canton-ou-ville.
+\item \textit{Champ} : couples dont tous les enfants ont moins de 19 ans et sans autre personne au foyer, dans les fratries où le sexe modifie la norme ; 337\,305 familles et 16\,355 naissances pour le rang quatre ; 1\,261\,808 familles et 41\,494 naissances pour le rang trois ; 136\,266 familles et 7\,059 naissances pour le rang cinq. Recensements de 2014, 2019 et 2023 empilés, France métropolitaine.
+\item \textit{Panneau A} : parents de trois enfants dont un ou deux ont moins de sept ans. Dans certaines compositions, le nouveau-né trouve toujours place dans une chambre existante ; dans les autres, il lui faut une pièce de plus une fois sur deux, selon son sexe.
+\item \textit{Panneau B} : équation~\eqref{eq:sexe}. Placebo : les mêmes familles, dans des logements où la norme est respectée, auxquels on retire fictivement une pièce. Fratrie mixte : effet propre de la composition là où la norme est respectée ; goût variable : cet effet dépend du diplôme, de la catégorie sociale, du statut d'occupation, de la commune, de l'âge et du millésime.
+\item \textit{Source} : Insee, recensements de la population 2014, 2019 et 2023 ; calculs de l'auteur.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

@@ -17,6 +17,7 @@ Sources :
   Output/credit_marche_fluidite.csv     script 54 (crédit, marché, capacité d'achat)
   Output/simulation_sans_contrainte.csv script 77 (monde sans effet du logement)
   Output/selection_mise_en_couple.csv   script 78 (couples manquants)
+  Output/sexe_des_enfants.csv           script 79 (place selon le sexe des enfants)
 """
 import csv
 import math
@@ -539,3 +540,65 @@ t.append("\\bottomrule\n\\end{tabular}\n\\begin{tablenotes}\\scriptsize\n"
          "\\item \\textit{Source} : Insee, recensements de la population 2014 et 2023 ; calculs de l'auteur.\n"
          "\\end{tablenotes}\n\\end{threeparttable}\n\\end{table}\n")
 ecrire("wp_manquants.tex", "".join(t))
+
+
+# ── La place d'après le sexe des enfants (script 79) ────────────────────────
+SX = lire("sexe_des_enfants.csv")
+
+
+def cellule_sx(rang, champ, effet, modele):
+    r = [x for x in SX if x["bloc"] == "Modeles" and x["rang"] == str(rang) and x["champ"] == champ
+         and x["effet"] == effet and x["modele"] == modele]
+    if not r:
+        return ""
+    if len(r) > 1:
+        raise SystemExit(f"{len(r)} lignes : {rang} {champ} {effet} {modele}")
+    x = r[0]
+    if modele == "Lineaire":
+        return f"{fr(num(x['estimation']), 2, signe=True)}{etoiles(num(x['p']))} ({fr(num(x['se']), 2)})"
+    return f"{fr(num(x['estimation']), 0, signe=True)}{etoiles(num(x['p']))} [{fr(num(x['ic_bas']), 0)} ; {fr(num(x['ic_haut']), 0)}]"
+
+
+def brut_sx(rang, p, expose, col):
+    return num(unique(SX, bloc="Taux bruts", rang=str(rang), p_pieces=str(p), expose=str(expose))[col])
+
+
+t = [ENTETE.format(src="script 79"),
+     "\\begin{table}[htbp]\n\\centering\\footnotesize\n\\begin{threeparttable}\n"
+     "\\caption{La place pour un enfant d'après le sexe des enfants déjà nés}\\label{tab:sexe}\n"
+     "\\begin{tabular}{@{}lcccc@{}}\n\\toprule\n"
+     "\\textit{A. Taux de quatrième naissance (\\%)} & Trois pièces & Quatre pièces & Cinq pièces & Six pièces \\\\\n\\midrule\n"]
+for e, lib in [(0, "Composition qui n'exige pas d'autre pièce"), (1, "Composition qui peut en exiger une")]:
+    t.append(f"{lib} & " + " & ".join(fr(brut_sx(4, p, e, "taux_pct"), 1) for p in (3, 4, 5, 6)) + " \\\\\n")
+t.append("Pièces manquantes en plus, après la naissance & " + " & ".join(
+    fr(brut_sx(4, p, 1, "D1") - brut_sx(4, p, 0, "D1"), 1) if p < 5 else "0" for p in (3, 4, 5, 6)) + " \\\\\n")
+t.append("\\midrule\n\\textit{B. Effet d'une pièce manquante} & \\multicolumn{2}{c}{Modèle linéaire (points)} & \\multicolumn{2}{c}{Poisson (écart relatif, \\%)} \\\\\n\\midrule\n")
+BLOCS = [("Quatrième enfant : pièce qui manquerait après la naissance", 4,
+          [("Association, selon le nombre de pièces", "Toutes", "Association"), ("Selon le sexe des enfants", "Toutes", "Selon le sexe"),
+           ("\\quad goût pour une fratrie mixte variable", "Gout variable", "Selon le sexe"),
+           ("\\quad installés depuis cinq ans ou plus", "Installes 5 ans et plus", "Selon le sexe"), ("\\quad placebo, logements assez grands", "Placebo", "Selon le sexe"),
+           ("Écart entre les deux mesures", "Toutes", "Selon le sexe moins association")]),
+         ("Troisième enfant : pièce qui manque déjà", 3,
+          [("Selon le sexe des enfants", "Toutes", "Selon le sexe"), ("\\quad goût pour une fratrie mixte variable", "Gout variable", "Selon le sexe"),
+           ("\\quad installés depuis cinq ans ou plus", "Installes 5 ans et plus", "Selon le sexe"),
+           ("\\quad placebo, logements assez grands", "Placebo", "Selon le sexe"), ("Fratrie mixte, logements assez grands", "Norme sans effet", "Fratrie mixte")]),
+         ("Cinquième enfant : pièce qui manque déjà", 5,
+          [("Selon le sexe des enfants", "Toutes", "Selon le sexe"), ("\\quad placebo, logements assez grands", "Placebo", "Selon le sexe")])]
+for k, (titre, rang, lignes) in enumerate(BLOCS):
+    t.append(("\\addlinespace\n" if k else "") + f"\\multicolumn{{5}}{{@{{}}l}}{{\\textit{{{titre}}}}} \\\\\n")
+    for lib, champ, effet in lignes:
+        a, b = (cellule_sx(rang, champ, effet, m) for m in ("Lineaire", "Poisson"))
+        if not (a or b):
+            raise SystemExit(f"ligne vide : {lib}")
+        t.append(f"{lib} & \\multicolumn{{2}}{{c}}{{{a}}} & \\multicolumn{{2}}{{c}}{{{b}}} \\\\\n")
+eff = {r: (sum(num(x["familles"]) for x in SX if x["bloc"] == "Taux bruts" and x["rang"] == str(r)),
+           sum(num(x["naissances"]) for x in SX if x["bloc"] == "Taux bruts" and x["rang"] == str(r))) for r in (3, 4, 5)}
+t.append("\\bottomrule\n\\end{tabular}\n\\begin{tablenotes}\\scriptsize\n"
+         "\\item \\sym{***} $p<0{,}001$ ; \\sym{**} $p<0{,}01$ ; \\sym{*} $p<0{,}05$ ; \\sym{\\dag} $p<0{,}10$. Erreurs-types entre parenthèses, intervalles de confiance à 95\\,\\% entre crochets, regroupés par canton-ou-ville.\n"
+         "\\item \\textit{Champ} : couples dont tous les enfants ont moins de 19 ans et sans autre personne au foyer, dans les fratries où le sexe modifie la norme ; "
+         + " ; ".join(f"{entier(eff[r][0])} familles et {entier(eff[r][1])} naissances pour le rang {lib}" for r, lib in ((4, "quatre"), (3, "trois"), (5, "cinq"))) + ". Recensements de 2014, 2019 et 2023 empilés, France métropolitaine.\n"
+         "\\item \\textit{Panneau A} : parents de trois enfants dont un ou deux ont moins de sept ans. Dans certaines compositions, le nouveau-né trouve toujours place dans une chambre existante ; dans les autres, il lui faut une pièce de plus une fois sur deux, selon son sexe.\n"
+         "\\item \\textit{Panneau B} : équation~\\eqref{eq:sexe}. Placebo : les mêmes familles, dans des logements où la norme est respectée, auxquels on retire fictivement une pièce. Fratrie mixte : effet propre de la composition là où la norme est respectée ; goût variable : cet effet dépend du diplôme, de la catégorie sociale, du statut d'occupation, de la commune, de l'âge et du millésime.\n"
+         "\\item \\textit{Source} : Insee, recensements de la population 2014, 2019 et 2023 ; calculs de l'auteur.\n"
+         "\\end{tablenotes}\n\\end{threeparttable}\n\\end{table}\n")
+ecrire("wp_sexe.tex", "".join(t))
