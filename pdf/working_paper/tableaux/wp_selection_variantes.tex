@@ -1,0 +1,44 @@
+% Engendré par pdf/working_paper/construire_tableaux_wp.py (script 81) : ne pas modifier à la main.
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{threeparttable}
+\caption{Effets du logement compatibles avec les données, selon les données retenues et la forme du modèle}\label{tab:selection_variantes}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+& & & \multicolumn{5}{c}{À la borne haute de l'effet} \\
+\cmidrule(lr){4-8}
+& Critère & Effets & \multicolumn{2}{c}{\shortstack{Écart, installés\\depuis cinq ans ou plus}} & \multicolumn{2}{c}{\shortstack{Écart,\\tous les couples}} & \shortstack{Hausse\\du taux} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+& minimal & compatibles & simulé & sans l'effet & simulé & sans l'effet & \\
+\midrule
+Référence & 19{,}6 & 0 à 50 & $-$42 & $-$10 & $-$60 & $-$40 & 9 \\
+\addlinespace
+\multicolumn{8}{@{}l}{\textit{Données}} \\
+Recensement de 2014 & 20{,}8 & 0 à 52 & $-$42 & $-$4 & $-$61 & $-$41 & 10 \\
+Recensement de 2019 & 20{,}1 & 0 à 51 & $-$42 & $-$7 & $-$61 & $-$40 & 10 \\
+Recensement de 2023 & 25{,}9 & 0 à 44 & $-$42 & $-$18 & $-$58 & $-$40 & 7 \\
+Recensement, femmes de 25 à 34 ans & 33{,}7 & 5 à 49 & $-$46 & $-$21 & $-$60 & $-$40 & 8 \\
+SRCV, un seul suivi par couple & 22{,}6 & 0 à 50 & $-$41 & $-$9 & $-$60 & $-$40 & 9 \\
+Sans SRCV & 0{,}1 & 0 à 53 & $-$41 & $-$1 & $-$60 & $-$35 & 10 \\
+Sans le profil par ancienneté & 15{,}8 & 0 à 70 & $-$61 & +4 & $-$58 & $-$22 & 16 \\
+Tolérances doublées & 18{,}6 & 0 à 57 & $-$41 & +12 & $-$61 & $-$34 & 12 \\
+Tolérances divisées par deux & 21{,}2 & 2 à 43 & $-$43 & $-$19 & $-$59 & $-$43 & 7 \\
+\quad et étape où le couple n'est pas prêt & 21{,}1 & 0 à 42 & $-$43 & $-$22 & $-$59 & $-$44 & 7 \\
+\addlinespace
+\multicolumn{8}{@{}l}{\textit{Modèle}} \\
+Sorties du champ plus fréquentes & 22{,}8 & 0 à 50 & $-$42 & $-$9 & $-$60 & $-$40 & 9 \\
+Conception de 3 à 40\,\% par mois & 19{,}6 & 0 à 56 & $-$42 & +13 & $-$60 & $-$33 & 12 \\
+Étape où le couple n'est pas prêt & 19{,}0 & 0 à 46 & $-$42 & $-$16 & $-$60 & $-$42 & 8 \\
+Destination selon le logement d'origine & 16{,}4 & 0 à 51 & $-$42 & $-$5 & $-$60 & $-$38 & 10 \\
+Effet du logement sur le seul projet & 19{,}6 & 0 à 63 & $-$43 & +28 & $-$60 & $-$32 & 13 \\
+Aucun projet à la formation du couple & 94{,}5 & 0 à 17 & $-$45 & $-$38 & $-$60 & $-$55 & 3 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item Effets compatibles : valeurs de $\zeta$, en \%, dont le critère dépasse de moins de 3,84 le minimum de la ligne (interpolation linéaire entre des valeurs espacées de 10\,\%). Les critères ne se comparent d'une ligne à l'autre que pour le panneau « Modèle », où les données sont les mêmes. Écarts et hausse du taux annuel de première naissance en \%, comme dans le tableau~\ref{tab:selection}.
+\item Sans le profil par ancienneté : seuls le taux de première naissance, la part des couples sans place et l'écart d'ensemble sont visés au recensement. Étape où le couple n'est pas prêt : les couples se forment à une étape, de durée ajustée, où ils ne forment pas de projet et choisissent leur logement autrement. Sorties plus fréquentes : au moins 0,7\,\% par mois.
+\item \textit{Source} : Insee, recensements de la population 2014, 2019 et 2023, SRCV 2014-2025 ; calculs de l'auteur.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

@@ -1,0 +1,43 @@
+% Engendré par pdf/working_paper/construire_tableaux_wp.py (script 81) : ne pas modifier à la main.
+\begin{table}[htbp]
+\centering\footnotesize
+\begin{threeparttable}
+\caption{L'effet du logement compatible avec les données, quand les départs et les préférences jouent aussi}\label{tab:selection}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+& \multicolumn{7}{c}{Effet du logement supposé, $\zeta$ (\%)} \\
+\cmidrule(lr){2-8}
+& 0 & 10 & 20 & 30 & 40 & 50 & 60 \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{A. Critère d'ajustement $Q(\zeta)$}} \\
+Trois mécanismes & \textbf{22{,}1} & \textbf{20{,}3} & \textbf{19{,}6} & \textbf{20{,}1} & \textbf{20{,}6} & \textbf{23{,}2} & 32{,}3 \\
+Sans départs liés à l'enfant & 29{,}7 & 24{,}7 & \textbf{22{,}0} & \textbf{22{,}2} & 24{,}3 & 31{,}3 & 50{,}9 \\
+Sans préférences durables & 31{,}2 & 30{,}6 & 31{,}0 & 32{,}6 & 36{,}1 & 53{,}2 & 127{,}2 \\
+Effet du logement seul & 211{,}8 & 156{,}6 & 115{,}3 & 81{,}5 & 65{,}4 & 87{,}2 & 167{,}6 \\
+\addlinespace
+\multicolumn{8}{@{}l}{\textit{B. Trois mécanismes : écart de premières naissances (\%)}} \\
+Installés depuis cinq ans ou plus & $-$45 & $-$44 & $-$43 & $-$43 & $-$43 & $-$42 & $-$40 \\
+\quad sans l'effet du logement & $-$45 & $-$41 & $-$38 & $-$31 & $-$21 & $-$11 & +20 \\
+\quad sans les départs liés à l'enfant & $-$7 & $-$17 & $-$27 & $-$32 & $-$35 & $-$40 & $-$40 \\
+\quad sans les préférences durables & $-$34 & $-$33 & $-$33 & $-$38 & $-$44 & $-$48 & $-$57 \\
+Tous les couples & $-$58 & $-$58 & $-$59 & $-$59 & $-$59 & $-$60 & $-$61 \\
+\quad sans l'effet du logement & $-$58 & $-$56 & $-$53 & $-$49 & $-$45 & $-$40 & $-$31 \\
+\addlinespace
+\multicolumn{8}{@{}l}{\textit{C. Trois mécanismes : hausse des premières naissances sans l'effet du logement (\%)}} \\
+Taux annuel, parmi les couples sans enfant & 0{,}0 & 1{,}5 & 2{,}7 & 4{,}6 & 6{,}9 & 8{,}9 & 12{,}8 \\
+Nombre par couple formé & 0{,}0 & 0{,}4 & 0{,}7 & 1{,}2 & 1{,}8 & 2{,}3 & 3{,}3 \\
+\addlinespace
+\multicolumn{8}{@{}l}{\textit{D. Trois mécanismes : couples sans place qui déménagent dans l'année (\%)}} \\
+Avec un projet d'enfant & 45 & 39 & 32 & 31 & 30 & 24 & 24 \\
+Sans projet & 24 & 24 & 24 & 23 & 24 & 24 & 24 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item \textit{Simulation} : couples sans enfant dont la femme a de 20 à 39 ans, chaîne de Markov et critère de la section~\ref{sec:m_biais}. $\zeta$ : baisse, en l'absence de place, des probabilités mensuelles de former un projet d'enfant et de concevoir. Pour chaque valeur de $\zeta$, les autres paramètres sont ajustés aux données ; moments simulés, paramètres et variantes : annexe~\ref{app:selection}.
+\item \textit{Panneau A} : plus le critère est bas, meilleur est l'ajustement. En gras, les valeurs qui dépassent de moins de 3,84 le minimum, jugées compatibles avec les données.
+\item \textit{Panneaux B et C} : effets du retrait d'un seul mécanisme, les autres paramètres restant inchangés.
+\item \textit{Lecture} : si l'absence de place réduit ces probabilités de 40\,\%, l'écart simulé est de $-$43\,\% chez les couples installés ; il serait encore de $-$21\,\% si l'on supprimait cet effet.
+\item \textit{Source} : Insee, recensements de la population 2014, 2019 et 2023, SRCV 2014-2025 ; calculs de l'auteur.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

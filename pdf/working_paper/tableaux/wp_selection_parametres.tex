@@ -1,0 +1,42 @@
+% Engendré par pdf/working_paper/construire_tableaux_wp.py (script 81) : ne pas modifier à la main.
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{threeparttable}
+\caption{Paramètres de la simulation}\label{tab:selection_parametres}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+& Paramètre & Plage & \multicolumn{3}{c}{Trois mécanismes} & \shortstack{Sans\\préférences} & \shortstack{Effet du\\logement seul} \\
+\cmidrule(lr){4-6}
+& & & $\zeta = 0$ & $\zeta = 0{,}2$ & $\zeta = 0{,}5$ & $\zeta = 0$ & $\zeta = 0{,}4$ \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Probabilités mensuelles (\%)}} \\
+$h$ & former un projet d'enfant & 0{,}4 ; 10 & 2{,}1 & 2{,}6 & 2{,}2 & 1{,}3 & 1{,}3 \\
+$\chi$ & concevoir, avec un projet & 10 ; 25 & 10{,}0 & 10{,}0 & 25{,}0 & 25{,}0 & 25{,}0 \\
+$m_0$ & déménager & 0{,}2 ; 3 & 1{,}2 & 1{,}2 & 1{,}2 & 1{,}2 & 1{,}2 \\
+$m_S$ & \quad en plus, sans place & 0 ; 6 & 0{,}7 & 0{,}9 & 1{,}1 & 0{,}6 & 1{,}1 \\
+$m$ & \quad en plus, sans place, avec un projet & 0 ; 30 & 3{,}1 & 1{,}1 & 0{,}0 & 5{,}0 & 0{,}0 \\
+$m_b$ & \quad en plus, sans place, après l'enfant & 0 ; 30 & 0{,}4 & 0{,}6 & 0{,}5 & 0{,}0 & 0{,}0 \\
+$o$ & quitter le champ & 0{,}4 ; 1{,}5 & 0{,}5 & 0{,}4 & 0{,}4 & 0{,}5 & 0{,}5 \\
+\multicolumn{8}{@{}l}{\textit{Destination (\%)}} \\
+$q$ & avec place, si projet ou enfant & 40 ; 100 & 97 & 97 & 97 & 97 &  \\
+$s_S$ & sans place, si le couple en vient & 2 ; 80 & 31 & 18 & 24 & 37 & 14 \\
+$s_L$ & sans place, s'il vient d'un logement qui l'a & 2 ; 70 & 12 & 7 & 10 & 15 & 16 \\
+$s_0$ & sans place, nouveaux couples sans projet & 10 ; 80 & 41 & 39 & 40 & 42 & 51 \\
+$s_g$ & sans place, nouveaux couples avec projet & 1 ; 60 & 21 & 20 & 20 & 22 & 9 \\
+\multicolumn{8}{@{}l}{\textit{Composition des nouveaux couples}} \\
+$\pi_0$ & part sans aucun désir d'enfant (\%) & 0 ; 50 & 6 & 7 & 5 & 0 & 0 \\
+$g$ & part des autres ayant déjà un projet (\%) & 0 ; 60 & 25 & 26 & 25 & 24 & 30 \\
+$\psi$ & tri des couples sans désir d'enfant (logit) & 0 ; 3 & 0{,}8 & 1{,}5 & 1{,}1 &  &  \\
+\addlinespace
+\multicolumn{8}{@{}l}{\textit{Part des couples sans aucun désir d'enfant dans la population simulée (\%)}} \\
+& parmi les couples sans place & & 26 & 36 & 23 & 0 & 0 \\
+& parmi les couples qui ont la place & & 17 & 22 & 18 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\scriptsize
+\item Paramètres définis dans la section~\ref{sec:m_biais} ; projet : enfant en projet ou en route. Plage : valeurs entre lesquelles l'ajustement cherche. Les probabilités de former un projet et de concevoir sont celles des couples qui ont la place ; elles sont multipliées par $1-\zeta$ dans un logement sans place. Dans le dernier modèle, la destination ne dépend pas du projet. La probabilité relative d'être suivi par SRCV après un déménagement est estimée à 1 dans tous les cas.
+\item \textit{Source} : calculs de l'auteur.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

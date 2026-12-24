@@ -21,7 +21,7 @@ Deux choix méritent d'être justifiés. Le premier est le contrôle du statut d
 \end{equation}
 « Une probabilité inférieure de 60\,\% » se lit alors entre couples de mêmes caractéristiques. Il serait plus simple de rapporter $\hat\beta_s$ au taux observé du groupe de référence, mais trompeur quand les groupes diffèrent par l'âge. Chez les couples sans enfant installés depuis cinq ans ou plus, la femme a 38 à 40 ans en moyenne quand le couple a la place d'un enfant, 34 ans quand il ne l'a pas. Le taux de naissance des premiers, de 8,2 à 8,8\,\%, est bas parce qu'ils sont plus âgés : à l'âge des seconds, il serait de 12,6 à 14,1\,\%. Le rapport au taux observé donnerait un écart de 55 à 65\,\%, contre 41\,\% à caractéristiques données.
 
-\paragraph{Ancienneté dans le logement.} Le modèle~\eqref{eq:rp_lpm} est réestimé sur trois sous-champs définis par l'ancienneté d'emménagement : les couples arrivés depuis moins de deux ans, dont le logement a pu être choisi pour l'enfant ; ceux installés depuis deux ans ou plus, dont l'enfant né dans l'année a presque toujours été conçu dans le logement actuel ; ceux installés depuis cinq ans ou plus, dont le logement précède vraisemblablement le projet d'enfant. L'effet chez les installés majore l'effet causal, mais il contient encore une part d'anticipation (remarque~\ref{rem:projet}), dont la section~\ref{sec:sans_contrainte} évalue l'ampleur par simulation.
+\paragraph{Ancienneté dans le logement.} Le modèle~\eqref{eq:rp_lpm} est réestimé sur trois sous-champs définis par l'ancienneté d'emménagement : les couples arrivés depuis moins de deux ans, dont le logement a pu être choisi pour l'enfant ; ceux installés depuis deux ans ou plus, dont l'enfant né dans l'année a presque toujours été conçu dans le logement actuel ; ceux installés depuis cinq ans ou plus, dont le logement précède vraisemblablement le projet d'enfant. L'effet chez les installés contient encore une part d'anticipation et, avec des préférences durables, il ne majore pas à coup sûr l'effet causal (remarque~\ref{rem:projet}) ; les sections~\ref{sec:sans_contrainte} et~\ref{sec:biais} évaluent ces biais par simulation.
 
 \paragraph{Profil par âge.} Pour distinguer report et renoncement, les trois millésimes sont empilés, et l'effet de l'absence de place, $SP_i = \1[L_i \in \{\text{pas de place}, \text{pièce manquante}\}]$, varie avec la classe d'âge $g(i)$ de la femme :
 \begin{equation}\label{eq:rp_age}
@@ -110,6 +110,36 @@ Pour isoler l'effet de l'ordre temporel, nous estimons exactement la spécificat
 où $L_{i,0}$ est le logement à la vague de base (surface, moins de 60 m², ou place pour un enfant), $B_{i,0}$ une indicatrice de naissance à la vague de base, et $\tau_{t_0 \times h}$ un effet fixe croisant la vague de base et l'horizon de suivi. Pour les naissances suivantes, la place est mesurée à la vague de base avec la composition du ménage observée à cette date, nouveau-né éventuel compris. Les taux de naissance différant selon l'horizon, nous comparons les effets contemporain et futur en proportion du taux moyen de l'échantillon.
 
 \paragraph{Ordre des événements.} Sur des séquences de trois vagues successives $t-1$, $t$, $t+1$ du panel 2022-2025, nous appelons agrandissement un déménagement vers un logement plus grand d'au moins 10 m² ou d'une pièce, et comparons deux probabilités : celle d'une naissance entre $t$ et $t+1$ selon que le couple s'est agrandi ou non entre $t-1$ et $t$ ; celle d'un agrandissement entre $t$ et $t+1$ selon qu'une naissance est survenue ou non entre $t-1$ et $t$. Les effectifs étant faibles, les proportions ne sont pas pondérées et les écarts sont testés par le test exact de Fisher.
+
+\subsection{La part de la sélection}\label{sec:m_biais}
+
+Les tests d'ancienneté et de panel mesurent ce que devient l'association quand le logement précède la naissance. Ils ne disent pas quelle part en revient au logement, à l'anticipation ou aux préférences. Deux calculs l'encadrent.
+
+\paragraph{Facteur de biais.} Soit $R = 1 + \rho$ le rapport des probabilités de naissance entre les couples sans place et les couples avec place, à caractéristiques observées données (équation~\eqref{eq:relatif}). Si les couples qui désirent moins d'enfants sont plus nombreux dans les logements sans place, $R$ est trop faible. Le rapport que l'on estimerait en observant ce désir serait
+\begin{equation}\label{eq:biais_facteur}
+R^{c} = \mathcal{B}\,R , \qquad \mathcal{B} > 1 ,
+\end{equation}
+et l'écart disparaîtrait si le facteur de biais $\mathcal{B}$ atteignait $1/R$. Trois repères aident à le situer. Pour un bloc $k$ de caractéristiques observées, il se mesure : $\mathcal{B}_k = R/R_{(-k)}$, où $R_{(-k)}$ est estimé sans ce bloc. Pour un trait extrême, ne vouloir aucun enfant, il se calcule : $\mathcal{B} = (1-\pi_L)/(1-\pi_S)$, si ce trait concerne une part $\pi_S$ des couples sans place et $\pi_L$ des autres. Pour un trait quelconque, la valeur E de VanderWeele et Ding (2017), $1/R + \sqrt{(1/R)(1/R - 1)}$, est le rapport de probabilités minimal que doivent atteindre à la fois son lien avec le logement et son lien avec les naissances pour qu'il annule l'écart à lui seul.
+
+\paragraph{Simulation à trois mécanismes.} La section~\ref{sec:sans_contrainte} simule des couples identiques, chez qui seuls les départs liés à l'enfant creusent l'écart. Nous enrichissons cette chaîne de Markov mensuelle pour que les trois lectures y jouent ensemble. Un couple sans enfant forme un projet, conçoit, puis a son enfant neuf mois plus tard. Il sort du champ aux douze mois de l'enfant ou, avant la grossesse, par vieillissement et séparation, avec la probabilité $o$. Trois mécanismes creusent l'écart.
+\begin{itemize}[leftmargin=1.5em,itemsep=0.2em]
+\item \emph{L'effet du logement.} Les probabilités mensuelles de former un projet et de concevoir valent $h$ et $\chi$ dans un logement qui a la place d'un enfant. Sans place, elles sont réduites d'une fraction $\zeta$ :
+\begin{equation}\label{eq:zeta}
+h\,(1-\zeta) \quad \text{et} \quad \chi\,(1-\zeta) .
+\end{equation}
+Pour un couple qui ne déménage pas, le délai moyen avant la conception est multiplié par $1/(1-\zeta)$.
+\item \emph{Les départs.} Un couple quitte un logement qui a la place avec la probabilité $m_0$. Sans place, il part avec la probabilité $m_0 + m_S$, qui augmente de $m$ s'il a un projet ou attend un enfant, et de $m_b$ après la naissance. S'il déménage avec un projet ou un enfant, il trouve la place avec la probabilité $q$ ; sinon, il s'installe sans place avec la probabilité $s_S$ s'il en vient, $s_L$ s'il vient d'un logement qui l'a.
+\item \emph{Les préférences durables.} Une part $\pi_0$ des couples qui se forment ne voudra jamais d'enfant. Ils peuvent s'installer sans place plus souvent que les autres : le logit de leurs probabilités $s_S$, $s_L$ et $s_0$ est augmenté de $\psi \geq 0$.
+\end{itemize}
+Les nouveaux couples s'installent sans place avec la probabilité $s_0$. Parmi ceux qui voudront un enfant, une part $g$ se forme alors que l'enfant est déjà en projet ou en route, et s'installe sans place avec la probabilité $s_g$.
+
+Pour chaque valeur de $\zeta$, de 0 à 70\,\%, les autres paramètres, réunis dans $\Theta$, sont ajustés aux données en minimisant le critère
+\begin{equation}\label{eq:critere}
+Q(\zeta) = \min_{\Theta}\ \Big\{ \sum_{j} \Big( \frac{M_j - M_j(\Theta,\zeta)}{\mathrm{tol}_j} \Big)^2 + 2 \sum_{k} n_k \ln \frac{n_k}{n_k(\Theta,\zeta)} \Big\} .
+\end{equation}
+Les moments $M_j$ viennent du recensement, en moyenne des trois millésimes, pour les couples dont la femme a de 20 à 39 ans : le taux annuel de première naissance ; la répartition des couples entre six cases, selon la place et l'ancienneté (moins de deux ans, de deux à quatre ans, cinq ans ou plus) ; leurs taux relatifs de première naissance à caractéristiques données, comparés en logarithme. Les effectifs $n_k$ viennent de SRCV. Ce sont les couples sans enfant, avec ou sans place, suivis un an (2022 à 2025) ou quatre ans (2014 à 2018), répartis selon qu'ils ont eu un enfant et déménagé ; et les couples qui viennent d'avoir leur premier enfant, selon qu'ils déménagent ensuite. Les tolérances $\mathrm{tol}_j$ sont de 0,5 point pour le taux, 1 point pour les parts et 5\,\% pour les taux relatifs. Plus larges en général que les erreurs d'échantillonnage, elles expriment la précision que l'on peut demander à un modèle aussi simple.
+
+Nous disons compatibles avec les données les effets $\zeta$ dont le critère dépasse le minimum de moins de 3,84, le seuil usuel à 5\,\%. Les tolérances étant fixées à la main, c'est un repère plutôt qu'un test exact. Pour chaque $\zeta$, nous calculons enfin ce que deviendrait l'écart si l'on retirait un seul mécanisme, les autres paramètres restant inchangés. L'annexe~\ref{app:selection} donne les moments simulés, les paramètres et les variantes.
 
 \subsection{Décompositions de la baisse}\label{sec:m_decompo}
 

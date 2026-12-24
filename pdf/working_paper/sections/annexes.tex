@@ -41,6 +41,22 @@ Canton-ou-ville & CANTVILLE & grappe des erreurs-types \\
 
 % =====================================================================
 \clearpage
+\section{Simulation de la part de la sélection}\label{app:selection}
+
+\paragraph{Ajustement.} Cette annexe complète la section~\ref{sec:biais}. Le modèle à trois mécanismes reproduit les moments du recensement à l'intérieur de leurs tolérances, quel que soit l'effet du logement entre 0 et 50\,\% (tableau~\ref{tab:selection_ajustement}). Il s'ajuste un peu moins bien à SRCV, dont les effectifs sont faibles : il prévoit que 50 à 51\,\% des couples qui ont la place auront un premier enfant en quatre ans, contre 58\,\% observés sur 105 couples. Sans préférences durables, le taux de naissance des couples qui ont la place ne baisse pas assez avec l'ancienneté. Avec l'effet du logement seul, il en va de même, et trop de couples ont un enfant après avoir emménagé dans un logement sans place.
+
+\input{tableaux/wp_selection_ajustement}
+
+\paragraph{Paramètres.} L'ajustement compense un effet du logement plus fort par moins de départs liés à l'enfant : $m$ passe de 3,1\,\% par mois quand $\zeta = 0$ à zéro quand $\zeta = 0{,}5$ (tableau~\ref{tab:selection_parametres}). La probabilité de concevoir est cherchée entre 10 et 25\,\% par mois ; elle est de 20 à 25\,\% par cycle pour un couple qui cherche à concevoir (Leridon, 2010). L'ajustement retient la borne basse ou la borne haute de cette plage, ce qui justifie une variante où elle est élargie. La part des couples qui ne voudront jamais d'enfant n'est que de 5 à 7\,\% parmi les couples qui se forment ; elle atteint 17 à 36\,\% parmi les couples sans enfant à un moment donné, parce que les autres ont eu le leur.
+
+\input{tableaux/wp_selection_parametres}
+
+\paragraph{Variantes.} Le tableau~\ref{tab:selection_variantes} change une hypothèse à la fois. La borne haute de l'effet va de 42 à 57\,\% selon le millésime, les âges, les données de SRCV retenues, les tolérances et la forme du modèle ; elle est de 63\,\% si l'effet ne porte que sur les projets, et non sur la conception. Elle tient surtout au profil par ancienneté, sans lequel elle monte à 70\,\%. La borne basse est nulle, sauf chez les femmes de 25 à 34 ans (5\,\%) et avec des tolérances divisées par deux (2\,\%) ; dans ce dernier cas, elle redevient nulle si les couples peuvent d'abord ne pas être prêts à avoir un enfant. L'encadrement vaut ce que vaut le modèle : si aucun couple ne se formait avec un projet, il serait bien plus étroit, de 0 à 17\,\%, mais ce modèle s'ajuste très mal (critère de 95).
+
+\input{tableaux/wp_selection_variantes}
+
+% =====================================================================
+\clearpage
 \section{Correspondance entre résultats et programmes}\label{app:programmes}
 
 Tous les résultats sont produits par des programmes R (et Python pour la construction des tableaux et les simulations du modèle) à partir des fichiers de l'Insee, du Cerema, de la Banque de France et du ministère chargé du logement. Les micro-données ne sont pas diffusées avec le document ; les programmes le sont. Le tableau~\ref{tab:programmes} indique, pour chaque résultat, le programme qui le produit et le fichier de sortie qui l'alimente.
@@ -57,7 +73,9 @@ Résultat & Programme(s) & Sortie \\
 Extraction des couples, place pour un enfant (norme de peuplement) & 48, 00 & extraits \texttt{couples\_RP*.rds} \\
 Tableaux~\ref{tab:rp_place}, \ref{tab:rp_surface}, \ref{tab:rp_coupe}, \ref{tab:rp_anciennete}, \ref{tab:rp_geo}, graphique~\ref{fig:rp_surface} & 53, 75 & \texttt{recensement\_trois\_vagues.csv}, \texttt{rp\_taux\_reference.csv} \\
 Écarts relatifs (tableaux~\ref{tab:rp_anciennete}, \ref{tab:rp_age} et texte) & 76 & \texttt{ecarts\_relatifs\_poisson.csv} \\
-Tableau~\ref{tab:sans_contrainte}, simulation sans effet du logement & 77 & \texttt{simulation\_sans\_contrainte.csv} \\
+Tableau~\ref{tab:sans_contrainte}, simulation sans effet & 77 & \texttt{simulation\_sans\_contrainte.csv} \\
+Tableau~\ref{tab:biais}, facteurs de biais & 80 & \texttt{biais\_selection\_moments.csv} \\
+Tableaux~\ref{tab:selection}, \ref{tab:selection_ajustement} à \ref{tab:selection_variantes}, sélection & 81 (et 80) & \texttt{biais\_selection\_simulation\_*.csv} \\
 Tableau~\ref{tab:sexe}, sexe des enfants & 79 & \texttt{sexe\_des\_enfants.csv} \\
 Tableau~\ref{tab:mobilite}, canal de la mobilité & 53, 55 & \texttt{recensement\_trois\_vagues.csv}, \texttt{report\_naissances\_age.csv} \\
 Tableaux~\ref{tab:rp_age}, \ref{tab:tension_dept} & 55 & \texttt{report\_naissances\_age.csv} \\

@@ -17,6 +17,8 @@ Sources :
   Output/credit_marche_fluidite.csv     script 54 (crédit, marché, capacité d'achat)
   Output/simulation_sans_contrainte.csv script 77 (monde sans effet du logement)
   Output/selection_mise_en_couple.csv   script 78 (couples manquants)
+  Output/biais_selection_moments.csv    script 80 (facteurs de biais, moments de la simulation)
+  Output/biais_selection_simulation_*.csv script 81 (effet du logement compatible avec les données)
   Output/sexe_des_enfants.csv           script 79 (place selon le sexe des enfants)
 """
 import csv
@@ -503,6 +505,221 @@ t.append("\\bottomrule\n\\end{tabular}\n\\begin{tablenotes}\\scriptsize\n"
          "\\item \\textit{Source} : Insee, recensements de la population 2014, 2019 et 2023, SRCV ; calculs de l'auteur.\n"
          "\\end{tablenotes}\n\\end{threeparttable}\n\\end{table}\n")
 ecrire("wp_sans_contrainte.tex", "".join(t))
+
+
+# ── La part de la sélection (scripts 80 et 81) ──────────────────────────────
+BM = lire("biais_selection_moments.csv")
+BS = lire("biais_selection_simulation_reference.csv") + lire("biais_selection_simulation_variantes.csv")
+CHAMPS_B = ["Tous les couples", "Installes 5 ans et plus"]
+
+
+def facteur(champ, an, terme, col):
+    return num(unique(BM, bloc="Facteurs", champ=champ, annee=an, terme=terme)[col])
+
+
+def ligne_facteurs(lib, g, d):
+    return f"{lib} & " + " & ".join(fr(g(c, a), d) for c in CHAMPS_B for a in ANS) + " \\\\\n"
+
+
+REFUS = 0.10        # part supposée des couples avec place qui ne veulent aucun enfant
+t = [ENTETE.format(src="script 80"),
+     "\\begin{table}[htbp]\n\\centering\\footnotesize\n\\begin{threeparttable}\n"
+     "\\caption{Ce qu'il faudrait à des préférences non observées pour annuler l'écart de premières naissances}\\label{tab:biais}\n"
+     "\\begin{tabular}{@{}lcccccc@{}}\n\\toprule\n"
+     "& \\multicolumn{3}{c}{Tous les couples} & \\multicolumn{3}{c}{\\shortstack{Installés depuis\\\\cinq ans ou plus}} \\\\\n"
+     "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}\n& 2014 & 2019 & 2023 & 2014 & 2019 & 2023 \\\\\n\\midrule\n"
+     "\\multicolumn{7}{@{}l}{\\textit{A. Ce qu'il faudrait}} \\\\\n",
+     ligne_facteurs("Écart lié à l'absence de place (\\%)", lambda c, a: 100 * (facteur(c, a, "Modele complet", "rr") - 1), 0),
+     ligne_facteurs("Facteur de biais qui l'annulerait", lambda c, a: 1 / facteur(c, a, "Modele complet", "rr"), 2),
+     ligne_facteurs("Valeur E", lambda c, a: (lambda r: r + math.sqrt(r * (r - 1)))(1 / facteur(c, a, "Modele complet", "rr")), 1),
+     ligne_facteurs("Part requise de refus chez les couples sans place (\\%)", lambda c, a: 100 * (1 - (1 - REFUS) * facteur(c, a, "Modele complet", "rr")), 0),
+     "\\addlinespace\n\\multicolumn{7}{@{}l}{\\textit{B. Facteur de biais des caractéristiques observées}} \\\\\n"]
+for lib, terme in [("Toutes ensemble", "Age et departement seuls"), ("\\quad statut d'occupation", "Sans : Statut d'occupation"),
+                   ("\\quad taille de la commune", "Sans : Taille de la commune"), ("\\quad activité des conjoints, profession", "Sans : Activite et profession"),
+                   ("\\quad diplôme", "Sans : Diplome"), ("\\quad déménagement dans l'année", "Sans : Demenagement dans l'annee"),
+                   ("Statut conjugal, ajouté au modèle", "Avec le statut conjugal")]:
+    t.append(ligne_facteurs(lib, lambda c, a, terme=terme: facteur(c, a, terme, "facteur"), 2))
+t.append("\\bottomrule\n\\end{tabular}\n\\begin{tablenotes}\\scriptsize\n"
+         "\\item \\textit{Champ} : couples sans enfant, femme de 15 à 49 ans, France métropolitaine. Écart relatif entre les couples qui n'ont pas la place d'un enfant et ceux qui l'ont, modèle de Poisson~\\eqref{eq:relatif}.\n"
+         "\\item \\textit{Panneau A} : facteur de biais, équation~\\eqref{eq:biais_facteur}. Valeur E de VanderWeele et Ding (2017) : rapport de probabilités minimal que doivent atteindre à la fois le lien d'un trait omis avec le logement et son lien avec les naissances pour que ce trait annule l'écart. "
+         f"Part requise de refus : part des couples sans place qui ne devraient vouloir aucun enfant pour annuler l'écart, si c'est le cas de {fr(100 * REFUS, 0)}\\,\\% des couples qui ont la place.\n"
+         "\\item \\textit{Panneau B} : rapport entre la valeur de $R$ estimée par le modèle complet et celle que l'on estime sans la caractéristique (pour le statut conjugal : entre celle du modèle qui l'ajoute et celle du modèle complet). Supérieur à 1 si la caractéristique creuse l'écart quand on l'omet. L'âge de la femme et le département sont contrôlés dans tous les cas.\n"
+         f"\\item \\textit{{Lecture}} : en 2023, chez les couples installés depuis cinq ans ou plus, un trait omis devrait diviser par {fr(1 / facteur(CHAMPS_B[1], '2023', 'Modele complet', 'rr'), 2)} la probabilité de naissance des couples sans place, relativement aux autres, pour expliquer tout l'écart ; l'ensemble des caractéristiques observées ne la divise que par {fr(facteur(CHAMPS_B[1], '2023', 'Age et departement seuls', 'facteur'), 2)}.\n"
+         "\\item \\textit{Source} : Insee, recensements de la population 2014, 2019 et 2023 ; calculs de l'auteur.\n"
+         "\\end{tablenotes}\n\\end{threeparttable}\n\\end{table}\n")
+ecrire("wp_biais.tex", "".join(t))
+
+
+def profil(modele, cas="Reference"):
+    """Lignes d'un modèle, par valeur croissante de l'effet supposé."""
+    r = sorted((x for x in BS if x["cas"] == cas and x["modele"] == modele), key=lambda x: num(x["E"]))
+    if not r:
+        raise SystemExit(f"aucune ligne : {cas} {modele}")
+    return r
+
+
+def en(modele, e, col, cas="Reference"):
+    r = [x for x in profil(modele, cas) if abs(num(x["E"]) - e) < 1e-6]
+    if len(r) != 1:
+        raise SystemExit(f"{len(r)} lignes : {cas} {modele} {e}")
+    return num(r[0][col])
+
+
+def borne_haute(modele, col, cas="Reference"):
+    """Valeur d'une colonne à la plus grande valeur compatible de l'effet (interpolation linéaire)."""
+    r = profil(modele, cas)
+    e = num(r[0]["E_max"])
+    for a, b in zip(r, r[1:]):
+        x, y = num(a["E"]), num(b["E"])
+        if x <= e <= y:
+            return num(a[col]) + (num(b[col]) - num(a[col])) * (e - x) / (y - x)
+    raise SystemExit(f"borne hors de la grille : {cas} {modele}")
+
+
+EFFETS = [0, .1, .2, .3, .4, .5, .6]
+SEUIL_Q = min(num(x["critere"]) for x in profil("Complet")) + 3.84
+t = [ENTETE.format(src="script 81"),
+     "\\begin{table}[htbp]\n\\centering\\footnotesize\n\\begin{threeparttable}\n"
+     "\\caption{L'effet du logement compatible avec les données, quand les départs et les préférences jouent aussi}\\label{tab:selection}\n"
+     "\\begin{tabular}{@{}lccccccc@{}}\n\\toprule\n& \\multicolumn{7}{c}{Effet du logement supposé, $\\zeta$ (\\%)} \\\\\n\\cmidrule(lr){2-8}\n& "
+     + " & ".join(fr(100 * e, 0) for e in EFFETS) + " \\\\\n\\midrule\n"
+     "\\multicolumn{8}{@{}l}{\\textit{A. Critère d'ajustement $Q(\\zeta)$}} \\\\\n"]
+for lib, m in [("Trois mécanismes", "Complet"), ("Sans départs liés à l'enfant", "Sans departs lies a l'enfant"),
+               ("Sans préférences durables", "Sans preferences"), ("Effet du logement seul", "Effet du logement seul")]:
+    v = [en(m, e, "critere") for e in EFFETS]
+    t.append(f"{lib} & " + " & ".join(f"\\textbf{{{fr(x, 1)}}}" if x <= SEUIL_Q else fr(x, 1) for x in v) + " \\\\\n")
+t.append("\\addlinespace\n\\multicolumn{8}{@{}l}{\\textit{B. Trois mécanismes : écart de premières naissances (\\%)}} \\\\\n")
+for lib, col, d in [("Installés depuis cinq ans ou plus", "ecart_5ans", 0), ("\\quad sans l'effet du logement", "sans_logement", 0),
+                    ("\\quad sans les départs liés à l'enfant", "sans_departs", 0), ("\\quad sans les préférences durables", "sans_preferences", 0),
+                    ("Tous les couples", "ecart_tous", 0), ("\\quad sans l'effet du logement", "tous_sans_logement", 0)]:
+    t.append(f"{lib} & " + " & ".join(fr(en("Complet", e, col), d, signe=True) for e in EFFETS) + " \\\\\n")
+t.append("\\addlinespace\n\\multicolumn{8}{@{}l}{\\textit{C. Trois mécanismes : hausse des premières naissances sans l'effet du logement (\\%)}} \\\\\n")
+for lib, col in [("Taux annuel, parmi les couples sans enfant", "hausse_naissances"), ("Nombre par couple formé", "hausse_par_couple")]:
+    t.append(f"{lib} & " + " & ".join(fr(en("Complet", e, col), 1) for e in EFFETS) + " \\\\\n")
+t.append("\\addlinespace\n\\multicolumn{8}{@{}l}{\\textit{D. Trois mécanismes : couples sans place qui déménagent dans l'année (\\%)}} \\\\\n")
+for lib, col in [("Avec un projet d'enfant", "demenage_projet"), ("Sans projet", "demenage_sans_projet")]:
+    t.append(f"{lib} & " + " & ".join(fr(en("Complet", e, col), 0) for e in EFFETS) + " \\\\\n")
+t.append("\\bottomrule\n\\end{tabular}\n\\begin{tablenotes}\\scriptsize\n"
+         "\\item \\textit{Simulation} : couples sans enfant dont la femme a de 20 à 39 ans, chaîne de Markov et critère de la section~\\ref{sec:m_biais}. $\\zeta$ : baisse, en l'absence de place, des probabilités mensuelles de former un projet d'enfant et de concevoir. Pour chaque valeur de $\\zeta$, les autres paramètres sont ajustés aux données ; moments simulés, paramètres et variantes : annexe~\\ref{app:selection}.\n"
+         "\\item \\textit{Panneau A} : plus le critère est bas, meilleur est l'ajustement. En gras, les valeurs qui dépassent de moins de 3,84 le minimum, jugées compatibles avec les données.\n"
+         "\\item \\textit{Panneaux B et C} : effets du retrait d'un seul mécanisme, les autres paramètres restant inchangés.\n"
+         f"\\item \\textit{{Lecture}} : si l'absence de place réduit ces probabilités de 40\\,\\%, l'écart simulé est de {fr(en('Complet', .4, 'ecart_5ans'), 0)}\\,\\% chez les couples installés ; il serait encore de {fr(en('Complet', .4, 'sans_logement'), 0)}\\,\\% si l'on supprimait cet effet.\n"
+         "\\item \\textit{Source} : Insee, recensements de la population 2014, 2019 et 2023, SRCV 2014-2025 ; calculs de l'auteur.\n"
+         "\\end{tablenotes}\n\\end{threeparttable}\n\\end{table}\n")
+ecrire("wp_selection.tex", "".join(t))
+
+
+#  Annexe : moments observés et simulés, paramètres
+def moyenne_cases(terme, col):
+    v = [num(unique(BM, bloc="Cases", annee=a, champ="20-39 ans", terme=terme)[col]) for a in ANS]
+    return math.exp(sum(math.log(x) for x in v) / 3) if col == "rr" else sum(v) / 3
+
+
+def suivi(mois, depart, etat, issues):
+    """Part des couples de SRCV qui connaissent l'une des issues, en %."""
+    r = [x for x in BM if x["bloc"] == "Panel" and x["champ"] == "Toutes les transitions" and x["mois"] == mois and x["depart"] == depart and x["etat"] == etat]
+    return 100 * sum(num(x["n"]) for x in r if x["terme"] in issues) / sum(num(x["n"]) for x in r)
+
+
+COLS = [("Complet", 0), ("Complet", .2), ("Complet", .5), ("Sans preferences", 0), ("Effet du logement seul", .4)]
+CASES_L = [("Lr", "moins de deux ans"), ("Lm", "deux à quatre ans"), ("Li", "cinq ans ou plus")]
+CASES_S = [("Sr", "moins de deux ans"), ("Sm", "deux à quatre ans"), ("Si", "cinq ans ou plus")]
+NAIS, DEM = ("B=", "BL", "BS"), ("0L", "0S", "BL", "BS")
+
+
+def ligne_aj(lib, obs, col, d):
+    return f"{lib} & {fr(obs, d) if obs is not None else ''} & " + " & ".join(fr(en(m, e, col), d) for m, e in COLS) + " \\\\\n"
+
+
+t = [ENTETE.format(src="scripts 80 et 81"),
+     "\\begin{table}[H]\n\\centering\\footnotesize\n\\setlength{\\tabcolsep}{3.5pt}\n\\begin{threeparttable}\n"
+     "\\caption{Moments observés et simulés}\\label{tab:selection_ajustement}\n"
+     "\\begin{tabular}{@{}lcccccc@{}}\n\\toprule\n"
+     "& Observé & \\multicolumn{3}{c}{Trois mécanismes} & \\shortstack{Sans\\\\préférences} & \\shortstack{Effet du\\\\logement seul} \\\\\n"
+     "\\cmidrule(lr){3-5}\n& & $\\zeta = 0$ & $\\zeta = 0{,}2$ & $\\zeta = 0{,}5$ & $\\zeta = 0$ & $\\zeta = 0{,}4$ \\\\\n\\midrule\n"
+     "\\multicolumn{7}{@{}l}{\\textit{Recensement}} \\\\\n",
+     ligne_aj("Taux annuel de première naissance (\\%)", moyenne_cases("Li", "taux_ensemble_pct"), "taux", 1)]
+for titre, col_o, pref, d in [("Répartition des couples (\\%)", "part_pct", "part_", 1), ("Taux relatif de première naissance (référence : 1)", "rr", "rel_", 2)]:
+    t.append(f"{titre} \\\\\n")
+    for lieu, cases in [("avec place", CASES_L), ("sans place", CASES_S)]:
+        for c, lib in cases:
+            t.append(ligne_aj(f"\\quad {lieu}, {lib}", 1.0 if (col_o, c) == ("rr", "Li") else moyenne_cases(c, col_o), pref + c, d))
+t.append("\\addlinespace\n\\multicolumn{7}{@{}l}{\\textit{SRCV (\\%)}} \\\\\n")
+for lib, mois, etat, issues, col in [("Première naissance dans l'année", "12", "Sans enfant", NAIS, "naiss_1an_"), ("Première naissance en quatre ans", "48", "Sans enfant", NAIS, "naiss_4ans_"),
+                                     ("Déménagement dans l'année", "12", "Sans enfant", DEM, "dem_1an_"), ("Déménagement après la naissance, en un an", "12", "Nouveau-ne", ("NL", "NS"), "dem_apres_")]:
+    for g, lieu in [("L", "avec place"), ("S", "sans place")]:
+        t.append(ligne_aj(f"{lib}, {lieu}", suivi(mois, g, etat, issues), col + g, 0))
+t.append("\\midrule\n" + ligne_aj("Critère, recensement", None, "rp", 1) + ligne_aj("Critère, SRCV", None, "panel", 1))
+nb = {k: sum(num(x["n"]) for x in BM if x["bloc"] == "Panel" and x["champ"] == "Toutes les transitions" and x["mois"] == k[0] and x["depart"] == k[1] and x["etat"] == k[2])
+      for k in [(m, g, e) for m in ("12", "48") for g in "SL" for e in ("Sans enfant", "Nouveau-ne")]}
+t.append("\\bottomrule\n\\end{tabular}\n\\begin{tablenotes}\\scriptsize\n"
+         "\\item \\textit{Champ} : couples sans enfant dont la femme a de 20 à 39 ans, et couples qui viennent d'avoir le premier. Recensement : moyenne des millésimes 2014, 2019 et 2023 ; taux relatifs à caractéristiques données (modèle de Poisson~\\eqref{eq:relatif}, sans le déménagement dans l'année), référence : place, installés depuis cinq ans ou plus. "
+         f"SRCV, sans place puis avec place : {entier(nb[('12', 'S', 'Sans enfant')])} et {entier(nb[('12', 'L', 'Sans enfant')])} suivis d'un an de couples sans enfant, {entier(nb[('48', 'S', 'Sans enfant')])} et {entier(nb[('48', 'L', 'Sans enfant')])} suivis de quatre ans ; {entier(nb[('12', 'S', 'Nouveau-ne')])} et {entier(nb[('12', 'L', 'Nouveau-ne')])} suivis d'un an après la première naissance.\n"
+         "\\item \\textit{Source} : Insee, recensements de la population 2014, 2019 et 2023, SRCV 2014-2025 ; calculs de l'auteur.\n"
+         "\\end{tablenotes}\n\\end{threeparttable}\n\\end{table}\n")
+ecrire("wp_selection_ajustement.tex", "".join(t))
+
+t = [ENTETE.format(src="script 81"),
+     "\\begin{table}[H]\n\\centering\\footnotesize\n\\setlength{\\tabcolsep}{3.5pt}\n\\begin{threeparttable}\n"
+     "\\caption{Paramètres de la simulation}\\label{tab:selection_parametres}\n"
+     "\\begin{tabular}{@{}llcccccc@{}}\n\\toprule\n"
+     "& Paramètre & Plage & \\multicolumn{3}{c}{Trois mécanismes} & \\shortstack{Sans\\\\préférences} & \\shortstack{Effet du\\\\logement seul} \\\\\n"
+     "\\cmidrule(lr){4-6}\n& & & $\\zeta = 0$ & $\\zeta = 0{,}2$ & $\\zeta = 0{,}5$ & $\\zeta = 0$ & $\\zeta = 0{,}4$ \\\\\n\\midrule\n"]
+for titre, lignes in [
+    ("Probabilités mensuelles (\\%)", [("$h$", "former un projet d'enfant", "h", "0,4 ; 10", 100, 1), ("$\\chi$", "concevoir, avec un projet", "c", "10 ; 25", 100, 1),
+                                       ("$m_0$", "déménager", "m0", "0,2 ; 3", 100, 1), ("$m_S$", "\\quad en plus, sans place", "mS", "0 ; 6", 100, 1),
+                                       ("$m$", "\\quad en plus, sans place, avec un projet", "mp", "0 ; 30", 100, 1), ("$m_b$", "\\quad en plus, sans place, après l'enfant", "mb", "0 ; 30", 100, 1),
+                                       ("$o$", "quitter le champ", "out", "0,4 ; 1,5", 100, 1)]),
+    ("Destination (\\%)", [("$q$", "avec place, si projet ou enfant", "q", "40 ; 100", 100, 0), ("$s_S$", "sans place, si le couple en vient", "sSS", "2 ; 80", 100, 0),
+                           ("$s_L$", "sans place, s'il vient d'un logement qui l'a", "sLS", "2 ; 70", 100, 0), ("$s_0$", "sans place, nouveaux couples sans projet", "s_new", "10 ; 80", 100, 0),
+                           ("$s_g$", "sans place, nouveaux couples avec projet", "szn", "1 ; 60", 100, 0)]),
+    ("Composition des nouveaux couples", [("$\\pi_0$", "part sans aucun désir d'enfant (\\%)", "u", "0 ; 50", 100, 0), ("$g$", "part des autres ayant déjà un projet (\\%)", "z", "0 ; 60", 100, 0),
+                                          ("$\\psi$", "tri des couples sans désir d'enfant (logit)", "lt", "0 ; 3", 1, 1)])]:
+    t.append(f"\\multicolumn{{8}}{{@{{}}l}}{{\\textit{{{titre}}}}} \\\\\n")
+    for s, lib, p, plage, k, d in lignes:
+        cells = ["" if (m in ("Sans preferences", "Effet du logement seul") and p == "lt") or (m == "Effet du logement seul" and p == "q") else fr(k * en(m, e, p), d) for m, e in COLS]
+        t.append(f"{s} & {lib} & {plage.replace(',', '{,}')} & " + " & ".join(cells) + " \\\\\n")
+t.append("\\addlinespace\n\\multicolumn{8}{@{}l}{\\textit{Part des couples sans aucun désir d'enfant dans la population simulée (\\%)}} \\\\\n")
+for lib, col in [("parmi les couples sans place", "jamais_sans_place"), ("parmi les couples qui ont la place", "jamais_avec_place")]:
+    t.append(f"& {lib} & & " + " & ".join(fr(en(m, e, col), 0) for m, e in COLS) + " \\\\\n")
+t.append("\\bottomrule\n\\end{tabular}\n\\begin{tablenotes}\\scriptsize\n"
+         "\\item Paramètres définis dans la section~\\ref{sec:m_biais} ; projet : enfant en projet ou en route. Plage : valeurs entre lesquelles l'ajustement cherche. Les probabilités de former un projet et de concevoir sont celles des couples qui ont la place ; elles sont multipliées par $1-\\zeta$ dans un logement sans place. Dans le dernier modèle, la destination ne dépend pas du projet. La probabilité relative d'être suivi par SRCV après un déménagement est estimée à 1 dans tous les cas.\n"
+         "\\item \\textit{Source} : calculs de l'auteur.\n"
+         "\\end{tablenotes}\n\\end{threeparttable}\n\\end{table}\n")
+ecrire("wp_selection_parametres.tex", "".join(t))
+if any(abs(en(m, e, "f") - 1) > .005 for m, e in COLS):
+    raise SystemExit("le suivi relatif des couples qui déménagent n'est plus de 1 : revoir la note des paramètres")
+
+t = [ENTETE.format(src="script 81"),
+     "\\begin{table}[H]\n\\centering\\footnotesize\n\\setlength{\\tabcolsep}{3.5pt}\n\\begin{threeparttable}\n"
+     "\\caption{Effets du logement compatibles avec les données, selon les données retenues et la forme du modèle}\\label{tab:selection_variantes}\n"
+     "\\begin{tabular}{@{}lccccccc@{}}\n\\toprule\n"
+     "& & & \\multicolumn{5}{c}{À la borne haute de l'effet} \\\\\n\\cmidrule(lr){4-8}\n"
+     "& Critère & Effets & \\multicolumn{2}{c}{\\shortstack{Écart, installés\\\\depuis cinq ans ou plus}} & \\multicolumn{2}{c}{\\shortstack{Écart,\\\\tous les couples}} & \\shortstack{Hausse\\\\du taux} \\\\\n"
+     "\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\n& minimal & compatibles & simulé & sans l'effet & simulé & sans l'effet & \\\\\n\\midrule\n"]
+VAR = [("", [("Référence", "Reference", "Complet")]),
+       ("Données", [("Recensement de 2014", "Recensement 2014", "Complet"), ("Recensement de 2019", "Recensement 2019", "Complet"), ("Recensement de 2023", "Recensement 2023", "Complet"),
+                    ("Recensement, femmes de 25 à 34 ans", "Femmes de 25 a 34 ans", "Complet"), ("SRCV, un seul suivi par couple", "Une transition par couple", "Complet"),
+                    ("Sans SRCV", "Sans le panel", "Complet"), ("Sans le profil par ancienneté", "Sans le profil par anciennete", "Complet"), ("Tolérances doublées", "Tolerances doublees", "Complet"),
+                    ("Tolérances divisées par deux", "Tolerances divisees par deux", "Complet"),
+                    ("\\quad et étape où le couple n'est pas prêt", "Tolerances divisees par deux", "Couples pas encore prets")]),
+       ("Modèle", [("Sorties du champ plus fréquentes", "Sorties plus frequentes", "Complet"), ("Conception de 3 à 40\\,\\% par mois", "Conception de 3 a 40 % par mois", "Complet"),
+                   ("Étape où le couple n'est pas prêt", "Reference", "Couples pas encore prets"), ("Destination selon le logement d'origine", "Reference", "Destination selon l'origine"),
+                   ("Effet du logement sur le seul projet", "Reference", "Effet sur le seul projet"), ("Aucun projet à la formation du couple", "Reference", "Aucun projet a la formation du couple")])]
+for titre, lignes in VAR:
+    if titre:
+        t.append(f"\\addlinespace\n\\multicolumn{{8}}{{@{{}}l}}{{\\textit{{{titre}}}}} \\\\\n")
+    for lib, cas, m in lignes:
+        r = profil(m, cas)
+        t.append(f"{lib} & {fr(min(num(x['critere']) for x in r), 1)} & {fr(100 * num(r[0]['E_min']), 0)} à {fr(100 * num(r[0]['E_max']), 0)} & "
+                 + " & ".join(fr(borne_haute(m, c, cas), 0, signe=True) for c in ("ecart_5ans", "sans_logement", "ecart_tous", "tous_sans_logement"))
+                 + f" & {fr(borne_haute(m, 'hausse_naissances', cas), 0)} \\\\\n")
+t.append("\\bottomrule\n\\end{tabular}\n\\begin{tablenotes}\\scriptsize\n"
+         "\\item Effets compatibles : valeurs de $\\zeta$, en \\%, dont le critère dépasse de moins de 3,84 le minimum de la ligne (interpolation linéaire entre des valeurs espacées de 10\\,\\%). Les critères ne se comparent d'une ligne à l'autre que pour le panneau « Modèle », où les données sont les mêmes. Écarts et hausse du taux annuel de première naissance en \\%, comme dans le tableau~\\ref{tab:selection}.\n"
+         "\\item Sans le profil par ancienneté : seuls le taux de première naissance, la part des couples sans place et l'écart d'ensemble sont visés au recensement. Étape où le couple n'est pas prêt : les couples se forment à une étape, de durée ajustée, où ils ne forment pas de projet et choisissent leur logement autrement. Sorties plus fréquentes : au moins 0,7\\,\\% par mois.\n"
+         "\\item \\textit{Source} : Insee, recensements de la population 2014, 2019 et 2023, SRCV 2014-2025 ; calculs de l'auteur.\n"
+         "\\end{tablenotes}\n\\end{threeparttable}\n\\end{table}\n")
+ecrire("wp_selection_variantes.tex", "".join(t))
 
 
 # ── Couples manquants (script 78) ───────────────────────────────────────────
